@@ -133,10 +133,10 @@ class LaContaminacionVaEnLosDosSentidosTests(unittest.TestCase):
         import inspect
 
         for funcion, version in (
-            (w.fetch_team_news, "v12:team:"),
-            (w.fetch_focus_team_news, "v13:focus:"),
-            (w.fetch_season_transition_news, "v6:season-transition:"),
-            (w.fetch_local_media_news, "v13:media:"),
+            (w.fetch_team_news, "v13:team:"),
+            (w.fetch_focus_team_news, "v14:focus:"),
+            (w.fetch_season_transition_news, "v7:season-transition:"),
+            (w.fetch_local_media_news, "v14:media:"),
         ):
             self.assertIn(version, inspect.getsource(funcion))
 

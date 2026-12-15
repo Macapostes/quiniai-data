@@ -31,6 +31,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import filtros_feed
+import noticias_actualidad
 from sportsdb_cliente import ClienteSportsDB, SportsDBCircuitoAbierto, SportsDBError
 from selecciones_uefa import SELECCIONES_UEFA
 import calidad_europea as _ce
@@ -3125,7 +3126,8 @@ def _team_query_terms(team_name: str) -> str:
     normalized = _normalize_team_name(team_name)
     hints = TEAM_NEWS_QUERY_HINTS.get(normalized) or TEAM_NEWS_QUERY_HINTS.get(normalized.split()[0] if normalized else "")
     if hints:
-        return " OR ".join(hints)
+        # Sin parentesis, "A OR B lesion" buscaba "A" a secas o "B lesion".
+        return "(" + " OR ".join(hints) + ")"
     return f'"{team_name}"'
 
 
@@ -7236,6 +7238,38 @@ def fetch_team_profile(team_name: str, country_hint: str | None = None) -> dict:
     return profile
 
 
+# 15/12/2026: Google respondia 429 en casi todos los ciclos. Cada modulo pedia
+# por su cuenta y sin pausa, unas 18 busquedas por equipo. Ahora todo pasa por
+# aqui: una peticion cada poco entre todos los hilos, y si se satura, se para.
+_RITMO_NOTICIAS = noticias_actualidad.Ritmo(
+    pausa=float(os.getenv("QUINIAI_NEWS_PAUSA", "1.3") or 1.3)
+)
+
+
+def _pedir_google_news(consulta: str, max_age_days: int | None = None, edicion: dict | None = None) -> str:
+    """RSS de Google News. Sin limite de fecha, 92 de cada 100 resultados eran viejos."""
+    if max_age_days and "when:" not in consulta:
+        consulta = f"{consulta} when:{int(max_age_days)}d"
+    parametros = {
+        "q": consulta,
+        "hl": NEWS_LANGUAGE,
+        "gl": NEWS_COUNTRY,
+        "ceid": f"{NEWS_COUNTRY}:{NEWS_LANGUAGE}",
+        **(edicion or {}),
+    }
+    return _RITMO_NOTICIAS.pedir(lambda: _request_text(GOOGLE_NEWS_RSS_URL, params=parametros, timeout=20))
+
+
+def _noticias_de_antes(cache: dict, clave: str, vacio, max_horas: int = 72):
+    """Si la busqueda falla se sirve lo ultimo bueno y NO se guarda nada.
+
+    Antes un 429 se guardaba como "cero noticias" y pisaba seis horas las
+    que ya habia: el equipo se quedaba mudo sin que nadie lo viera.
+    """
+    previo = _cache_get(cache, clave, max_horas * 3600)
+    return previo if previo else vacio
+
+
 def _parse_google_news_rss(xml_text: str) -> list:
     try:
         root = ET.fromstring(xml_text)
@@ -7674,16 +7708,7 @@ def fetch_google_news_search(query: str, limit: int = 8, max_age_days: int = 14)
     if cached:
         return cached
     try:
-        xml_text = _request_text(
-            GOOGLE_NEWS_RSS_URL,
-            params={
-                "q": query,
-                "hl": NEWS_LANGUAGE,
-                "gl": NEWS_COUNTRY,
-                "ceid": f"{NEWS_COUNTRY}:{NEWS_LANGUAGE}",
-            },
-            timeout=20,
-        )
+        xml_text = _pedir_google_news(query, max_age_days)
         items = _clean_news_items(_parse_google_news_rss(xml_text), max_age_days, limit)
         payload = {
             "ok": True,
@@ -7701,7 +7726,8 @@ def fetch_google_news_search(query: str, limit: int = 8, max_age_days: int = 14)
             "query": query,
             "error": str(exc),
         }
-    _cache_set(EXTERNAL_FEEDS_CACHE, cache_key, payload)
+    if payload.get("ok"):
+        _cache_set(EXTERNAL_FEEDS_CACHE, cache_key, payload)
     return payload
 
 
@@ -7822,16 +7848,7 @@ def _summarize_news_signals(items: list) -> dict:
 
 
 def _fetch_google_news_items(query: str, limit: int, max_age_days: int) -> list[dict]:
-    xml_text = _request_text(
-        GOOGLE_NEWS_RSS_URL,
-        params={
-            "q": query,
-            "hl": NEWS_LANGUAGE,
-            "gl": NEWS_COUNTRY,
-            "ceid": f"{NEWS_COUNTRY}:{NEWS_LANGUAGE}",
-        },
-        timeout=20,
-    )
+    xml_text = _pedir_google_news(query, max_age_days)
     return _clean_news_items(_parse_google_news_rss(xml_text), max_age_days, limit)
 
 
@@ -7854,17 +7871,17 @@ def _query_news_with_relevance(
 
 
 def fetch_team_news(team_name: str) -> dict:
-    cache_key = f"v12:team:{team_name}"
+    cache_key = f"v13:team:{team_name}"
     cached = _cache_get(TEAM_NEWS_CACHE, cache_key, NEWS_CACHE_TTL_SECONDS)
     if cached and _lo_guardado_sigue_pasando_el_filtro(cached, team_name):
         return cached
     queries = []
+    fallo = False
     try:
         team_query = _team_query_terms(team_name)
         queries = [
-            f'{team_query} football OR futbol OR soccer OR lesion OR injury OR arbitro OR referee OR rotation OR convocatoria OR rueda de prensa OR sancion OR descenso',
-            f'{team_query} baja OR duda OR sancionado OR parte medico OR entrenamiento OR convocatoria OR once probable',
-            f'{team_query} entrenador OR rueda de prensa OR vestuario OR crisis OR moral OR presion OR objetivo',
+            f'{team_query} (lesion OR baja OR sancionado OR convocatoria OR "parte medico" OR entrenador '
+            'OR injury OR "team news" OR "rueda de prensa" OR crisis)',
         ]
         items = []
         for query in queries:
@@ -7878,31 +7895,35 @@ def fetch_team_news(team_name: str) -> dict:
             )
         filtered = [item for item in _predictive_news_items(items) if _passes_team_news_quality(item, team_name, require_signal=False)]
         items = _clean_news_items(filtered, TEAM_NEWS_MAX_AGE_DAYS, TEAM_NEWS_ITEMS)
-    except Exception:
+    except Exception as exc:
+        LOGGER.warning("noticias_fallo clave=%s error=%s", cache_key, exc)
+        previo = _noticias_de_antes(TEAM_NEWS_CACHE, cache_key, None)
+        if previo is not None:
+            return previo
         items = []
+        fallo = True
     payload = {"items": items, "signals": _summarize_news_signals(items), "query_count": len(queries)}
-    _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
+    if not fallo:
+        _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
     return payload
 
 
 def fetch_focus_team_news(team_name: str) -> dict:
-    cache_key = f"v13:focus:{team_name}"
+    cache_key = f"v14:focus:{team_name}"
     cached = _cache_get(TEAM_NEWS_CACHE, cache_key, NEWS_CACHE_TTL_SECONDS)
     if cached and _lo_guardado_sigue_pasando_el_filtro(cached, team_name):
         return cached
     team_query = _team_query_terms(team_name)
     queries = [
-        f'{team_query} lesion OR injury OR baja OR suspension OR sancion OR doubt OR convocatoria',
-        f'{team_query} entrenador OR coach OR rueda de prensa OR alineacion OR rotation OR descanso',
-        f'{team_query} descenso OR permanencia OR playoff OR ascenso OR title race OR crisis OR moral OR presion',
-        f'{team_query} Champions OR Europa League OR Conference League OR semifinal OR rotaciones OR descanso',
-        f'{team_query} convocatoria OR once probable OR probable lineup OR parte medico OR medical update',
-        (
-            f'{team_query} skade OR skadet OR skada OR skadad OR karantene OR avstängd '
-            'OR tropp OR trupp OR trener OR tränare OR pressekonferanse OR presskonferens'
-        ),
+        f'{team_query} (lesion OR baja OR sancion OR convocatoria OR "parte medico" OR injury OR "team news")',
+        f'{team_query} (entrenador OR "rueda de prensa" OR rotaciones OR descanso OR crisis OR descenso OR ascenso)',
     ]
+    if noticias_actualidad.pais_de(noticias_actualidad.club_de(team_name)) in ("NO", "SE"):
+        queries.append(
+            f'{team_query} (skade OR skadet OR skada OR skadad OR karantene OR avstängd OR tropp OR trupp)'
+        )
     items = []
+    fallo = False
     try:
         for query in queries:
             items.extend(
@@ -7915,10 +7936,16 @@ def fetch_focus_team_news(team_name: str) -> dict:
             )
         filtered = [item for item in _predictive_news_items(items) if _passes_team_news_quality(item, team_name, require_signal=True)]
         items = _clean_news_items(filtered, TEAM_NEWS_MAX_AGE_DAYS, FOCUS_TEAM_NEWS_ITEMS)
-    except Exception:
+    except Exception as exc:
+        LOGGER.warning("noticias_fallo clave=%s error=%s", cache_key, exc)
+        previo = _noticias_de_antes(TEAM_NEWS_CACHE, cache_key, None)
+        if previo is not None:
+            return previo
         items = []
+        fallo = True
     payload = {"items": items, "signals": _summarize_news_signals(items), "query_count": len(queries)}
-    _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
+    if not fallo:
+        _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
     return payload
 
 
@@ -8007,7 +8034,7 @@ def fetch_season_transition_news(team_name: str) -> dict:
     si el jugador es bueno: conserva titular, fuente y fecha para que el motor
     avanzado pueda valorar el impacto sin inventarlo.
     """
-    cache_key = f"v6:season-transition:{team_name}"
+    cache_key = f"v7:season-transition:{team_name}"
     cached = _cache_get(TEAM_NEWS_CACHE, cache_key, 24 * 3600)
     if cached and _lo_guardado_sigue_pasando_el_filtro(cached, team_name):
         return cached
@@ -8023,6 +8050,7 @@ def fetch_season_transition_news(team_name: str) -> dict:
         ),
     ]
     items = []
+    fallo = False
     try:
         for query in queries:
             items.extend(
@@ -8045,7 +8073,11 @@ def fetch_season_transition_news(team_name: str) -> dict:
         )
     except Exception as exc:
         LOGGER.warning("season_transition_news_failed team=%s error=%s", team_name, exc)
+        previo = _noticias_de_antes(TEAM_NEWS_CACHE, cache_key, None)
+        if previo is not None:
+            return previo
         items = []
+        fallo = True
     counts = {
         category: sum(1 for item in items if item.get("category") == category)
         for category in [
@@ -8066,12 +8098,13 @@ def fetch_season_transition_news(team_name: str) -> dict:
         "lookback_days": SEASON_TRANSITION_NEWS_MAX_AGE_DAYS,
         "coverage": "rich" if len(items) >= 5 else ("partial" if items else "none"),
     }
-    _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
+    if not fallo:
+        _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
     return payload
 
 
 def fetch_local_media_news(team_name: str) -> dict:
-    cache_key = f"v13:media:{team_name}"
+    cache_key = f"v14:media:{team_name}"
     cached = _cache_get(TEAM_NEWS_CACHE, cache_key, NEWS_CACHE_TTL_SECONDS)
     if cached and _lo_guardado_sigue_pasando_el_filtro(cached, team_name):
         return cached
@@ -8086,23 +8119,10 @@ def fetch_local_media_news(team_name: str) -> dict:
         'OR estadiodeportivo OR cope OR "cadena ser" OR bbc OR guardian'
     )
     queries = [
-        (
-            f'{team_query} '
-            f"{source_hint_clause} "
-            "football OR futbol OR soccer OR laliga OR segunda OR championship"
-        ),
-        (
-            f'{team_query} '
-            "lesion OR injury OR baja OR suspension OR sancion OR rueda de prensa OR convocatoria "
-            "OR alineacion OR crisis OR vestuario OR moral OR football OR futbol OR soccer"
-        ),
-        (
-            f'{team_query} '
-            "marca OR as OR relevo OR eldesmarque OR cope OR ser OR abc OR lavanguardia "
-            "OR partido OR previa OR entrenamiento OR parte medico OR convocatoria"
-        ),
+        f'{team_query} ({source_hint_clause}) (lesion OR baja OR sancion OR convocatoria OR entrenador OR previa)',
     ]
     items = []
+    fallo = False
     try:
         for query in queries:
             items.extend(
@@ -8119,45 +8139,37 @@ def fetch_local_media_news(team_name: str) -> dict:
             if _passes_team_news_quality(item, team_name, require_signal=True)
         ]
         items = _clean_news_items(filtered, TEAM_NEWS_MAX_AGE_DAYS, LOCAL_MEDIA_NEWS_ITEMS)
-    except Exception:
+    except Exception as exc:
+        LOGGER.warning("noticias_fallo clave=%s error=%s", cache_key, exc)
+        previo = _noticias_de_antes(TEAM_NEWS_CACHE, cache_key, None)
+        if previo is not None:
+            return previo
         items = []
+        fallo = True
     payload = {"items": items, "signals": _summarize_news_signals(items), "query_count": len(queries)}
-    _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
+    if not fallo:
+        _cache_set(TEAM_NEWS_CACHE, cache_key, payload)
     return payload
 
 
 def fetch_match_news(home_team: str, away_team: str) -> dict:
-    cache_key = f"v11:{home_team}__{away_team}"
+    cache_key = f"v12:{home_team}__{away_team}"
     cached = _cache_get(MATCH_NEWS_CACHE, cache_key, MATCH_NEWS_CACHE_TTL_SECONDS)
     if cached:
         return cached
     queries = []
+    fallo = False
     try:
         items = []
         queries = [
             (
                 f'{_team_query_terms(home_team)} {_team_query_terms(away_team)} '
-                "referee OR arbitro OR injury OR lesion OR rotation OR descanso OR weather "
-                "OR convocatoria OR rueda de prensa OR sancion OR crisis OR moral"
-            ),
-            f'"{home_team}" "{away_team}" previa OR bajas OR alineacion OR convocatoria OR partido',
-            f'"{home_team}" "{away_team}" entrenador OR rueda de prensa OR sancion OR lesion OR duda',
-            (
-                f'"{home_team}" "{away_team}" skade OR skada OR karantene OR avstängd '
-                'OR tropp OR trupp OR før kampen OR inför matchen'
+                '(previa OR bajas OR lesion OR convocatoria OR alineacion OR arbitro OR "rueda de prensa" '
+                'OR preview OR "team news" OR injury OR referee)'
             ),
         ]
         for query in queries:
-            xml_text = _request_text(
-                GOOGLE_NEWS_RSS_URL,
-                params={
-                    "q": query,
-                    "hl": NEWS_LANGUAGE,
-                    "gl": NEWS_COUNTRY,
-                    "ceid": f"{NEWS_COUNTRY}:{NEWS_LANGUAGE}",
-                },
-                timeout=20,
-            )
+            xml_text = _pedir_google_news(query, MATCH_NEWS_MAX_AGE_DAYS)
             for item in _parse_google_news_rss(xml_text):
                 if _is_low_signal_source(item.get("source", "")):
                     continue
@@ -8176,8 +8188,13 @@ def fetch_match_news(home_team: str, away_team: str) -> dict:
             if _passes_match_news_quality(item, home_team, away_team)
         ]
         items = _clean_news_items(filtered, MATCH_NEWS_MAX_AGE_DAYS, MATCH_NEWS_ITEMS)
-    except Exception:
+    except Exception as exc:
+        LOGGER.warning("noticias_fallo clave=%s error=%s", cache_key, exc)
+        previo = _noticias_de_antes(MATCH_NEWS_CACHE, cache_key, None)
+        if previo is not None:
+            return previo
         items = []
+        fallo = True
     signals = {
         "referee_count": 0,
         "injury_count": 0,
@@ -8195,139 +8212,24 @@ def fetch_match_news(home_team: str, away_team: str) -> dict:
         if any(keyword in haystack for keyword in WEATHER_KEYWORDS):
             signals["weather_count"] += 1
     payload = {"items": items, "signals": signals, "query_count": len(queries)}
-    _cache_set(MATCH_NEWS_CACHE, cache_key, payload)
+    if not fallo:
+        _cache_set(MATCH_NEWS_CACHE, cache_key, payload)
     return payload
 
 
 def fetch_match_referee_news(home_team: str, away_team: str) -> list[dict]:
-    cache_key = f"v8:referee:{home_team}__{away_team}"
+    cache_key = f"v11:referee:{home_team}__{away_team}"
     cached = _cache_get(MATCH_NEWS_CACHE, cache_key, MATCH_NEWS_CACHE_TTL_SECONDS)
     if cached:
         return cached
-    try:
-        xml_text = _request_text(
-            GOOGLE_NEWS_RSS_URL,
-            params={
-                "q": (
-                    f'{_team_query_terms(home_team)} {_team_query_terms(away_team)} '
-                    '"referee" OR "arbitro" OR "árbitro" OR "colegiado"'
-                ),
-                "hl": NEWS_LANGUAGE,
-                "gl": NEWS_COUNTRY,
-                "ceid": f"{NEWS_COUNTRY}:{NEWS_LANGUAGE}",
-            },
-            timeout=20,
-        )
-        items = []
-        for item in _parse_google_news_rss(xml_text):
-            if _is_low_signal_source(item.get("source", "")):
-                continue
-            enriched = dict(item)
-            enriched["_relevance"] = _match_relevance_score(
-                enriched.get("title", ""),
-                home_team,
-                away_team,
-            )
-            if enriched["_relevance"] <= 0:
-                continue
-            items.append(enriched)
-        filtered = [
-            item
-            for item in _predictive_news_items(items)
-            if _passes_match_news_quality(item, home_team, away_team)
-            and _contains_any(f"{item.get('title', '')} {item.get('source', '')}", DISCIPLINE_KEYWORDS)
-        ]
-        items = _clean_news_items(filtered, MATCH_NEWS_MAX_AGE_DAYS, 4)
-    except Exception:
-        items = []
-    _cache_set(MATCH_NEWS_CACHE, cache_key, items)
-    return items
-
-
-def fetch_match_referee_news(home_team: str, away_team: str) -> list[dict]:
-    cache_key = f"v9:referee:{home_team}__{away_team}"
-    cached = _cache_get(MATCH_NEWS_CACHE, cache_key, MATCH_NEWS_CACHE_TTL_SECONDS)
-    if cached:
-        return cached
+    fallo = False
     try:
         items = []
         queries = [
-            (
-                f'{_team_query_terms(home_team)} {_team_query_terms(away_team)} '
-                '"referee" OR "arbitro" OR "árbitro" OR "colegiado"'
-            ),
-            f'"{home_team}" "{away_team}" arbitro OR árbitro OR colegiado OR designacion arbitral',
-            f'"{home_team}" "{away_team}" arbitros OR árbitros OR designaciones',
+            f'{_team_query_terms(home_team)} {_team_query_terms(away_team)} (arbitro OR colegiado OR referee OR "designacion arbitral")',
         ]
         for query in queries:
-            xml_text = _request_text(
-                GOOGLE_NEWS_RSS_URL,
-                params={
-                    "q": query,
-                    "hl": NEWS_LANGUAGE,
-                    "gl": NEWS_COUNTRY,
-                    "ceid": f"{NEWS_COUNTRY}:{NEWS_LANGUAGE}",
-                },
-                timeout=20,
-            )
-            for item in _parse_google_news_rss(xml_text):
-                if _is_low_signal_source(item.get("source", "")):
-                    continue
-                enriched = dict(item)
-                enriched["_relevance"] = _match_relevance_score(
-                    enriched.get("title", ""),
-                    home_team,
-                    away_team,
-                )
-                if enriched["_relevance"] <= 0 and not _contains_any(
-                    enriched.get("title", ""),
-                    ["referee", "arbitro", "árbitro", "colegiado"],
-                ):
-                    continue
-                items.append(enriched)
-        filtered = [
-            item
-            for item in _predictive_news_items(items)
-            if _contains_any(f"{item.get('title', '')} {item.get('source', '')}", DISCIPLINE_KEYWORDS)
-            and (
-                _passes_match_news_quality(item, home_team, away_team)
-                or _contains_any(item.get("title", ""), ["referee", "arbitro", "árbitro", "colegiado"])
-            )
-        ]
-        items = _clean_news_items(filtered, MATCH_NEWS_MAX_AGE_DAYS, 6)
-    except Exception:
-        items = []
-    _cache_set(MATCH_NEWS_CACHE, cache_key, items)
-    return items
-
-
-def fetch_match_referee_news(home_team: str, away_team: str) -> list[dict]:
-    cache_key = f"v10:referee:{home_team}__{away_team}"
-    cached = _cache_get(MATCH_NEWS_CACHE, cache_key, MATCH_NEWS_CACHE_TTL_SECONDS)
-    if cached:
-        return cached
-    try:
-        items = []
-        queries = [
-            f'"{home_team}" "{away_team}" arbitro OR árbitro OR colegiado OR designacion arbitral OR designaciones arbitrales',
-            f'{_team_query_terms(home_team)} {_team_query_terms(away_team)} "referee" OR "arbitro" OR "colegiado"',
-            (
-                f'"{home_team}" "{away_team}" '
-                '(site:vavel.com OR site:as.com OR site:marca.com OR site:mundodeportivo.com OR site:eldesmarque.com) '
-                'arbitro OR árbitro OR colegiado'
-            ),
-        ]
-        for query in queries:
-            xml_text = _request_text(
-                GOOGLE_NEWS_RSS_URL,
-                params={
-                    "q": query,
-                    "hl": NEWS_LANGUAGE,
-                    "gl": NEWS_COUNTRY,
-                    "ceid": f"{NEWS_COUNTRY}:{NEWS_LANGUAGE}",
-                },
-                timeout=20,
-            )
+            xml_text = _pedir_google_news(query, MATCH_NEWS_MAX_AGE_DAYS)
             for item in _parse_google_news_rss(xml_text):
                 if _is_low_signal_source(item.get("source", "")):
                     continue
@@ -8359,9 +8261,15 @@ def fetch_match_referee_news(home_team: str, away_team: str) -> list[dict]:
             )
         ]
         items = _clean_news_items(filtered, MATCH_NEWS_MAX_AGE_DAYS, 8)
-    except Exception:
+    except Exception as exc:
+        LOGGER.warning("noticias_fallo clave=%s error=%s", cache_key, exc)
+        previo = _noticias_de_antes(MATCH_NEWS_CACHE, cache_key, None)
+        if previo is not None:
+            return previo
         items = []
-    _cache_set(MATCH_NEWS_CACHE, cache_key, items)
+        fallo = True
+    if not fallo:
+        _cache_set(MATCH_NEWS_CACHE, cache_key, items)
     return items
 
 
@@ -17955,6 +17863,93 @@ def _team_country_hints(raw_matches: list) -> dict:
     return hints
 
 
+_CANALES_DEL_CICLO: dict[str, tuple[float, str]] = {}
+
+
+def _pedir_canal_de_prensa(url: str) -> str:
+    """RSS de un club. En un ciclo el mismo club sale en varias jornadas."""
+    guardado = _CANALES_DEL_CICLO.get(url)
+    if guardado and time.monotonic() - guardado[0] < 1800:
+        return guardado[1]
+    respuesta = requests.get(url, headers=DEFAULT_HEADERS, timeout=15)
+    respuesta.raise_for_status()
+    # En bytes: la cabecera no siempre dice la codificacion y el XML si.
+    texto = respuesta.content.decode("utf-8", "replace")
+    _CANALES_DEL_CICLO[url] = (time.monotonic(), texto)
+    return texto
+
+
+ACTUALIDAD_DIAS_ANTES = int(os.getenv("QUINIAI_ACTUALIDAD_DIAS", "9") or 9)
+ACTUALIDAD_TTL_SEGUNDOS = 90 * 60
+
+
+def _actualidad_del_equipo(equipo: str, rival: str, pais: str, del_cruce: list[dict]) -> dict:
+    clave = f"act{noticias_actualidad.VERSION}:{equipo}|{rival}"
+    reciente = _cache_get(TEAM_NEWS_CACHE, clave, ACTUALIDAD_TTL_SEGUNDOS)
+    if reciente:
+        return reciente
+
+    def _rechazar(titulo: str, fuente: str) -> bool:
+        return bool(
+            filtros_feed.motivo_titular_ajeno(titulo, fuente, equipo)
+            or _is_low_signal_source(fuente)
+            or _titular_de_otra_categoria(titulo, equipo)
+            or _otro_club_es_el_sujeto(titulo, equipo)
+        )
+
+    previo = _noticias_de_antes(TEAM_NEWS_CACHE, clave, {}, max_horas=96)
+    pedir = lambda consulta, edicion: _pedir_google_news(consulta, edicion=edicion)
+    femenino = _categoria_por_nombre(equipo) == "female"
+    datos = noticias_actualidad.reunir(
+        equipo, rival, pais=pais, pedir_canal=_pedir_canal_de_prensa, pedir_google=pedir,
+        femenino=femenino, rechazar=_rechazar, del_cruce=del_cruce,
+    )
+    if datos["fallos"] and previo.get("items"):
+        # Falta una fuente: lo que ya teniamos compite otra vez, con su fecha.
+        datos["items"] = noticias_actualidad.elegir(
+            list(previo["items"]) + list(datos["items"]), noticias_actualidad.club_de(equipo),
+            noticias_actualidad.club_de(rival), femenino=femenino, rechazar=_rechazar,
+        )
+    datos["actualizado_en"] = _now_iso()
+    if not datos["sin_fuentes"]:
+        _cache_set(TEAM_NEWS_CACHE, clave, datos)
+    return datos
+
+
+def _anadir_actualidad(match: dict) -> int:
+    """Lo que de verdad ha pasado esta semana en los dos equipos del cruce.
+
+    Va en su propio campo, con resumen y fecha, para que el servidor se lo
+    pueda dar a la IA sin mezclarlo con los rumores de mercado de siempre.
+    """
+    inicio = _parse_iso_datetime(match.get("kickoff", ""))
+    if not inicio:
+        return 0
+    dias = (inicio - datetime.now(timezone.utc)).total_seconds() / 86400
+    if not -0.1 <= dias <= ACTUALIDAD_DIAS_ANTES:
+        return 0
+    local = _nombre_para_el_proveedor(match, "local") or str(match.get("local") or "")
+    visitante = _nombre_para_el_proveedor(match, "visitante") or str(match.get("visitante") or "")
+    if not local or not visitante or _es_partido_de_selecciones(match):
+        return 0
+    try:
+        cruce = noticias_actualidad.buscar_cruce(
+            local, visitante, lambda consulta, edicion: _pedir_google_news(consulta, edicion=edicion)
+        )
+    except Exception as exc:
+        LOGGER.warning("actualidad_cruce_fallo partido=%s-%s error=%s", local, visitante, exc)
+        cruce = []
+    total = 0
+    for lado, equipo, rival in (("home", local, visitante), ("away", visitante, local)):
+        contexto = match.get(f"{lado}_team_context")
+        if not isinstance(contexto, dict):
+            contexto = match[f"{lado}_team_context"] = {}
+        pais = str((contexto.get("profile") or {}).get("country") or "")
+        contexto["actualidad"] = _actualidad_del_equipo(equipo, rival, pais, cruce)
+        total += len(contexto["actualidad"]["items"])
+    return total
+
+
 def _noticias_del_equipo(team_name: str) -> dict:
     """El bloque general de noticias, cada equipo en su categoria.
 
@@ -19922,6 +19917,23 @@ def build_snapshot(raw_matches: list) -> dict:
                     f"[proximos] {match.get('local','')} - {match.get('visitante','')}: "
                     + ", ".join(f"{k}={v}" for k, v in proximos.items() if v)
                 )
+    con_actualidad = titulares_actuales = 0
+    for jornada in quiniela_jornadas:
+        for match in jornada.get("matches", []):
+            try:
+                nuevas = _anadir_actualidad(match)
+            except Exception as exc:  # las noticias nunca tumban el ciclo
+                LOGGER.warning(
+                    "actualidad_fallo partido=%s-%s error=%s", match.get("local", ""), match.get("visitante", ""), exc
+                )
+                continue
+            con_actualidad += bool(nuevas)
+            titulares_actuales += nuevas
+    LOGGER.info(
+        "actualidad partidos=%s titulares=%s google_peticiones=%s google_429=%s google_omitidas=%s",
+        con_actualidad, titulares_actuales, _RITMO_NOTICIAS.peticiones, _RITMO_NOTICIAS.rechazos,
+        _RITMO_NOTICIAS.omitidas,
+    )
     if tablas_retiradas:
         print(f"[tabla] {tablas_retiradas} clasificaciones de otra liga retiradas de partidos guardados")
     if rumores_retirados:
