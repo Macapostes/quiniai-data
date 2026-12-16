@@ -49,12 +49,28 @@ class LaPaginaPublicadaSigueEnteraTests(unittest.TestCase):
     def test_existe(self):
         self.assertTrue(os.path.exists(PAGINA), "falta docs/monitor/index.html")
 
-    def test_conserva_el_panel_de_admin(self):
+    def test_desde_aqui_se_llega_al_panel(self):
         """Las dos veces que se rompio, el sintoma fue este: volvia la pagina
-        de siempre y la pestana nueva ya no estaba."""
+        de siempre y no habia forma de llegar al panel.
+
+        Hasta el 16/12/2026 el panel venia metido en un <iframe>. Desde esa
+        fecha esta pagina solo redirige, porque el monitor del bot ya sale
+        dentro del propio panel y el envoltorio ensenaba dos veces lo mismo.
+        Lo que se vigila sigue siendo lo mismo: que desde esta direccion se
+        llegue al panel, por el camino que sea.
+        """
         html = _pagina()
-        self.assertIn("<iframe", html)
         self.assertIn("/admin/panel", html)
+        self.assertTrue(
+            "<iframe" in html.lower() or 'http-equiv="refresh"' in html.lower(),
+            "ni lo embebe ni redirige: desde aqui ya no se llega al panel",
+        )
+
+    def test_si_redirige_deja_tambien_un_enlace(self):
+        """Un refresh a secas deja tirado a quien lo tenga desactivado."""
+        html = _pagina()
+        if 'http-equiv="refresh"' in html.lower():
+            self.assertIn('<a ', html, "redirige sin dejar un enlace a mano")
 
     def test_no_lleva_marcas_de_conflicto(self):
         """Una vez se subieron con el fichero, y el navegador reventaba con un
