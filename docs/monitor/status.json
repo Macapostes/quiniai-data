@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T13:26:24.860639+00:00",
-  "snapshot_generated_at": "2026-12-16T13:26:19.310031+00:00",
+  "generated_at": "2026-12-16T19:57:32.083203+00:00",
+  "snapshot_generated_at": "2026-12-16T19:57:26.642121+00:00",
   "ok": true,
   "last_error": "",
   "poll_seconds": 7200,
@@ -29,9 +29,9 @@
   },
   "structured_db_summary": {
     "teams": 146,
-    "matches": 147,
+    "matches": 144,
     "referees": 29,
-    "last_pruned_at": "2026-12-16T13:26:19.293370+00:00"
+    "last_pruned_at": "2026-12-16T19:57:26.625370+00:00"
   },
   "quiniela_integrity": {
     "ok": true,
@@ -39,15 +39,6 @@
     "mismatch_count": 0
   },
   "last_runs": [
-    {
-      "started_at": "2026-12-13T10:20:05.132693+00:00",
-      "finished_at": "2026-12-13T10:34:41.248042+00:00",
-      "ok": true,
-      "duration_seconds": 876.12,
-      "monitored_matches": 136,
-      "tracked_matches": 60,
-      "current_jornada": 30
-    },
     {
       "started_at": "2026-12-13T19:00:01.908362+00:00",
       "finished_at": "2026-12-13T19:30:28.536389+00:00",
@@ -143,6 +134,15 @@
       "finished_at": "2026-12-16T13:26:24.859757+00:00",
       "ok": true,
       "duration_seconds": 1582.14,
+      "monitored_matches": 131,
+      "tracked_matches": 60,
+      "current_jornada": 31
+    },
+    {
+      "started_at": "2026-12-16T19:20:04.975696+00:00",
+      "finished_at": "2026-12-16T19:57:32.082337+00:00",
+      "ok": true,
+      "duration_seconds": 2247.11,
       "monitored_matches": 131,
       "tracked_matches": 60,
       "current_jornada": 31
@@ -397,8 +397,8 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "low",
-              "score": 8,
-              "reason": "",
+              "score": 34,
+              "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
@@ -845,8 +845,8 @@
           "travel_km": 700.1,
           "weather": {
             "temperature_c": 18.7,
-            "precipitation_probability": 36,
-            "wind_speed_kmh": 24.7
+            "precipitation_probability": 43,
+            "wind_speed_kmh": 19.8
           },
           "referee": {
             "name": "no confirmado",
@@ -873,6 +873,24 @@
               "team": "Sevilla",
               "items": [
                 {
+                  "player_name": "Grave",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Grave lesión en el Sevilla FC: Peque se rompe el ligamento cruzado y se pierde lo que resta de temporada - El MIRA",
+                  "source": "El MIRA",
+                  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVGZ0ZERUaDdaenotdjRFR1JwU01RcmFTZWVKSGYxRGdPa2pFc1hicmJac0NUMWFieFhhZ0R0X3JSaUg4Smc5d0RpVHM3VXRRWXdISTY5N3J0ZDh4VWZMUHBWeEpjNm5sWjNXT2k0YnpxOE1nekNpclBCc1hKVno2MDlhNk9LWFZ2REFKTjlWajhhaUFJSmJZd0UtcldITEd3RG9DV1hDWHZfc1NVTDZhaF9aRzF0ZGhGWHNZNXBQVmQwVUxHaVp5VGhIcDlvVlVmeks4NVVadVhmTUNa?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 15:06:49 GMT"
+                },
+                {
+                  "player_name": "Peque",
+                  "verificado": true,
+                  "status": "watch",
+                  "headline": "Grave lesión en el Sevilla FC: Peque se rompe el ligamento cruzado y se pierde lo que resta de temporada - El MIRA",
+                  "source": "El MIRA",
+                  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVGZ0ZERUaDdaenotdjRFR1JwU01RcmFTZWVKSGYxRGdPa2pFc1hicmJac0NUMWFieFhhZ0R0X3JSaUg4Smc5d0RpVHM3VXRRWXdISTY5N3J0ZDh4VWZMUHBWeEpjNm5sWjNXT2k0YnpxOE1nekNpclBCc1hKVno2MDlhNk9LWFZ2REFKTjlWajhhaUFJSmJZd0UtcldITEd3RG9DV1hDWHZfc1NVTDZhaF9aRzF0ZGhGWHNZNXBQVmQwVUxHaVp5VGhIcDlvVlVmeks4NVVadVhmTUNa?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 15:06:49 GMT"
+                },
+                {
                   "player_name": "Quinta",
                   "verificado": false,
                   "status": "out",
@@ -880,15 +898,6 @@
                   "source": "Estadio Deportivo",
                   "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPd2NENk1sRHl4LU5FVVkxbmhtUEs1RzJxa3BIaTdWbHEtbGRuczBVbk9EMWtyeUZDeWJPSEhzc19uSzFGQXQwMWoxR3VIc09nWVFzVXRKTktqOTFFTGdzWlVzRlNMakZfeEdjdUxUZ3ZtamNYTjViNW1ocUtvMndkOWVTUkRsQjlGQm50TkFqd1ZCNlY1VGpnSENEdHRNWFdGOHF0bG9rY3RDbnZkMW1hZVZQN0hCZ2VPS3NqZVVCSTEyMlQ1cTlhRFd0aG9SN2dGMEx3R3h4SUh4TEM5N0Z2bmhNZXo5S2tjVXBDeTl2cGJWT0h3UXBiYVAzUmpjaEU3OHE5RU9UOTJvZw?oc=5",
                   "published_at": "Mon, 14 Dec 2026 17:33:10 GMT"
-                },
-                {
-                  "player_name": "Peque",
-                  "verificado": true,
-                  "status": "watch",
-                  "headline": "Otro contratiempo en el Sevilla: \"Peque es la mala noticia, parece una lesión grave\" - Estadio Deportivo",
-                  "source": "Estadio Deportivo",
-                  "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPTTBnRlU1Q2RzcXJzYUZlcGFqdHY2RndVWW5yRXJZbkRzd1BPdnM4VEZZQzg2WUppWVJ5TkVhOVpMcEV6UnZpeDUyZ1JTNkhNcnlhemo4ZkFKN0R3dF9HRUlLS3NXRlZBM2hDM0hrQy1Zd2xzRWdlVnBmSlBlY19WTUN6eGhlTlZveElrcHNVVEFlSl9zTURWdVBfREROWTJva3pYX1FTUlpoQTB0cmFXR1JQV3c3SHlXUFU3T2twRGQ1bjlZSG9QcklqUlpRVGxqUDZOVTllMlg1S3RyekpsVzBLTlI1dw?oc=5",
-                  "published_at": "Tue, 15 Dec 2026 23:59:15 GMT"
                 },
                 {
                   "player_name": "Peque Fernández",
@@ -916,21 +925,30 @@
                   "source": "Estadio Deportivo",
                   "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPNUxVaUR6LTdRYXd6UDZaOXB0eGFZcFlkMkU4a3BfeDZWU094cmdFVUlBVWlvdzZvT2JSeWxqN2xaSjM1T25QX25Mak9SemVRQmExZE1Iakk0d2xjd24wbGREUDFnODJPM21nUFlGVzJRVEZrRjBsMk1wdjJhSjhDdWhRWXNReV9jNVgxQXZkR0t6ZVllWFRvTmFHZzcxeDlKV19HZkZURnFVR1YwS2RYMkk2cXF2dERYd2lMOWdZX1dsbFFjNElIS3BNakoyZGx0RnRJc2NrUzdBQUt5SVh6OTA5Z3oyN3UwTm1Nd1hLR1RuWi1XWDNWRmw1aEZVWnB5MWI0?oc=5",
                   "published_at": "Sun, 13 Dec 2026 11:50:09 GMT"
+                },
+                {
+                  "player_name": "Preocupación",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Preocupación en el Sevilla por la lesión de Peque en Copa - KarloBag.eu",
+                  "source": "KarloBag.eu",
+                  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRlFIbDRyN2ZycHRTMnZNa18zdVU5djh0STRNdHRlbkROUllqMGxHUXFwMnJWX0dlZzRsT05ZdDlpcVlsdjc5TkRRemlpVkl1QjZ6S0o1S1ZkazBuWXRzWmY3V3pNd2Q3VmtHUWtXR1hrWUt4RWpEQWtWN0d6Z1JTZC1pbElVUUZ6RktBOTlTSGUxN1pVV0tKWlNSRUR2b3RhN0lFdGZ1RGZwWERyNnh1WGtjNnNOMVNCSGc?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 08:15:03 GMT"
                 }
               ],
-              "count": 5,
+              "count": 7,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 18
+              "source_items_checked": 17
             },
             "away": {
               "team": "Real Racing Club de Santander",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 11
+              "source_items_checked": 9
             }
           },
-          "context_updated_at": "2026-12-16T13:14:49.655477+00:00",
+          "context_updated_at": "2026-12-16T19:36:49.846634+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -949,10 +967,10 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 5,
+              "injury_items": 7,
               "availability_items": 20,
-              "official_items": 2,
-              "match_items": 2,
+              "official_items": 1,
+              "match_items": 1,
               "team_items": 45,
               "season_transition_items": 22,
               "verified_teams": 2,
@@ -1682,9 +1700,9 @@
           },
           "travel_km": 294.4,
           "weather": {
-            "temperature_c": 20.6,
-            "precipitation_probability": 14,
-            "wind_speed_kmh": 16.3
+            "temperature_c": 21.3,
+            "precipitation_probability": 6,
+            "wind_speed_kmh": 23.4
           },
           "referee": {
             "name": "no confirmado",
@@ -1711,6 +1729,33 @@
               "team": "Valencia",
               "items": [
                 {
+                  "player_name": "Quién",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "Quién es Hugo Guijarro, el canterano que completa la convocatoria del Valencia CF para Copa tras la baja de Javi Guerra - El Desmarque",
+                  "source": "El Desmarque",
+                  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORERsX01YbjBZRWR6ejdOUkhHeFgzZDZnRkltUnFPZWQ5eTBLZDcyMUM5UEFhck1xRkI5NE9xckJRRElpVVZrc3otb3RScnVHaENwWHZWUFVhcml6d3doRGtKZWp4a09VbE9KWVMzelV4QllzcUZnZkVQaHBfcGhLM19TeHNCenlFbDJfX1pwdlVfXzEyTXRWY3BHWGVtYXR2RFJ3aGkxcjBmck0?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 09:33:13 GMT"
+                },
+                {
+                  "player_name": "Hugo Guijarro",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "Quién es Hugo Guijarro, el canterano que completa la convocatoria del Valencia CF para Copa tras la baja de Javi Guerra - El Desmarque",
+                  "source": "El Desmarque",
+                  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORERsX01YbjBZRWR6ejdOUkhHeFgzZDZnRkltUnFPZWQ5eTBLZDcyMUM5UEFhck1xRkI5NE9xckJRRElpVVZrc3otb3RScnVHaENwWHZWUFVhcml6d3doRGtKZWp4a09VbE9KWVMzelV4QllzcUZnZkVQaHBfcGhLM19TeHNCenlFbDJfX1pwdlVfXzEyTXRWY3BHWGVtYXR2RFJ3aGkxcjBmck0?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 09:33:13 GMT"
+                },
+                {
+                  "player_name": "Javi Guerra",
+                  "verificado": true,
+                  "status": "out",
+                  "headline": "Quién es Hugo Guijarro, el canterano que completa la convocatoria del Valencia CF para Copa tras la baja de Javi Guerra - El Desmarque",
+                  "source": "El Desmarque",
+                  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORERsX01YbjBZRWR6ejdOUkhHeFgzZDZnRkltUnFPZWQ5eTBLZDcyMUM5UEFhck1xRkI5NE9xckJRRElpVVZrc3otb3RScnVHaENwWHZWUFVhcml6d3doRGtKZWp4a09VbE9KWVMzelV4QllzcUZnZkVQaHBfcGhLM19TeHNCenlFbDJfX1pwdlVfXzEyTXRWY3BHWGVtYXR2RFJ3aGkxcjBmck0?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 09:33:13 GMT"
+                },
+                {
                   "player_name": "Javier Aguirre",
                   "verificado": false,
                   "status": "out",
@@ -1720,9 +1765,9 @@
                   "published_at": "Fri, 11 Dec 2026 11:55:59 GMT"
                 }
               ],
-              "count": 1,
+              "count": 4,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 23
+              "source_items_checked": 26
             },
             "away": {
               "team": "Espanyol",
@@ -1744,14 +1789,23 @@
                   "source": "AllFootball",
                   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOLURPUThjZEJUcFF5R0Vma3haRW82LU56cVVMUHV1NWNZOVBXYjlwa0xDenFYVEw0MG81bVYyNXlJdzc4LWNuck5DWHB1SHdpRDhXMll1Q3R2ZVZlQnRnOFpvcU5RWjNTejdXbDRYNkRlZ0RzYXVjeU5JVjNWSUNJWW92UTRoa055YzVhaTBucGg1YTJ1?oc=5",
                   "published_at": "Tue, 15 Dec 2026 19:13:48 GMT"
+                },
+                {
+                  "player_name": "Monchi",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "La lesión de Moscardo obliga a Monchi a cambiar el plan de enero en el Espanyol; dos nombres - El Nacional.cat",
+                  "source": "El Nacional.cat",
+                  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQRUZJZG8yZWEyTjQ4dm1EeVN2Uk1QblkxY1hEMndYWFdUMmJoUkk0TVpvZW92d2g2T1A4c3k0V0dTSENxX2x4RVg4VnB4bXBRaUlkeTdZQ0tYcE5QN2dNdm9FV1ZrRG5icDVXamhYWW1JYW5xLUowQ3ozbkVXNDNnQ0VSQmR1bjVmdTVtR0xSX0c4UXdaV09xNHhJZU5jQUtnLWZlRnBFQlUySzlmSW0tSzhhWU80TnJIcThRVmhWRXZJRGlkS2xF?oc=5",
+                  "published_at": "Wed, 09 Dec 2026 10:35:00 GMT"
                 }
               ],
-              "count": 2,
+              "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 13
+              "source_items_checked": 17
             }
           },
-          "context_updated_at": "2026-12-16T13:15:00.425839+00:00",
+          "context_updated_at": "2026-12-16T19:37:50.090017+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -1770,11 +1824,11 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 3,
-              "availability_items": 21,
+              "injury_items": 7,
+              "availability_items": 25,
               "official_items": 3,
-              "match_items": 3,
-              "team_items": 48,
+              "match_items": 6,
+              "team_items": 49,
               "season_transition_items": 24,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -2349,8 +2403,8 @@
           },
           "travel_km": 345.0,
           "weather": {
-            "temperature_c": 8.6,
-            "precipitation_probability": 85,
+            "temperature_c": 9.1,
+            "precipitation_probability": 75,
             "wind_speed_kmh": 21.6
           },
           "referee": {
@@ -2379,7 +2433,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 22
+              "source_items_checked": 23
             },
             "away": {
               "team": "Villarreal",
@@ -2414,10 +2468,10 @@
               ],
               "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 15
+              "source_items_checked": 19
             }
           },
-          "context_updated_at": "2026-12-16T13:22:50.065216+00:00",
+          "context_updated_at": "2026-12-16T19:46:05.335468+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -2437,10 +2491,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 3,
-              "availability_items": 23,
+              "availability_items": 24,
               "official_items": 2,
-              "match_items": 7,
-              "team_items": 33,
+              "match_items": 8,
+              "team_items": 35,
               "season_transition_items": 13,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -2689,7 +2743,7 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "medium",
-              "score": 70,
+              "score": 44,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -3008,9 +3062,9 @@
           },
           "travel_km": 400.1,
           "weather": {
-            "temperature_c": 14.0,
-            "precipitation_probability": 48,
-            "wind_speed_kmh": 8.0
+            "temperature_c": 15.3,
+            "precipitation_probability": 28,
+            "wind_speed_kmh": 6.3
           },
           "referee": {
             "name": "no confirmado",
@@ -3046,15 +3100,6 @@
                   "published_at": "Sun, 13 Dec 2026 11:02:00 GMT"
                 },
                 {
-                  "player_name": "Pedri",
-                  "verificado": true,
-                  "status": "watch",
-                  "headline": "Pedri se suma a la crisis de lesiones del Barcelona para enfrentar al Manchester City - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5QeHljYUNaUzByS1Faa1hLYUdnSWRHVVFWWmtSLUhLcHZWZGlFREU3VGdxSWtmVk1xa2hQSzdUQlE1ZW0ydkh1eTctYVFsYWM?oc=5",
-                  "published_at": "Mon, 07 Dec 2026 15:17:00 GMT"
-                },
-                {
                   "player_name": "Alineaciones",
                   "verificado": false,
                   "status": "out",
@@ -3071,6 +3116,15 @@
                   "source": "懂球帝",
                   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBMkcyaXUxVWRlbUNEaDR4djd3T1ZFUzJFcHY2Qm0xOTg0cVVWTGFRbnR2V0dfT0NkX3o2Wm5yZXRrUzdwd1dBM3JlUmg5QTFNaVM1OF9n?oc=5",
                   "published_at": "Sun, 13 Dec 2026 22:34:35 GMT"
+                },
+                {
+                  "player_name": "Necesitaba",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Samuel Umititi habla sin tapujos de su lesión en el Barcelona: \"Necesitaba ayuda y cariño\" - DAZN",
+                  "source": "DAZN",
+                  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQT1dCV0hOVjB5VFVhMTktSlFLSVFPX28yLWV0cWctcUJvSDZyNXRjSWV5cThtREVJeExZamdfc0x6Mnc3MVk2cGZaOTB6a1dRZzZpN2o1UnoyeHpfbTdDMjVxcm16U3JVT2dubjE2TlMxV2JlRnFQQ19ya0dTVHh6UUxTUjBXZ3YzUUU4cC1oTEU2NmlvY0IxdjZiaUJ3YUpXSWFQa1pEdGpBdlk4WHVWWGZBN2NVYzR6WmE3dUV1QXNnQk5YWXpjc2Z5SXJrZTQ?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 16:33:42 GMT"
                 },
                 {
                   "player_name": "Samuel Umtiti Revela",
@@ -3100,6 +3154,15 @@
                   "published_at": "Tue, 15 Dec 2026 15:01:05 GMT"
                 },
                 {
+                  "player_name": "Pedri",
+                  "verificado": true,
+                  "status": "out",
+                  "headline": "Pedri, lesionado: qué le pasa, qué lesión tiene, cuánto tiempo estará de baja y qué partidos se perderá con el FC Barcelona - DAZN",
+                  "source": "DAZN",
+                  "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOcjdpUVJIOEhHTkdJeWhVbXppNVRTS3hyZEhmcE9MTzJWdHZWRjZCaHhvRk8xUGdvNExtVXVvVk1zbWVaX0NFcURLMnBKbnNIYlQ0b3ZldHZQc0tHUkN5RGU3LUtRWWxuWlRWeUVKbVhpQnRKQ2JpZ0huQUl3WldGLU1HaXp6TUwwc3NkeUZtYkMxdnJ3M1p2dUJfb1VUVGhUNHYtUF9TM0VwOHBjX2xCN2lYMTd6OURseDMxTHZJcmVZWUZzU3QxSjFoSUNscEpOcjlEMkEtMjI4WW9udWJfU0tlTFFPUHAzUHIwQ2hyVUhXc3plUF9SYmV5cVpGZw?oc=5",
+                  "published_at": "Mon, 14 Dec 2026 17:35:37 GMT"
+                },
+                {
                   "player_name": "Xavi Espart",
                   "verificado": true,
                   "status": "watch",
@@ -3109,38 +3172,19 @@
                   "published_at": "Mon, 14 Dec 2026 11:08:00 GMT"
                 }
               ],
-              "count": 8,
+              "count": 9,
               "verification_status": "confirmed_absences",
               "source_items_checked": 27
             },
             "away": {
               "team": "Real Sociedad",
-              "items": [
-                {
-                  "player_name": "Jon Martín",
-                  "verificado": true,
-                  "status": "out",
-                  "headline": "Jon Martín, ausente por sanción ante el Torreense, baja por precaución en la sesión vespertina de la Real Sociedad - El Diario Vasco",
-                  "source": "El Diario Vasco",
-                  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOR25qZ0tOMFFvcXRCRGlyZEpOMV9mNXFKWFFTMnZpOEQ2c2dpOFBDRjdwTGdHbnFJR3AtalBEM1U4d0s3dzdiTXNZYl9QREx2SF9pMHAtbm50UFVLRkdkVXdVaHJlVFZBZDEzUDgxM3U4YUhBaFB6ZXFwX2UyYnBzUFZzNTBWN0ZJSGNTZUItdzBXN3Rma1M4U1NlYmk3R0wwbUp2b2V1alZUZ21qMlAyMdIBtgFBVV95cUxONFlaSkFtQlcwWGk4a21QVHBjM2kwZnpFX1QzSURpSFdNd1RQZFk4OEtuSV9IR2JzOTV4ZDJpOUpKVHBIb2pWSGdmektxamtrU0hjb2dhbTFQekplNUVjcW5JYy1CeDBBcDZmaXFJdGU4VFM1aVJsek5XQzFmTzZVTnpiZlgxbW42azlmTlZndzI4bDZXNEFPZU1DbjhTYXlHaEgwWGhpUXNTU3Q0eU9Kb1pWQVVhQQ?oc=5",
-                  "published_at": "Tue, 08 Dec 2026 19:00:21 GMT"
-                },
-                {
-                  "player_name": "Torreense",
-                  "verificado": false,
-                  "status": "out",
-                  "headline": "Jon Martín, ausente por sanción ante el Torreense, baja por precaución en la sesión vespertina de la Real Sociedad - El Diario Vasco",
-                  "source": "El Diario Vasco",
-                  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOR25qZ0tOMFFvcXRCRGlyZEpOMV9mNXFKWFFTMnZpOEQ2c2dpOFBDRjdwTGdHbnFJR3AtalBEM1U4d0s3dzdiTXNZYl9QREx2SF9pMHAtbm50UFVLRkdkVXdVaHJlVFZBZDEzUDgxM3U4YUhBaFB6ZXFwX2UyYnBzUFZzNTBWN0ZJSGNTZUItdzBXN3Rma1M4U1NlYmk3R0wwbUp2b2V1alZUZ21qMlAyMdIBtgFBVV95cUxONFlaSkFtQlcwWGk4a21QVHBjM2kwZnpFX1QzSURpSFdNd1RQZFk4OEtuSV9IR2JzOTV4ZDJpOUpKVHBIb2pWSGdmektxamtrU0hjb2dhbTFQekplNUVjcW5JYy1CeDBBcDZmaXFJdGU4VFM1aVJsek5XQzFmTzZVTnpiZlgxbW42azlmTlZndzI4bDZXNEFPZU1DbjhTYXlHaEgwWGhpUXNTU3Q0eU9Kb1pWQVVhQQ?oc=5",
-                  "published_at": "Tue, 08 Dec 2026 19:00:21 GMT"
-                }
-              ],
-              "count": 2,
-              "verification_status": "confirmed_absences",
-              "source_items_checked": 17
+              "items": [],
+              "count": 0,
+              "verification_status": "sources_checked_no_confirmed_absence",
+              "source_items_checked": 16
             }
           },
-          "context_updated_at": "2026-12-16T13:22:50.380212+00:00",
+          "context_updated_at": "2026-12-16T19:46:05.611726+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -3159,15 +3203,15 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 10,
-              "availability_items": 27,
+              "injury_items": 9,
+              "availability_items": 25,
               "official_items": 4,
               "match_items": 8,
-              "team_items": 31,
+              "team_items": 30,
               "season_transition_items": 13,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
-              "away_roster_status": "confirmed_absences",
+              "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
@@ -3825,9 +3869,9 @@
           },
           "travel_km": 413.6,
           "weather": {
-            "temperature_c": 11.8,
+            "temperature_c": 12.3,
             "precipitation_probability": 3,
-            "wind_speed_kmh": 25.3
+            "wind_speed_kmh": 18.4
           },
           "referee": {
             "name": "no confirmado",
@@ -3909,10 +3953,10 @@
               ],
               "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 23
+              "source_items_checked": 24
             }
           },
-          "context_updated_at": "2026-12-16T13:15:43.832517+00:00",
+          "context_updated_at": "2026-12-16T19:39:09.137175+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -4266,7 +4310,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "1 posibles altas u operaciones; 1 posibles salidas"
               },
               "away": {
@@ -4456,9 +4500,9 @@
           },
           "travel_km": 488.4,
           "weather": {
-            "temperature_c": 13.5,
-            "precipitation_probability": 21,
-            "wind_speed_kmh": 24.9
+            "temperature_c": 13.2,
+            "precipitation_probability": 9,
+            "wind_speed_kmh": 23.5
           },
           "referee": {
             "name": "no confirmado",
@@ -4485,6 +4529,24 @@
               "team": "Celta Vigo",
               "items": [
                 {
+                  "player_name": "Anxo Rodríguez",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Anxo Rodríguez, un nuevo problema por lesión para la defensa del Celta Fortuna de Fredi Álvarez - Metropolitano.gal",
+                  "source": "Metropolitano.gal",
+                  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNLVZXX0RaVFkwN0tsRkI5VjQzTGowQzg1TGE4Z3BhZjJaSFVhMzRBbjZZczNtYWU1S1ZJc0pVOXRwdzdKdGFBTnBPSEZuLVR1UXhTelhkLTJrLXFQXzEwYy03ZmVabi1NWTdiYzItVkV6RHpJVEJvbWVoalJ6NmE5WFpyN3Z1ZGpVSjRod2RmZ2pnN3QzYV9uVG1GNGtNakZNcDBmOWM1OFdjZFJJQUpzVkVTY3dDcFJXQkNUS0Y0MW9qeGhOQ3ZfUmdjeEplR2Fh0gHWAUFVX3lxTE5ZNHVtOW9HcFIzS0hDenllTnpKUWM1TGJrbnRnVUwwLVkxWU1VcHdjRTVZZ0FjY1hxVEFwYVpUVXB2ekxUTWg2SU9wSWR4WXRRM3NZSHNTM2x2TE92ZDZ2RHgzSkFhejlsdi12eFBHXzg2SlBnZFI0My1DZEM2dnVrakdLNWVYVzB6UWFkZWIybUlJMXg0RGtlM2NsMFd0UjZSN2ZpTkdiNDE0eEFvWFRwOWFOdUZ6MjdQaW1ONHV6SlozVlZFaGlZYXV1RFoyelJqNVhoeXc?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 17:50:07 GMT"
+                },
+                {
+                  "player_name": "Fredi Álvarez",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Anxo Rodríguez, un nuevo problema por lesión para la defensa del Celta Fortuna de Fredi Álvarez - Metropolitano.gal",
+                  "source": "Metropolitano.gal",
+                  "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNLVZXX0RaVFkwN0tsRkI5VjQzTGowQzg1TGE4Z3BhZjJaSFVhMzRBbjZZczNtYWU1S1ZJc0pVOXRwdzdKdGFBTnBPSEZuLVR1UXhTelhkLTJrLXFQXzEwYy03ZmVabi1NWTdiYzItVkV6RHpJVEJvbWVoalJ6NmE5WFpyN3Z1ZGpVSjRod2RmZ2pnN3QzYV9uVG1GNGtNakZNcDBmOWM1OFdjZFJJQUpzVkVTY3dDcFJXQkNUS0Y0MW9qeGhOQ3ZfUmdjeEplR2Fh0gHWAUFVX3lxTE5ZNHVtOW9HcFIzS0hDenllTnpKUWM1TGJrbnRnVUwwLVkxWU1VcHdjRTVZZ0FjY1hxVEFwYVpUVXB2ekxUTWg2SU9wSWR4WXRRM3NZSHNTM2x2TE92ZDZ2RHgzSkFhejlsdi12eFBHXzg2SlBnZFI0My1DZEM2dnVrakdLNWVYVzB6UWFkZWIybUlJMXg0RGtlM2NsMFd0UjZSN2ZpTkdiNDE0eEFvWFRwOWFOdUZ6MjdQaW1ONHV6SlozVlZFaGlZYXV1RFoyelJqNVhoeXc?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 17:50:07 GMT"
+                },
+                {
                   "player_name": "Sebastián Cáceres",
                   "verificado": true,
                   "status": "watch",
@@ -4494,9 +4556,9 @@
                   "published_at": "Fri, 11 Dec 2026 11:00:00 GMT"
                 }
               ],
-              "count": 1,
+              "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 13
+              "source_items_checked": 12
             },
             "away": {
               "team": "Atlético Madrid",
@@ -4561,16 +4623,25 @@
                   "status": "out",
                   "headline": "Sensible baja en el Atlético de Madrid: QUERIDO jugador se pierde lo que queda de 2026 por lesión - Exitosa Noticias",
                   "source": "Exitosa Noticias",
-                  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSEpwSHIzYzNCOENZaDhHUVNEMDh6eEZ2OG9zeXhfNExuOV9QeE5RRzZJNlZZZHRraHhJSjlNRHY4cGhwUG1pckhpUFlnSnVFRWc0Tl93cXFaNnF1cjFZNjZSanVqbm5pTFdEalE1WlZhZFkxSld0N21Jd2llWmx6bXFaUGo5T2RlN1d1THlDYWZuSkZMNVBmV2pkU0k5RU1ydkc3eVJ4TlNxM0U4aEt5aTlaX0c4dFI3dXowNk93?oc=5",
-                  "published_at": "Fri, 11 Dec 2026 17:50:00 GMT"
+                  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbl9Yb0d2WVJZQ1Y1MlhodFdaSk05TXphSHhPRXNwTDdJc2N4VzdIeEVNNXJYeVlMNVhtdE9MYlFtR2gtcjNOWkI0eDJWcEpnNGhKQzdyU2JpYVA4Y1JBS280Q2hnQ3AwMEVXWXltZ3hhTHQ0U0N6QnpOOENTRllvektnX3dROGwwUHVfcjFqUHNXbUp2OWJnVjBzNEExX0kzY0RpblJIRmxkM3FUT19nX1dOM0I5ZHRyY1FGMFFSYm5KTnc?oc=5",
+                  "published_at": "Fri, 11 Dec 2026 18:54:24 GMT"
+                },
+                {
+                  "player_name": "Importante",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "Importante baja confirmada en el Atlético de Madrid para recibir al Valencia - Superdeporte",
+                  "source": "Superdeporte",
+                  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSHdCY0hILV9zV25uQlptRXRnZUtFb3diMVdRMlZvMnlSU3RTX3RYM25iVmw2UjRjbF8xOGVIcXZwUTRrOE14LXU1Z0g3Y1RkNnIyY1dMNGcwRFZGME8yaXlBRWdPOERXUEFQWGRnbWNOTXJUd0gxYlBYbm91RVI1Vk5DTkljQzNSMmtaMWZ5NS1BaWpIc2lQWkQwSmt0U3hjUWlUcG94S2hfd1dx0gGyAUFVX3lxTE1SbFpCZjU3UFZEb2p3endvVzZDb1Q5dkR6S2lVRnpsTzlTRlpQQlRiWHc1UDJ5Nk5KWnh4cGpmdVpMYl9DVXVLOGpBb3hwSGpyNTdPanhPMS1IWHp2QTU0cG1ia1hNcE5VbzZXeVRIdE02NnZOQV9VeXZIVVZ2d3pya1lMZXI3NmtCUXcxeWNpVEU5b0pGLW45SG4tdDFEaVVHYjFacnlXcTRMOUZLNnJPT0E?oc=5",
+                  "published_at": "Fri, 11 Dec 2026 16:26:30 GMT"
                 }
               ],
-              "count": 7,
+              "count": 8,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 23
+              "source_items_checked": 22
             }
           },
-          "context_updated_at": "2026-12-16T13:16:44.022458+00:00",
+          "context_updated_at": "2026-12-16T19:39:19.695530+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -4589,12 +4660,12 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 8,
+              "injury_items": 11,
               "availability_items": 19,
               "official_items": 5,
-              "match_items": 1,
-              "team_items": 38,
-              "season_transition_items": 13,
+              "match_items": 0,
+              "team_items": 37,
+              "season_transition_items": 12,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
@@ -5134,9 +5205,9 @@
           },
           "travel_km": 535.1,
           "weather": {
-            "temperature_c": 5.4,
-            "precipitation_probability": 68,
-            "wind_speed_kmh": 27.6
+            "temperature_c": 6.2,
+            "precipitation_probability": 57,
+            "wind_speed_kmh": 23.0
           },
           "referee": {
             "name": "no confirmado",
@@ -5174,7 +5245,7 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 7
+              "source_items_checked": 6
             },
             "away": {
               "team": "Elche CF",
@@ -5194,7 +5265,7 @@
               "source_items_checked": 17
             }
           },
-          "context_updated_at": "2026-12-16T13:22:50.574618+00:00",
+          "context_updated_at": "2026-12-16T19:46:05.781721+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -5214,10 +5285,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 2,
-              "availability_items": 17,
+              "availability_items": 18,
               "official_items": 1,
               "match_items": 1,
-              "team_items": 32,
+              "team_items": 33,
               "season_transition_items": 12,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -5471,7 +5542,7 @@
             },
             "away_rotation_context": {
               "risk": "medium",
-              "score": 44,
+              "score": 54,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -5764,9 +5835,9 @@
           },
           "travel_km": 508.0,
           "weather": {
-            "temperature_c": 12.3,
-            "precipitation_probability": 28,
-            "wind_speed_kmh": 21.1
+            "temperature_c": 12.1,
+            "precipitation_probability": 26,
+            "wind_speed_kmh": 14.0
           },
           "referee": {
             "name": "no confirmado",
@@ -5818,6 +5889,15 @@
                   "published_at": "Tue, 15 Dec 2026 11:06:59 GMT"
                 },
                 {
+                  "player_name": "Dean Huijsen",
+                  "verificado": true,
+                  "status": "watch",
+                  "headline": "Real Madrid: qué partidos se pierde Dean Huijsen por lesión - ESPN Deportes",
+                  "source": "ESPN Deportes",
+                  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdGNhSVFSTHhYYm8xOUsyVTRoMklEOVFJNThzUGVMeFZ3bmEzLUtYek9GUDM0eWR4TmF0SENYTzh4MWtRY2JwbERScEp5SVBZeFNnQzF1bTk2MF9VSjFhdEVDWGtMazJCSEJWWHZfcHcxZTlzY2FaMXRjeXF2R2dmV1JsbzZDR0J3VVg4UE52eUpBOFRXa2lFOHRXbDhyZzlBbXlUcw?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 17:25:00 GMT"
+                },
+                {
                   "player_name": "Tchouaméni",
                   "verificado": true,
                   "status": "out",
@@ -5845,12 +5925,12 @@
                   "published_at": "Sun, 13 Dec 2026 03:21:00 GMT"
                 }
               ],
-              "count": 5,
+              "count": 6,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 20
+              "source_items_checked": 21
             }
           },
-          "context_updated_at": "2026-12-16T13:22:50.774045+00:00",
+          "context_updated_at": "2026-12-16T19:46:06.073873+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -5869,11 +5949,11 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 5,
+              "injury_items": 6,
               "availability_items": 15,
               "official_items": 0,
               "match_items": 1,
-              "team_items": 32,
+              "team_items": 33,
               "season_transition_items": 15,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -6108,7 +6188,7 @@
             },
             "away_rotation_context": {
               "risk": "low",
-              "score": 16,
+              "score": 8,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -6330,9 +6410,9 @@
           },
           "travel_km": 536.3,
           "weather": {
-            "temperature_c": 4.6,
-            "precipitation_probability": 90,
-            "wind_speed_kmh": 38.0
+            "temperature_c": 4.5,
+            "precipitation_probability": 94,
+            "wind_speed_kmh": 37.7
           },
           "referee": {
             "name": "no confirmado",
@@ -6360,7 +6440,7 @@
               "items": [],
               "count": 0,
               "verification_status": "not_verified",
-              "source_items_checked": 4
+              "source_items_checked": 5
             },
             "away": {
               "team": "Girona FC",
@@ -6395,10 +6475,10 @@
               ],
               "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 7
+              "source_items_checked": 5
             }
           },
-          "context_updated_at": "2026-12-16T13:18:34.952438+00:00",
+          "context_updated_at": "2026-12-16T19:40:21.647099+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 69,
@@ -6647,7 +6727,7 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "medium",
-              "score": 48,
+              "score": 40,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -6973,7 +7053,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "2 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de ascenso/descenso"
               },
               "evidence_count": 14,
@@ -6987,9 +7067,9 @@
           },
           "travel_km": 532.8,
           "weather": {
-            "temperature_c": 12.5,
+            "temperature_c": 9.7,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 5.4
+            "wind_speed_kmh": 6.5
           },
           "referee": {
             "name": "no confirmado",
@@ -7017,7 +7097,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 15
+              "source_items_checked": 13
             },
             "away": {
               "team": "Granada CF",
@@ -7046,7 +7126,7 @@
               "source_items_checked": 17
             }
           },
-          "context_updated_at": "2026-12-16T13:19:06.842674+00:00",
+          "context_updated_at": "2026-12-16T19:40:53.569780+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 75,
@@ -7069,9 +7149,9 @@
               "injury_items": 2,
               "availability_items": 14,
               "official_items": 0,
-              "match_items": 2,
-              "team_items": 38,
-              "season_transition_items": 15,
+              "match_items": 1,
+              "team_items": 37,
+              "season_transition_items": 14,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "confirmed_absences",
@@ -7681,6 +7761,15 @@
                   "published_at": "Fri, 11 Dec 2026 19:52:54 GMT"
                 },
                 {
+                  "player_name": "Luhay Hamido",
+                  "verificado": false,
+                  "status": "suspended",
+                  "headline": "Luhay Hamido podrá seguir viendo al Ceuta desde el palco pese a su sanción de ocho partidos - El Faro de Ceuta",
+                  "source": "El Faro de Ceuta",
+                  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMU0wYWVhQzFFaUtfMkpIakF4VGpBblZjVGhVNlZsVzVtRHdTVFM0c2dVbUpkSU9kbmpselVsODFSSXN5OGdaUzNNV0NJQ2d4R3hwUldlZ3B2M3hFTk1SNlpFSWFoWFNsOXBJVzNHMHlZeVFEOGxLLWx5TnJRUUVkbi1rbjdFSVpsaVBxakQ5YV82cEFJVnctRmRfVmhERjBmbmRRNjY5QjMwRkJpcUE?oc=5",
+                  "published_at": "Wed, 09 Dec 2026 10:21:59 GMT"
+                },
+                {
                   "player_name": "Alineaciones",
                   "verificado": false,
                   "status": "out",
@@ -7708,19 +7797,19 @@
                   "published_at": "Mon, 14 Dec 2026 02:47:57 GMT"
                 }
               ],
-              "count": 5,
+              "count": 6,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 8
+              "source_items_checked": 10
             },
             "away": {
               "team": "SD Eibar",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 9
+              "source_items_checked": 13
             }
           },
-          "context_updated_at": "2026-12-16T13:18:25.045643+00:00",
+          "context_updated_at": "2026-12-16T19:40:11.425856+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 75,
@@ -7740,8 +7829,8 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 5,
-              "availability_items": 11,
+              "injury_items": 6,
+              "availability_items": 12,
               "official_items": 0,
               "match_items": 3,
               "team_items": 24,
@@ -8326,9 +8415,9 @@
           },
           "travel_km": 2180.5,
           "weather": {
-            "temperature_c": 14.4,
-            "precipitation_probability": 12,
-            "wind_speed_kmh": 6.1
+            "temperature_c": 17.8,
+            "precipitation_probability": 5,
+            "wind_speed_kmh": 11.2
           },
           "referee": {
             "name": "no confirmado",
@@ -8373,10 +8462,10 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 15
+              "source_items_checked": 14
             }
           },
-          "context_updated_at": "2026-12-16T13:18:13.521915+00:00",
+          "context_updated_at": "2026-12-16T19:40:00.816161+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 75,
@@ -8397,10 +8486,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
-              "availability_items": 5,
+              "availability_items": 4,
               "official_items": 0,
               "match_items": 1,
-              "team_items": 27,
+              "team_items": 25,
               "season_transition_items": 15,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -8624,7 +8713,7 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "low",
-              "score": 8,
+              "score": 16,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -8870,9 +8959,9 @@
           },
           "travel_km": 377.4,
           "weather": {
-            "temperature_c": 9.7,
-            "precipitation_probability": 99,
-            "wind_speed_kmh": 29.6
+            "temperature_c": 9.9,
+            "precipitation_probability": 95,
+            "wind_speed_kmh": 25.4
           },
           "referee": {
             "name": "no confirmado",
@@ -8900,7 +8989,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 4
+              "source_items_checked": 5
             },
             "away": {
               "team": "Leganés",
@@ -8920,7 +9009,7 @@
               "source_items_checked": 5
             }
           },
-          "context_updated_at": "2026-12-16T13:18:55.693652+00:00",
+          "context_updated_at": "2026-12-16T19:40:42.249718+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 75,
@@ -8944,7 +9033,7 @@
               "availability_items": 5,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 15,
+              "team_items": 16,
               "season_transition_items": 9,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -9566,9 +9655,9 @@
           },
           "travel_km": 1934.5,
           "weather": {
-            "temperature_c": 21.4,
-            "precipitation_probability": 5,
-            "wind_speed_kmh": 16.4
+            "temperature_c": 21.6,
+            "precipitation_probability": 2,
+            "wind_speed_kmh": 19.4
           },
           "referee": {
             "name": "no confirmado",
@@ -9615,7 +9704,7 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 11
+              "source_items_checked": 12
             },
             "away": {
               "team": "Oviedo",
@@ -9641,10 +9730,10 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 14
+              "source_items_checked": 13
             }
           },
-          "context_updated_at": "2026-12-16T13:18:45.162755+00:00",
+          "context_updated_at": "2026-12-16T19:40:31.845699+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 75,
@@ -9665,10 +9754,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 4,
-              "availability_items": 12,
+              "availability_items": 11,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 37,
+              "team_items": 36,
               "season_transition_items": 17,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -9923,7 +10012,7 @@
             },
             "away_rotation_context": {
               "risk": "medium",
-              "score": 70,
+              "score": 52,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -10115,9 +10204,9 @@
           },
           "travel_km": 705.7,
           "weather": {
-            "temperature_c": 11.8,
-            "precipitation_probability": 98,
-            "wind_speed_kmh": 29.3
+            "temperature_c": 10.7,
+            "precipitation_probability": 85,
+            "wind_speed_kmh": 20.7
           },
           "referee": {
             "name": "no confirmado",
@@ -10145,7 +10234,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 5
+              "source_items_checked": 3
             },
             "away": {
               "team": "Real Betis",
@@ -10216,10 +10305,10 @@
               ],
               "count": 7,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 18
+              "source_items_checked": 16
             }
           },
-          "context_updated_at": "2026-12-16T13:22:51.151574+00:00",
+          "context_updated_at": "2026-12-16T19:46:06.441908+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -10239,8 +10328,8 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 7,
-              "availability_items": 14,
-              "official_items": 4,
+              "availability_items": 15,
+              "official_items": 2,
               "match_items": 1,
               "team_items": 22,
               "season_transition_items": 7,
@@ -10709,7 +10798,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "1 altas/refuerzos confirmados; 3 bajas/disponibilidad"
               },
               "evidence_count": 10,
@@ -10801,7 +10890,7 @@
               "source_items_checked": 5
             }
           },
-          "context_updated_at": "2026-12-16T13:20:00.872609+00:00",
+          "context_updated_at": "2026-12-16T19:42:35.655488+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -10824,8 +10913,8 @@
               "availability_items": 7,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 24,
-              "season_transition_items": 11,
+              "team_items": 23,
+              "season_transition_items": 10,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
@@ -11029,8 +11118,8 @@
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
-              "risk": "medium",
-              "score": 62,
+              "risk": "high",
+              "score": 80,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -11326,7 +11415,7 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 3
+              "source_items_checked": 2
             },
             "away": {
               "team": "Sunderland",
@@ -11352,10 +11441,10 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 8
+              "source_items_checked": 9
             }
           },
-          "context_updated_at": "2026-12-16T13:21:53.658049+00:00",
+          "context_updated_at": "2026-12-16T19:43:13.609097+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -11386,7 +11475,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (49.4%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue zona alta a 6 pts; visitante defiende salvacion con 2 pts de colchon | Local: 5 posibles altas u operaciones; 1 bajas/disponibilidad | Visitante: 3 altas/refuerzos confirmados | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Everton persigue zona alta a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 13 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (49.4%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue zona alta a 6 pts; visitante defiende salvacion con 2 pts de colchon | Local: 5 posibles altas u operaciones; 1 bajas/disponibilidad | Visitante: 3 altas/refuerzos confirmados | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo high) | Everton persigue zona alta a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 13 días).",
           "analysis_ready": true
         },
         {
@@ -11885,7 +11974,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-16T13:21:53.561863+00:00",
+          "context_updated_at": "2026-12-16T19:43:02.935268+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 69,
@@ -11910,7 +11999,7 @@
               "availability_items": 2,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 14,
+              "team_items": 13,
               "season_transition_items": 8,
               "verified_teams": 1,
               "home_roster_status": "confirmed_absences",
@@ -12304,7 +12393,7 @@
               "source_items_checked": 2
             }
           },
-          "context_updated_at": "2026-12-16T13:21:07.061083+00:00",
+          "context_updated_at": "2026-12-16T19:42:56.404393+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 72,
@@ -12839,7 +12928,7 @@
               "source_items_checked": 4
             }
           },
-          "context_updated_at": "2026-12-16T13:20:56.782375+00:00",
+          "context_updated_at": "2026-12-16T19:42:46.045790+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -13086,7 +13175,7 @@
             },
             "away_rotation_context": {
               "risk": "low",
-              "score": 16,
+              "score": 8,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -13353,6 +13442,15 @@
                   "published_at": "Fri, 11 Dec 2026 11:59:56 GMT"
                 },
                 {
+                  "player_name": "Van Dijk",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Liverpool: la lesión de Van Dijk pone fin a su racha - KarloBag.eu",
+                  "source": "KarloBag.eu",
+                  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSjVUbFpJUmRycC1TTUV3RlQ5bC1rT0dFRDh0YjF6QmMtaFpoMHpoTlYwZm5BWDFOR3dybVYtS2NiUUtYYkVVcXVRbWFkeVFqTFMwaWlhbkMtU1Y1TlVlV2RacmIwbldBQ2JIdnVJX0Z4c2wxRk1FZHRmcWJLc1czUEZEUWk3eFhMeHJMOURHQ3Z6Rk5PZk9rekVmc2RWN0hrNGN5X1k5aUpZRVVlT1Fiem1ma1p2TFIxZU5z?oc=5",
+                  "published_at": "Sat, 12 Dec 2026 18:19:36 GMT"
+                },
+                {
                   "player_name": "Ceri Holland",
                   "verificado": false,
                   "status": "out",
@@ -13369,15 +13467,6 @@
                   "source": "TUDN",
                   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSEpWb2xrNVgwT0NHOUI5RkVISnFEbkpUWFFsV1pvSXJRYWZpUDhGUU9Fd0dlakxiRHZaTXJFUjhMQkdmZ2pnR044QnNzTHpaWFd2emVENzRLSEgwNlM4NWdWY3pGby1NR0VUTm9yUjBrMlhTQXkzWnRDMFNHNFJRUHZDMmJ4RFRUQUdfdE1mN3VtU3FfLUZEQWYwejh0TFlZMEVCMktVM00?oc=5",
                   "published_at": "Tue, 15 Dec 2026 06:49:17 GMT"
-                },
-                {
-                  "player_name": "Van Dijk",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Liverpool: la lesión de Van Dijk pone fin a su racha - KarloBag.eu",
-                  "source": "KarloBag.eu",
-                  "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSjVUbFpJUmRycC1TTUV3RlQ5bC1rT0dFRDh0YjF6QmMtaFpoMHpoTlYwZm5BWDFOR3dybVYtS2NiUUtYYkVVcXVRbWFkeVFqTFMwaWlhbkMtU1Y1TlVlV2RacmIwbldBQ2JIdnVJX0Z4c2wxRk1FZHRmcWJLc1czUEZEUWk3eFhMeHJMOURHQ3Z6Rk5PZk9rekVmc2RWN0hrNGN5X1k5aUpZRVVlT1Fiem1ma1p2TFIxZU5z?oc=5",
-                  "published_at": "Sat, 12 Dec 2026 18:19:36 GMT"
                 },
                 {
                   "player_name": "Virgil",
@@ -13421,7 +13510,7 @@
               "source_items_checked": 12
             }
           },
-          "context_updated_at": "2026-12-16T13:21:53.794547+00:00",
+          "context_updated_at": "2026-12-16T19:43:23.950663+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -13441,10 +13530,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 10,
-              "availability_items": 15,
+              "availability_items": 16,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 22,
+              "team_items": 23,
               "season_transition_items": 7,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -13667,9 +13756,9 @@
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
-              "risk": "high",
-              "score": 94,
-              "reason": "la prensa reciente apunta a rotaciones/descanso",
+              "risk": "low",
+              "score": 16,
+              "reason": "",
               "next_high_importance_fixture": {}
             },
             "table_reliability": {
@@ -14028,19 +14117,19 @@
               ],
               "count": 4,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 5
+              "source_items_checked": 6
             },
             "away": {
               "team": "Manchester City",
               "items": [
                 {
-                  "player_name": "Premier",
-                  "verificado": false,
+                  "player_name": "Haaland",
+                  "verificado": true,
                   "status": "suspended",
-                  "headline": "El Manchester City se expone a la mayor sanción de su historia antes de jugar contra el Barça en la Champions: la Premier detalla todas sus infracciones - Crónica Global",
-                  "source": "Crónica Global",
-                  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNbnp6c3R1QWU1QkcxUDRHR19lTXBOUUFBU2lWRzloLXRlQzkwbmI5d2R0ZWk3aDUzM1R6X1g2Ykk0V0ZTb0tLRzVFcHF4c1ZiWTZ3UlhoYllaZzJZaFBpN0tjTC1PdFpYSFZGR0o0V0NXd2pjX3hJUlQ3dC13c2FhZFhhbVBxRDhoY2RqMXNFbUpDQTNtQ2R3VDFyU1NmRTlpY19TNXBMSWRJRjZzUVRmZmRQWG5jS3lmajJzdHJEaUQyRmF1WHFwVm45VFB3bXFNWTYwTHJpTmh3WTE30gHiAUFVX3lxTE44VFplbm5DZnBaVTJPX1R6TjI0a1lOZl9ZZktLZ3N3MDU1UThaUFlLRndqdGVqN1d6SHhURDRWRFFGSXFpM0pyUlBBQ0ZUQ3lzMzZUN1owN25BT0RESHAtR3Q3a0syUWdra3J1elYtS3pNT0JnSXJBUkFzVlVJZEdVdTVKaWYwSWFqak1lWEFjQTdUMmpJeW96SWF0QWNHWEhOUHpnc29rUnB6THNEUVB6NmxCako0d3Yyd0pDRThDby1CUy1GOGtfMEdmcjZZTTVHTVBvb2RHOXU1NW1ob0VTeHc?oc=5",
-                  "published_at": "Sun, 06 Dec 2026 14:18:31 GMT"
+                  "headline": "«Haaland teme una sanción al Manchester City y habla con dos grandes clubes» - Goal.com",
+                  "source": "Goal.com",
+                  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcDVTVXNhNmo0N1BoQVY3NmZSSnE5LUkyRjJDcFlJMUo4MnEwUk5PYllYTEt5U09oakEtc0xjU0k2cm1qNFpsa0x0R1NMTk1hTWw0UDB2UXN0cVE2NDRGVG9FTUQ5MC1ZZEJDSG02V3ozcUhtWTI5X2ZMdURYZ0paUWRwSE8ycVBaYVhkNGNoSWRwbEpZTWFua2ktaUFvWVpOMEdvc3ZhOTZqR0pnMC10WmktZU9OUFRORW5FdVJrSVdLWHNiUUE?oc=5",
+                  "published_at": "Mon, 14 Dec 2026 16:05:57 GMT"
                 },
                 {
                   "player_name": "Ferran Soriano",
@@ -14054,10 +14143,10 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 18
+              "source_items_checked": 20
             }
           },
-          "context_updated_at": "2026-12-16T13:21:54.524988+00:00",
+          "context_updated_at": "2026-12-16T19:43:34.331908+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -14077,10 +14166,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 6,
-              "availability_items": 19,
+              "availability_items": 22,
               "official_items": 0,
-              "match_items": 1,
-              "team_items": 37,
+              "match_items": 2,
+              "team_items": 36,
               "season_transition_items": 15,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -14088,7 +14177,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (52.7%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue zona alta a 2 pts; visitante defiende zona alta con 4 pts de colchon | Local: 2 altas/refuerzos confirmados; 1 posibles altas u operaciones | Visitante: 5 posibles altas u operaciones; 1 posibles salidas | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo high) | Newcastle United persigue zona alta a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de zona alta. Derrota aleja zona alta. Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (52.7%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue zona alta a 2 pts; visitante defiende zona alta con 4 pts de colchon | Local: 2 altas/refuerzos confirmados; 1 posibles altas u operaciones | Visitante: 5 posibles altas u operaciones; 1 posibles salidas | Newcastle United persigue zona alta a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de zona alta. Derrota aleja zona alta. Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -14638,7 +14727,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 2
+              "source_items_checked": 1
             },
             "away": {
               "team": "Chelsea",
@@ -14664,10 +14753,10 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 14
+              "source_items_checked": 16
             }
           },
-          "context_updated_at": "2026-12-16T13:21:54.586426+00:00",
+          "context_updated_at": "2026-12-16T19:43:44.559942+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 70,
@@ -14692,7 +14781,7 @@
               "availability_items": 8,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 27,
+              "team_items": 28,
               "season_transition_items": 14,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -14898,13 +14987,13 @@
             "direct_rivalry_index": 78,
             "home_rotation_context": {
               "risk": "medium",
-              "score": 48,
+              "score": 40,
               "reason": "",
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
               "risk": "medium",
-              "score": 54,
+              "score": 72,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -15245,6 +15334,15 @@
               "team": "Manchester United",
               "items": [
                 {
+                  "player_name": "Osimhen",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "MERCOSUR: Osimhen, con preferencia por el Manchester United pese a su lesión y al interés del Bayern - Prensa Mercosur",
+                  "source": "Prensa Mercosur",
+                  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSUdobklSS082NTh5cGtTdDRVVmR6ZDBrU0VjVXpqUjVpeURXSkhSQmFySmc3cWFlT0s1ME5EQ2lvQ21jUDgySFhvRFkyQVJFdUlxc1lrQTZrdUxMb2RuNVdCallPLVhxWEw2M2h5NEIxNzJsSmpQRDhxWjg1NmFuRkN2S0RVcUdnVVBIX3ZiS2hsVTl2d2xucGNMXzR0WjRsaU5JQmxzQURCRUV0QlV6ZEQ2V1VheWgxTFlrZm5mbDZlWGRsU0l3OERxMEtFZUNkdzJj?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 18:26:01 GMT"
+                },
+                {
                   "player_name": "Mauricio Pochettino",
                   "verificado": false,
                   "status": "out",
@@ -15263,37 +15361,46 @@
                   "published_at": "Tue, 15 Dec 2026 01:07:30 GMT"
                 },
                 {
+                  "player_name": "Ayden Heaven",
+                  "verificado": true,
+                  "status": "watch",
+                  "headline": "¡Al borde del abismo! La polémica lesión de Ayden Heaven que golpeó al Manchester United y la contundente respuesta de Pochettino - marca usa",
+                  "source": "marca usa",
+                  "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNVW8yQ0Vhbk1oLXRkdGZqVGtzSWZkczI1WUxGekwtLTJKd3REd3dueGY5OXYxSC16NEs4aThkWTVZUkZINjFMNml6bG83bHJFLVF6MEcxeEFBM2ZCb2JZcTBobFU0QVhGTm5jZ3FqNnZkRHNJZ3dYM0hYX2lJX0MzT1R4MmFJUlpWdWtVcnhRYWNEaFdXWFRCQ3RCWVVFYW5kOW1samIzbTRqUy1vNnVvRHhnZWdmbTdBdHl5NVg0dzdtY1J6b3JhMi1YMkxRYVkyLVl4cmZFaXVzS3NMT0ZvYng2UndodXNEZzRlbGhoVdIB9AFBVV95cUxPQ1M5a29OQ0VjNGFoRDBHdFJPT3IxbzFTTHJPUjIydTllT3hIaDJVWm1FTjFCRW93SUdXUXduOE11QVZlWS1vcFFaYWd1OUFPbk40SFFRdU8tNG1iOGEtRzYxaTNuVTdQVGFEaTFwX2FLSnF1VkdzMEluaUpROWpFVUZxUlBjbWNrVTVDNUNOX0g4RWNIMkFyU2VjNU5ZNmVWOFJyNGFKMk5MQzJWc3FscWo1SGhvUWhOTkVVWWktT19tNXRvbjNiQVEzTTZBYndrbU5aVjVpOGktWWppU3Nyd2gwcThGNHc3TjE0a0g4NnNRdVo3?oc=5",
+                  "published_at": "Mon, 14 Dec 2026 12:10:05 GMT"
+                },
+                {
                   "player_name": "Tiene",
                   "verificado": false,
                   "status": "watch",
-                  "headline": "«Tiene nivel»: un exdefensa del Manchester United confía en que Leny Yoro triunfe pese a sus problemas de forma y lesiones - Goal.com",
-                  "source": "Goal.com",
-                  "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQeExLdTB3a2lSbUc3eFpWTTV3SFRET3BnWVNHR0hSWjlLN01ZblFiRUMxaDRreWthSGdNX252cG4wWjVGcUFOdGxjTW9tWjdHOENzdmZ6YjdhVnJ2RWJQbWJkRHdYdEhkc2hpc2p2c1pqdXJOWWdzcE81eVBuMEtfRThhVXpHdW54X0liWUhHWWZaX2V1Vm5VbGxuVVVQMkM3allVWW95d0QwQ2VPRmlxQ2FtX2dIdWNFR053cWNGdTR0Y0FtQmtlcWN1dmI4bWxmd3B3YWVmSmNTRGYyTTNBVXRKYTVEcGRPdnVXc3J6ekE4UWpaSEZjajNScWMzbm4xZVE?oc=5",
+                  "headline": "«Tiene nivel»: un exdefensa del Manchester United confía en que Leny Yoro triunfe pese a sus problemas de forma y lesiones - Yahoo",
+                  "source": "Yahoo",
+                  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOajA3WGw5TDJvUmVZam1seFgxZkcwamVleXBhN2NtVjV1LWlxSEtKNldCc0V0VV9vQVJuT2dSckpYZ2JDd1NOZGJuVG45ZmdRQjM2RlV3UmQ0NThTd0hBTVk0cGFZLU9zZkl2QXBFLVFpTjFmNGxGT0g1aXVLQU5FelB1d0thSTJueUQwMEFqVmw0OTExcElGcHhjLW0zN1QwUk9pSA?oc=5",
                   "published_at": "Wed, 09 Dec 2026 08:10:10 GMT"
                 },
                 {
                   "player_name": "Leny Yoro",
                   "verificado": true,
                   "status": "watch",
-                  "headline": "«Tiene nivel»: un exdefensa del Manchester United confía en que Leny Yoro triunfe pese a sus problemas de forma y lesiones - Goal.com",
-                  "source": "Goal.com",
-                  "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQeExLdTB3a2lSbUc3eFpWTTV3SFRET3BnWVNHR0hSWjlLN01ZblFiRUMxaDRreWthSGdNX252cG4wWjVGcUFOdGxjTW9tWjdHOENzdmZ6YjdhVnJ2RWJQbWJkRHdYdEhkc2hpc2p2c1pqdXJOWWdzcE81eVBuMEtfRThhVXpHdW54X0liWUhHWWZaX2V1Vm5VbGxuVVVQMkM3allVWW95d0QwQ2VPRmlxQ2FtX2dIdWNFR053cWNGdTR0Y0FtQmtlcWN1dmI4bWxmd3B3YWVmSmNTRGYyTTNBVXRKYTVEcGRPdnVXc3J6ekE4UWpaSEZjajNScWMzbm4xZVE?oc=5",
+                  "headline": "«Tiene nivel»: un exdefensa del Manchester United confía en que Leny Yoro triunfe pese a sus problemas de forma y lesiones - Yahoo",
+                  "source": "Yahoo",
+                  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOajA3WGw5TDJvUmVZam1seFgxZkcwamVleXBhN2NtVjV1LWlxSEtKNldCc0V0VV9vQVJuT2dSckpYZ2JDd1NOZGJuVG45ZmdRQjM2RlV3UmQ0NThTd0hBTVk0cGFZLU9zZkl2QXBFLVFpTjFmNGxGT0g1aXVLQU5FelB1d0thSTJueUQwMEFqVmw0OTExcElGcHhjLW0zN1QwUk9pSA?oc=5",
                   "published_at": "Wed, 09 Dec 2026 08:10:10 GMT"
                 }
               ],
-              "count": 4,
+              "count": 6,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 19
+              "source_items_checked": 18
             },
             "away": {
               "team": "Nottingham Forest",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 5
+              "source_items_checked": 6
             }
           },
-          "context_updated_at": "2026-12-16T13:21:55.280492+00:00",
+          "context_updated_at": "2026-12-16T19:43:54.949230+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -15312,11 +15419,11 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 4,
-              "availability_items": 10,
+              "injury_items": 6,
+              "availability_items": 11,
               "official_items": 0,
               "match_items": 1,
-              "team_items": 35,
+              "team_items": 36,
               "season_transition_items": 17,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -15562,9 +15669,9 @@
           },
           "travel_km": 2116.3,
           "weather": {
-            "temperature_c": 15.1,
+            "temperature_c": 15.3,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 17.3
+            "wind_speed_kmh": 17.7
           },
           "referee": {
             "name": "no confirmado",
@@ -15595,7 +15702,7 @@
               "source_items_checked": 1
             }
           },
-          "context_updated_at": "2026-12-16T13:23:22.001790+00:00",
+          "context_updated_at": "2026-12-16T19:48:28.360825+00:00",
           "data_confidence": {
             "nivel": "baja",
             "score": 43,
@@ -15957,7 +16064,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-16T13:23:22.038205+00:00",
+          "context_updated_at": "2026-12-16T19:48:38.785593+00:00",
           "data_confidence": {
             "nivel": "baja",
             "score": 39,
@@ -16318,7 +16425,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-16T13:23:22.074980+00:00",
+          "context_updated_at": "2026-12-16T19:48:49.325893+00:00",
           "data_confidence": {
             "nivel": "baja",
             "score": 39,
@@ -16566,7 +16673,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-16T13:23:22.108006+00:00",
+          "context_updated_at": "2026-12-16T19:48:59.622291+00:00",
           "data_confidence": {
             "nivel": "baja",
             "score": 22,
@@ -17024,10 +17131,10 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 4
+              "source_items_checked": 5
             }
           },
-          "context_updated_at": "2026-12-16T13:23:22.148152+00:00",
+          "context_updated_at": "2026-12-16T19:49:10.259070+00:00",
           "data_confidence": {
             "nivel": "baja",
             "score": 40,
@@ -17054,7 +17161,7 @@
               "availability_items": 2,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 16,
+              "team_items": 17,
               "season_transition_items": 12,
               "verified_teams": 1,
               "home_roster_status": "not_verified",
@@ -17778,7 +17885,7 @@
               "source_items_checked": 18
             }
           },
-          "context_updated_at": "2026-12-16T13:22:49.874995+00:00",
+          "context_updated_at": "2026-12-16T19:46:05.150479+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -17798,7 +17905,7 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
-              "availability_items": 10,
+              "availability_items": 9,
               "official_items": 0,
               "match_items": 0,
               "team_items": 47,
@@ -18309,7 +18416,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 5
+              "source_items_checked": 4
             },
             "away": {
               "team": "VILLARREAL",
@@ -18344,10 +18451,10 @@
               ],
               "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 10
+              "source_items_checked": 13
             }
           },
-          "context_updated_at": "2026-12-16T13:23:35.510582+00:00",
+          "context_updated_at": "2026-12-16T19:49:33.492731+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 45,
@@ -18373,7 +18480,7 @@
               "availability_items": 7,
               "official_items": 0,
               "match_items": 2,
-              "team_items": 23,
+              "team_items": 25,
               "season_transition_items": 12,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -18544,8 +18651,8 @@
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
-              "risk": "high",
-              "score": 78,
+              "risk": "medium",
+              "score": 62,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -18961,20 +19068,11 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 29
+              "source_items_checked": 28
             },
             "away": {
               "team": "BARCELONA",
               "items": [
-                {
-                  "player_name": "Pedri",
-                  "verificado": true,
-                  "status": "watch",
-                  "headline": "Pedri se suma a la crisis de lesiones del Barcelona para enfrentar al Manchester City - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5QeHljYUNaUzByS1Faa1hLYUdnSWRHVVFWWmtSLUhLcHZWZGlFREU3VGdxSWtmVk1xa2hQSzdUQlE1ZW0ydkh1eTctYVFsYWM?oc=5",
-                  "published_at": "Mon, 07 Dec 2026 15:17:00 GMT"
-                },
                 {
                   "player_name": "Alineaciones",
                   "verificado": false,
@@ -18992,6 +19090,15 @@
                   "source": "懂球帝",
                   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBMkcyaXUxVWRlbUNEaDR4djd3T1ZFUzJFcHY2Qm0xOTg0cVVWTGFRbnR2V0dfT0NkX3o2Wm5yZXRrUzdwd1dBM3JlUmg5QTFNaVM1OF9n?oc=5",
                   "published_at": "Sun, 13 Dec 2026 22:34:35 GMT"
+                },
+                {
+                  "player_name": "Necesitaba",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Samuel Umititi habla sin tapujos de su lesión en el Barcelona: \"Necesitaba ayuda y cariño\" - DAZN",
+                  "source": "DAZN",
+                  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQT1dCV0hOVjB5VFVhMTktSlFLSVFPX28yLWV0cWctcUJvSDZyNXRjSWV5cThtREVJeExZamdfc0x6Mnc3MVk2cGZaOTB6a1dRZzZpN2o1UnoyeHpfbTdDMjVxcm16U3JVT2dubjE2TlMxV2JlRnFQQ19ya0dTVHh6UUxTUjBXZ3YzUUU4cC1oTEU2NmlvY0IxdjZiaUJ3YUpXSWFQa1pEdGpBdlk4WHVWWGZBN2NVYzR6WmE3dUV1QXNnQk5YWXpjc2Z5SXJrZTQ?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 16:33:42 GMT"
                 },
                 {
                   "player_name": "Samuel Umtiti Revela",
@@ -19021,6 +19128,15 @@
                   "published_at": "Tue, 15 Dec 2026 15:01:05 GMT"
                 },
                 {
+                  "player_name": "Pedri",
+                  "verificado": true,
+                  "status": "out",
+                  "headline": "Pedri, lesionado: qué le pasa, qué lesión tiene, cuánto tiempo estará de baja y qué partidos se perderá con el FC Barcelona - DAZN",
+                  "source": "DAZN",
+                  "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOcjdpUVJIOEhHTkdJeWhVbXppNVRTS3hyZEhmcE9MTzJWdHZWRjZCaHhvRk8xUGdvNExtVXVvVk1zbWVaX0NFcURLMnBKbnNIYlQ0b3ZldHZQc0tHUkN5RGU3LUtRWWxuWlRWeUVKbVhpQnRKQ2JpZ0huQUl3WldGLU1HaXp6TUwwc3NkeUZtYkMxdnJ3M1p2dUJfb1VUVGhUNHYtUF9TM0VwOHBjX2xCN2lYMTd6OURseDMxTHZJcmVZWUZzU3QxSjFoSUNscEpOcjlEMkEtMjI4WW9udWJfU0tlTFFPUHAzUHIwQ2hyVUhXc3plUF9SYmV5cVpGZw?oc=5",
+                  "published_at": "Mon, 14 Dec 2026 17:35:37 GMT"
+                },
+                {
                   "player_name": "Xavi Espart",
                   "verificado": true,
                   "status": "watch",
@@ -19028,15 +19144,6 @@
                   "source": "Tribuna.com",
                   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOS1XeGFSdGdOc3hoYU5JbVQyLW10X04zNjBfVzFnOUtUZWhWQS1LVm9kS0lsWUZqZ2M4TUpzSGN0LWhOZDZtTlhZU3huN19zbVQybUl0emNMMjA1SGwwdEtBUWxJWlJMSXNxTE1Nc0FZOWJFWUtza1B3ZW9ZekFNRmhweDdsTzg3cnQtZmJ3dlMydmNmOC1DZ3UtQ1oxcTg1eEdXMXc4WjVqNDl4Sm9hNUoxN2hjNUhnWTB2MnVIUkxzUTFPWW94eUt1V0vSAcwBQVVfeXFMTjktV3hhUnRnTnN4aGFOSW1UMi1tdF9OMzYwX1cxZzlLVGVoVkEtS1ZvZEtJbFlGamdjOE1Kc0hjdC1oTmQ2bU5YWVN4bjdfc21UMm1JdHpjTDIwNUhsMHRLQVFsSVpSTElzcUxNTXNBWTliRVlLc2tQd2VvWXpBTUZocHg3bE84N3J0LWZid3ZTMnZjZjgtQ2d1LUNaMXE4NXhHVzF3OFo1ajQ5eEpvYTVKMTdoYzVIZ1kwdjJ1SFJMc1ExT1lveHlLdVdL?oc=5",
                   "published_at": "Mon, 14 Dec 2026 11:08:00 GMT"
-                },
-                {
-                  "player_name": "Justin Minaya",
-                  "verificado": false,
-                  "status": "out",
-                  "headline": "Justin Minaya, baja en Barcelona alrededor de tres semanas por lesión en la pantorrilla - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9rZk92dHh0SEVKeWF3Mzc2bjQ0RWl6emxqR0NYNml5Mzk4ejMzdzd1VmFuU2NDZkNSOTE5bEl6WW5oOXFzbW1jdHRTTDBLLWM?oc=5",
-                  "published_at": "Sun, 13 Dec 2026 11:02:00 GMT"
                 }
               ],
               "count": 8,
@@ -19044,7 +19151,7 @@
               "source_items_checked": 24
             }
           },
-          "context_updated_at": "2026-12-16T13:23:38.689403+00:00",
+          "context_updated_at": "2026-12-16T19:50:02.188646+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 60,
@@ -19065,7 +19172,7 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 10,
-              "availability_items": 36,
+              "availability_items": 37,
               "official_items": 0,
               "match_items": 12,
               "team_items": 56,
@@ -19076,7 +19183,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza media: análisis útil, pero con datos incompletos. | No hay cuotas reales fiables. La referencia disponible favorece al visitante (86.0%), pero esta lectura debe tratarse como apoyo de cobertura, no como señal fuerte de mercado. | contexto competitivo bajo o no calculable | Local: 4 posibles altas u operaciones; 2 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 2 señales de ascenso/descenso | Visitante: 5 posibles altas u operaciones; 1 cambios de entrenador | local: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo high) | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Medium).",
+          "briefing_excerpt": "Confianza media: análisis útil, pero con datos incompletos. | No hay cuotas reales fiables. La referencia disponible favorece al visitante (86.0%), pero esta lectura debe tratarse como apoyo de cobertura, no como señal fuerte de mercado. | contexto competitivo bajo o no calculable | Local: 4 posibles altas u operaciones; 2 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 2 señales de ascenso/descenso | Visitante: 5 posibles altas u operaciones; 1 cambios de entrenador | local: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Medium).",
           "analysis_ready": true
         },
         {
@@ -19158,8 +19265,8 @@
             },
             "away_rotation_context": {
               "risk": "low",
-              "score": 8,
-              "reason": "",
+              "score": 34,
+              "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
             "table_reliability": {
@@ -19685,11 +19792,29 @@
               ],
               "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 26
+              "source_items_checked": 27
             },
             "away": {
               "team": "SEVILLA",
               "items": [
+                {
+                  "player_name": "Grave",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Grave lesión en el Sevilla FC: Peque se rompe el ligamento cruzado y se pierde lo que resta de temporada - El MIRA",
+                  "source": "El MIRA",
+                  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVGZ0ZERUaDdaenotdjRFR1JwU01RcmFTZWVKSGYxRGdPa2pFc1hicmJac0NUMWFieFhhZ0R0X3JSaUg4Smc5d0RpVHM3VXRRWXdISTY5N3J0ZDh4VWZMUHBWeEpjNm5sWjNXT2k0YnpxOE1nekNpclBCc1hKVno2MDlhNk9LWFZ2REFKTjlWajhhaUFJSmJZd0UtcldITEd3RG9DV1hDWHZfc1NVTDZhaF9aRzF0ZGhGWHNZNXBQVmQwVUxHaVp5VGhIcDlvVlVmeks4NVVadVhmTUNa?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 15:06:49 GMT"
+                },
+                {
+                  "player_name": "Peque",
+                  "verificado": true,
+                  "status": "watch",
+                  "headline": "Grave lesión en el Sevilla FC: Peque se rompe el ligamento cruzado y se pierde lo que resta de temporada - El MIRA",
+                  "source": "El MIRA",
+                  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVGZ0ZERUaDdaenotdjRFR1JwU01RcmFTZWVKSGYxRGdPa2pFc1hicmJac0NUMWFieFhhZ0R0X3JSaUg4Smc5d0RpVHM3VXRRWXdISTY5N3J0ZDh4VWZMUHBWeEpjNm5sWjNXT2k0YnpxOE1nekNpclBCc1hKVno2MDlhNk9LWFZ2REFKTjlWajhhaUFJSmJZd0UtcldITEd3RG9DV1hDWHZfc1NVTDZhaF9aRzF0ZGhGWHNZNXBQVmQwVUxHaVp5VGhIcDlvVlVmeks4NVVadVhmTUNa?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 15:06:49 GMT"
+                },
                 {
                   "player_name": "Quinta",
                   "verificado": false,
@@ -19700,13 +19825,13 @@
                   "published_at": "Mon, 14 Dec 2026 17:33:10 GMT"
                 },
                 {
-                  "player_name": "Peque",
-                  "verificado": true,
+                  "player_name": "Preocupación",
+                  "verificado": false,
                   "status": "watch",
-                  "headline": "Otro contratiempo en el Sevilla: \"Peque es la mala noticia, parece una lesión grave\" - Estadio Deportivo",
-                  "source": "Estadio Deportivo",
-                  "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPTTBnRlU1Q2RzcXJzYUZlcGFqdHY2RndVWW5yRXJZbkRzd1BPdnM4VEZZQzg2WUppWVJ5TkVhOVpMcEV6UnZpeDUyZ1JTNkhNcnlhemo4ZkFKN0R3dF9HRUlLS3NXRlZBM2hDM0hrQy1Zd2xzRWdlVnBmSlBlY19WTUN6eGhlTlZveElrcHNVVEFlSl9zTURWdVBfREROWTJva3pYX1FTUlpoQTB0cmFXR1JQV3c3SHlXUFU3T2twRGQ1bjlZSG9QcklqUlpRVGxqUDZOVTllMlg1S3RyekpsVzBLTlI1dw?oc=5",
-                  "published_at": "Tue, 15 Dec 2026 23:59:15 GMT"
+                  "headline": "Preocupación en el Sevilla por la lesión de Peque en Copa - KarloBag.eu",
+                  "source": "KarloBag.eu",
+                  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRlFIbDRyN2ZycHRTMnZNa18zdVU5djh0STRNdHRlbkROUllqMGxHUXFwMnJWX0dlZzRsT05ZdDlpcVlsdjc5TkRRemlpVkl1QjZ6S0o1S1ZkazBuWXRzWmY3V3pNd2Q3VmtHUWtXR1hrWUt4RWpEQWtWN0d6Z1JTZC1pbElVUUZ6RktBOTlTSGUxN1pVV0tKWlNSRUR2b3RhN0lFdGZ1RGZwWERyNnh1WGtjNnNOMVNCSGc?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 08:15:03 GMT"
                 },
                 {
                   "player_name": "Peque Fernández",
@@ -19745,12 +19870,12 @@
                   "published_at": "Sun, 13 Dec 2026 11:50:09 GMT"
                 }
               ],
-              "count": 6,
+              "count": 8,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 22
+              "source_items_checked": 25
             }
           },
-          "context_updated_at": "2026-12-16T13:23:42.269127+00:00",
+          "context_updated_at": "2026-12-16T19:50:15.201865+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 76,
@@ -19771,10 +19896,10 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 9,
-              "availability_items": 29,
+              "injury_items": 11,
+              "availability_items": 32,
               "official_items": 0,
-              "match_items": 11,
+              "match_items": 12,
               "team_items": 53,
               "season_transition_items": 22,
               "verified_teams": 2,
@@ -20436,9 +20561,9 @@
           },
           "travel_km": 190.1,
           "weather": {
-            "temperature_c": 10.3,
+            "temperature_c": 10.5,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 4.5
+            "wind_speed_kmh": 4.7
           },
           "referee": {
             "name": "no confirmado",
@@ -20466,7 +20591,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 23
+              "source_items_checked": 22
             },
             "away": {
               "team": "ALBACETE",
@@ -20483,10 +20608,10 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 14
+              "source_items_checked": 12
             }
           },
-          "context_updated_at": "2026-12-16T13:23:45.134129+00:00",
+          "context_updated_at": "2026-12-16T19:50:28.024163+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 80,
@@ -20506,10 +20631,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
-              "availability_items": 17,
+              "availability_items": 14,
               "official_items": 0,
-              "match_items": 8,
-              "team_items": 42,
+              "match_items": 7,
+              "team_items": 41,
               "season_transition_items": 22,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -20908,9 +21033,9 @@
           },
           "travel_km": 507.4,
           "weather": {
-            "temperature_c": 10.1,
-            "precipitation_probability": 10,
-            "wind_speed_kmh": 2.7
+            "temperature_c": 10.7,
+            "precipitation_probability": 8,
+            "wind_speed_kmh": 2.1
           },
           "referee": {
             "name": "no confirmado",
@@ -21002,16 +21127,25 @@
                   "status": "out",
                   "headline": "Sensible baja en el Atlético de Madrid: QUERIDO jugador se pierde lo que queda de 2026 por lesión - Exitosa Noticias",
                   "source": "Exitosa Noticias",
-                  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSEpwSHIzYzNCOENZaDhHUVNEMDh6eEZ2OG9zeXhfNExuOV9QeE5RRzZJNlZZZHRraHhJSjlNRHY4cGhwUG1pckhpUFlnSnVFRWc0Tl93cXFaNnF1cjFZNjZSanVqbm5pTFdEalE1WlZhZFkxSld0N21Jd2llWmx6bXFaUGo5T2RlN1d1THlDYWZuSkZMNVBmV2pkU0k5RU1ydkc3eVJ4TlNxM0U4aEt5aTlaX0c4dFI3dXowNk93?oc=5",
-                  "published_at": "Fri, 11 Dec 2026 17:50:00 GMT"
+                  "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbl9Yb0d2WVJZQ1Y1MlhodFdaSk05TXphSHhPRXNwTDdJc2N4VzdIeEVNNXJYeVlMNVhtdE9MYlFtR2gtcjNOWkI0eDJWcEpnNGhKQzdyU2JpYVA4Y1JBS280Q2hnQ3AwMEVXWXltZ3hhTHQ0U0N6QnpOOENTRllvektnX3dROGwwUHVfcjFqUHNXbUp2OWJnVjBzNEExX0kzY0RpblJIRmxkM3FUT19nX1dOM0I5ZHRyY1FGMFFSYm5KTnc?oc=5",
+                  "published_at": "Fri, 11 Dec 2026 18:54:24 GMT"
+                },
+                {
+                  "player_name": "Importante",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "Importante baja confirmada en el Atlético de Madrid para recibir al Valencia - Superdeporte",
+                  "source": "Superdeporte",
+                  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSHdCY0hILV9zV25uQlptRXRnZUtFb3diMVdRMlZvMnlSU3RTX3RYM25iVmw2UjRjbF8xOGVIcXZwUTRrOE14LXU1Z0g3Y1RkNnIyY1dMNGcwRFZGME8yaXlBRWdPOERXUEFQWGRnbWNOTXJUd0gxYlBYbm91RVI1Vk5DTkljQzNSMmtaMWZ5NS1BaWpIc2lQWkQwSmt0U3hjUWlUcG94S2hfd1dx0gGyAUFVX3lxTE1SbFpCZjU3UFZEb2p3endvVzZDb1Q5dkR6S2lVRnpsTzlTRlpQQlRiWHc1UDJ5Nk5KWnh4cGpmdVpMYl9DVXVLOGpBb3hwSGpyNTdPanhPMS1IWHp2QTU0cG1ia1hNcE5VbzZXeVRIdE02NnZOQV9VeXZIVVZ2d3pya1lMZXI3NmtCUXcxeWNpVEU5b0pGLW45SG4tdDFEaVVHYjFacnlXcTRMOUZLNnJPT0E?oc=5",
+                  "published_at": "Fri, 11 Dec 2026 16:26:30 GMT"
                 }
               ],
-              "count": 7,
+              "count": 8,
               "verification_status": "confirmed_absences",
               "source_items_checked": 19
             }
           },
-          "context_updated_at": "2026-12-16T13:23:47.295932+00:00",
+          "context_updated_at": "2026-12-16T19:50:35.932207+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 55,
@@ -21032,11 +21166,11 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 7,
-              "availability_items": 14,
+              "injury_items": 8,
+              "availability_items": 15,
               "official_items": 4,
               "match_items": 0,
-              "team_items": 25,
+              "team_items": 26,
               "season_transition_items": 10,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -21410,9 +21544,9 @@
           },
           "travel_km": 319.6,
           "weather": {
-            "temperature_c": 5.4,
+            "temperature_c": 5.2,
             "precipitation_probability": 30,
-            "wind_speed_kmh": 3.0
+            "wind_speed_kmh": 2.2
           },
           "referee": {
             "name": "no confirmado",
@@ -21449,7 +21583,7 @@
               "source_items_checked": 13
             }
           },
-          "context_updated_at": "2026-12-16T13:23:49.166422+00:00",
+          "context_updated_at": "2026-12-16T19:50:43.514351+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 54,
@@ -21728,7 +21862,7 @@
             },
             "away_rotation_context": {
               "risk": "low",
-              "score": 8,
+              "score": 0,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -22144,7 +22278,7 @@
           },
           "travel_km": 308.0,
           "weather": {
-            "temperature_c": 10.4,
+            "temperature_c": 10.7,
             "precipitation_probability": 0,
             "wind_speed_kmh": 5.2
           },
@@ -22184,7 +22318,7 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 5
+              "source_items_checked": 7
             },
             "away": {
               "team": "VALENCIA",
@@ -22199,6 +22333,33 @@
                   "published_at": "Tue, 08 Dec 2026 04:53:15 GMT"
                 },
                 {
+                  "player_name": "Quién",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "Quién es Hugo Guijarro, el canterano que completa la convocatoria del Valencia CF para Copa tras la baja de Javi Guerra - El Desmarque",
+                  "source": "El Desmarque",
+                  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORERsX01YbjBZRWR6ejdOUkhHeFgzZDZnRkltUnFPZWQ5eTBLZDcyMUM5UEFhck1xRkI5NE9xckJRRElpVVZrc3otb3RScnVHaENwWHZWUFVhcml6d3doRGtKZWp4a09VbE9KWVMzelV4QllzcUZnZkVQaHBfcGhLM19TeHNCenlFbDJfX1pwdlVfXzEyTXRWY3BHWGVtYXR2RFJ3aGkxcjBmck0?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 09:33:13 GMT"
+                },
+                {
+                  "player_name": "Hugo Guijarro",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "Quién es Hugo Guijarro, el canterano que completa la convocatoria del Valencia CF para Copa tras la baja de Javi Guerra - El Desmarque",
+                  "source": "El Desmarque",
+                  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORERsX01YbjBZRWR6ejdOUkhHeFgzZDZnRkltUnFPZWQ5eTBLZDcyMUM5UEFhck1xRkI5NE9xckJRRElpVVZrc3otb3RScnVHaENwWHZWUFVhcml6d3doRGtKZWp4a09VbE9KWVMzelV4QllzcUZnZkVQaHBfcGhLM19TeHNCenlFbDJfX1pwdlVfXzEyTXRWY3BHWGVtYXR2RFJ3aGkxcjBmck0?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 09:33:13 GMT"
+                },
+                {
+                  "player_name": "Javi Guerra",
+                  "verificado": true,
+                  "status": "out",
+                  "headline": "Quién es Hugo Guijarro, el canterano que completa la convocatoria del Valencia CF para Copa tras la baja de Javi Guerra - El Desmarque",
+                  "source": "El Desmarque",
+                  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORERsX01YbjBZRWR6ejdOUkhHeFgzZDZnRkltUnFPZWQ5eTBLZDcyMUM5UEFhck1xRkI5NE9xckJRRElpVVZrc3otb3RScnVHaENwWHZWUFVhcml6d3doRGtKZWp4a09VbE9KWVMzelV4QllzcUZnZkVQaHBfcGhLM19TeHNCenlFbDJfX1pwdlVfXzEyTXRWY3BHWGVtYXR2RFJ3aGkxcjBmck0?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 09:33:13 GMT"
+                },
+                {
                   "player_name": "Javier Aguirre",
                   "verificado": false,
                   "status": "out",
@@ -22206,23 +22367,14 @@
                   "source": "MARCA",
                   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQb3k4SmJ1WDg3cy14eUtteGg5OThqNmh3bzRnc3JKWW92UGQ0SnEzS2hXLTBMc0c3ZnpvWUk1TVg2S3VCZEl3VmZ1VV91NF9kQ1p5dVFrcWU5YVV0bWJvMEFHLXFib2N3UF9Qay1pSThYLWVlM1RzZjMxdENxZUpuMi04TDJxd0d5WDI4TmhTb2lNb0p2bEd0NVNBb3EwTHhkZUp2bVN1NTRUUmdnMXlaYXJIbHNUZ0p2WlEtUmhR0gG-AUFVX3lxTE5aVmdvbVFGejlldVpSQmJIdGZ4VHpwTUlkYktmdU9FTHNib3NMT0JMRkY0ZTVYVnVQdWlrSXpmZDdwal83NlZTckJmN05qU2MxZ2lia3lla3Z6UDBwZklEOUVGRUVaeWlSZklXdVkzeDlGeHJXZkktLUZyejZXaGc1c1NHd3pyUnBIS0syeUp4eTctYjBFU20yNWlpZFRUcXFSWktUY3RISkZ4Z1p2S2J3Vi14cDdWT0dJX25TalE?oc=5",
                   "published_at": "Fri, 11 Dec 2026 11:55:59 GMT"
-                },
-                {
-                  "player_name": "Dieng",
-                  "verificado": true,
-                  "status": "watch",
-                  "headline": "El Valencia confirma la lesión de Dieng, un contratiempo para el mercado - Mundo Deportivo",
-                  "source": "Mundo Deportivo",
-                  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNVRvdXJHVVZNYzRHdExuS3dNVnJ6Z3FjaXdTMTRvYnVfYnZQYXBKcF9NbksyczNkaDlKOERUVGIxUU1vbTVpcGcwSllQdkJ3XzZXcmRLUFZyMWxWeWFqRW9CUkQ5N08zNXpUUEo5aVFiR3FNTC01aUJ4OThRVGE4UTVjT2MxRGtQUmxZZ1JQaWRKb2I3YTJFOFJjOS1KQldYaGl5U25DQUVuVXlYQll6N3NhTm5EWnMyemlyZklwUi3SAc4BQVVfeXFMTmhuWmU3UzlWUm1KQ3Z6SWFJWWhPT0x1NUhtaWxyMktGQ1N1SDZwRzljVnI0TTg5WENUTmNRZHZucjNyUUtLdVVjdmM2S3U0M1lwN2I5VVRBM3hsM0trRjRDc25ZcXNjOXB1OUFwekdnUHB3RVg3UEdkQThhNC1ueWN0YTBLMUJIeERyNWEtZGFINWZRYVJJamllbzFoTThkWG5BZW9aTEdpWEVjZTFQeHZ2ZExNWlgxZEFfLXF4MXpZNkZCTzEyVUhhTDdxdVE?oc=5",
-                  "published_at": "Mon, 07 Dec 2026 21:06:05 GMT"
                 }
               ],
-              "count": 3,
+              "count": 5,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 19
+              "source_items_checked": 18
             }
           },
-          "context_updated_at": "2026-12-16T13:23:51.577862+00:00",
+          "context_updated_at": "2026-12-16T19:50:55.919732+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 80,
@@ -22241,11 +22393,11 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 4,
-              "availability_items": 19,
+              "injury_items": 6,
+              "availability_items": 22,
               "official_items": 0,
               "match_items": 3,
-              "team_items": 39,
+              "team_items": 43,
               "season_transition_items": 21,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -22335,7 +22487,7 @@
             },
             "away_rotation_context": {
               "risk": "high",
-              "score": 96,
+              "score": 80,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -22783,9 +22935,9 @@
           },
           "travel_km": 447.3,
           "weather": {
-            "temperature_c": 2.8,
-            "precipitation_probability": 25,
-            "wind_speed_kmh": 6.8
+            "temperature_c": 4.2,
+            "precipitation_probability": 3,
+            "wind_speed_kmh": 12.7
           },
           "referee": {
             "name": "no confirmado",
@@ -22826,7 +22978,7 @@
               "source_items_checked": 22
             }
           },
-          "context_updated_at": "2026-12-16T13:23:51.648127+00:00",
+          "context_updated_at": "2026-12-16T19:51:52.060863+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 76,
@@ -23075,7 +23227,7 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "low",
-              "score": 8,
+              "score": 16,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -23521,9 +23673,9 @@
           },
           "travel_km": 733.9,
           "weather": {
-            "temperature_c": 14.0,
+            "temperature_c": 13.9,
             "precipitation_probability": 20,
-            "wind_speed_kmh": 6.2
+            "wind_speed_kmh": 6.3
           },
           "referee": {
             "name": "no confirmado",
@@ -23551,7 +23703,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 12
+              "source_items_checked": 13
             },
             "away": {
               "team": "SPORTING",
@@ -23566,6 +23718,15 @@
                   "published_at": "Tue, 08 Dec 2026 13:09:19 GMT"
                 },
                 {
+                  "player_name": "Eibar",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "La RFEF sanciona a Ferrari y será baja en el Sporting por su patada involuntaria contra el Eibar - La Voz de Asturias",
+                  "source": "La Voz de Asturias",
+                  "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOczRvUWR0REVwb2FaS2NRVmtDcHFHQnlXUGwwWjM1b3hTeXE5U25oOFRlcmVaRUZOLVRabnhTSzUxOEY1Q1ZnQzBRQklldVo0OXQ4Z0EtRWx1RzJCZmRuaEVadEF1WXBNazI5UHV5Y052ejBkbEljR3N4d016WFYwWkRLYUV3V25MUXQyeEk2VlUyMTk1cTJUR2ZXcXVsTXl0MnRvR3dkSzNBazFLSE90OXhKbEN0dlRISXNCZjA1RlVpUmM3cnJic3JkT2RQUzNOYUxsVnBKTFJWSkQ1VXU2YUlJcjZ4eXpEY2hwZERKeTFyNlZQRXFEbGx2ckTSAZgCQVVfeXFMUEh5Y1ZBYUMtRmV2d3k3S2R2U3AwT04yMFQtWURIT0xGZTlyZm9Ud2VpclYwSkhnZ05XSlVaOG03c0l5OGZBZThsZmNab0h4aGJwaklsQi1sMW1UVWR1R3FmQjV1d2U0MWxMOU81bDY4OVEwSkxYVThJS1dCVUt2SHFWUjkwRUJwTksxeVhsYTdwLUx2aVllWkJubDlZLUhDNUJtUC00ZkpPU3hieHZFWXVNRzBjdnVhektNd05FZlFOX2VBRlF0R1ltZzRxOHlILV9wa3p5a3l1ZnVMVzFfcEJCcXR1aWUyZ1J6M010SnFWckZ1dGtJSzVRd1lVS29GMUxMY3R5a1lQTlU5QndJemYtWGhVNkNOQg?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 10:45:09 GMT"
+                },
+                {
                   "player_name": "Gabriel Santana",
                   "verificado": false,
                   "status": "out",
@@ -23573,15 +23734,6 @@
                   "source": "Infobae",
                   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQY1o3cWxvT25wWDdkWlhRUlFYb1JsYWlOQnJDclRnc25waDZpWk41RGZ6WFZBbm9JYWo4QVY1MThQTmhQSTRVVk51WVQ5dFJ5QlA2ekJjOWxNUEVmcVgyUndYYlczN0t3R3ZuR1VrS0ZtNEtPUEhOQVlyZVVOTFRvaWVxbnpGSVUzVzFxZ2VZdXF2NDlRUVNzcUlmOWV5d0JnY2E1LUpDOG5ReG0xZTZETGJhV1p3clE5T1ZoQm4xVm9ENmhycmNVQkVyUms5QTktMTVQeDRpNk85X2pWR2pSX0tWbWJDZHNjTGxWeDhVbWhHbTEyazZIQUVRS1RpRmvSAZoCQVVfeXFMTzRrUm40d1c5OWg0c1p6YldpTmtJWTVsY3ZHODRtbjh0aFlGb2ZjRjFVWk5VWjVmanVMZmoxbDQyWndaVnUzYnpHa09ieU9VRlVnb2R5QVd1dzFHRjlTTUxOM2hfZkQtLXBUUUs5LTl1dms0MUVFOEpMYXpzaTlrREZrbGI3VlFVTFA3MF9Ta0J0RlR1OUpoM3NXUWNUVF9VWWlHX2l0SDZVXzBSTWtGOUZ3TW1LaUlDX1R0SFQ3OFNFZzIxSXpJN3V0dDAyT2gzZ3cxRm95c3lGOS1ac04zUl9jY2xwSGd2NGRHOEJfR3YySE11Q19qMm91UmwybzJpMG5RaTcwbUp6aU85VEt0SFNKR00xUTQ4T2ZR?oc=5",
                   "published_at": "Tue, 15 Dec 2026 22:09:00 GMT"
-                },
-                {
-                  "player_name": "Eibar",
-                  "verificado": false,
-                  "status": "out",
-                  "headline": "El Sporting apunta a 5 bajas en una convocatoria con Gelabert, Casas, Ferrari y Duñabeitia recuperados para la batalla de Eibar - La Voz de Asturias",
-                  "source": "La Voz de Asturias",
-                  "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOWHRmcjlwMEt0RXh3Rkc2QWc0LWliM2xocmlHclpkeGYzU282ZnlWVjNoaE1MdjhBYnJtd25neU8zOXJia2xSbEFXU09Ec2l5NmNoQlVsaDlwRlljOGVDcHJLbjVOc0RRSHRhenJwMm1Ual93Tm1oeU9aTHY5WnhteDlCcUJPcFd6c0d2QUJFSS15bi1oNml1ZUhkVFpFUlR6VlFoNDJGSkhSZGs5Szd2dU8yd001cjN5MUEwR1Z5UDJWNGIyRGstRjlSX09KRVBkYkVPWS1aYXFoZ0xHcnBkMWhvYzl0WFMyUmRBVTlVa25DREJ5QWtzanZ6a1F2QTRzR2VWSEhMaDljQm85SFdnOTJTc1dzUdIBsgJBVV95cUxPdUkxSjZuc2prNkQ3WXZqVjBDb3dZS1psdWppOTlnOTZXMndaUWpLdEdvWkkyLUlCZUdURzIxTGU0SGJDN24wZkJaeVI5VDM5bTZfVlBEN3VnQURfNnoxUlFaVU5NOWlnSEJyRTMxOHRJSW96R2RNR2xmSVUtUTJUUTNURGdGcjZxcmVqeklEWllRT2huekp2TU5BSEtfek9iQkxjNmx6SG94SWZad0ZxdUxMQnl3UEdKb3FVNUNlcC00Nzk5N2dvdVNnZnI0MWtoQTNDXzFtWi05dFZGajZJaDM1TVVSZGZaM2x5ZlRCcUhvTkxCREdrWVV5QjV3UGZjcVdwQV9hcGJRaWMwak1WME5GOXBvbUM1bjZ2aUNUSnl1UFNzRGpOVk45dmhGclJEVVE?oc=5",
-                  "published_at": "Sat, 12 Dec 2026 10:35:36 GMT"
                 },
                 {
                   "player_name": "Lista",
@@ -23595,10 +23747,10 @@
               ],
               "count": 4,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 18
+              "source_items_checked": 17
             }
           },
-          "context_updated_at": "2026-12-16T13:23:54.621841+00:00",
+          "context_updated_at": "2026-12-16T19:52:48.971304+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 80,
@@ -23618,10 +23770,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 4,
-              "availability_items": 16,
+              "availability_items": 14,
               "official_items": 0,
-              "match_items": 2,
-              "team_items": 50,
+              "match_items": 1,
+              "team_items": 51,
               "season_transition_items": 24,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -23787,7 +23939,7 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "high",
-              "score": 88,
+              "score": 80,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -23923,7 +24075,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "1 posibles altas u operaciones; 4 señales de ascenso/descenso"
               },
               "away": {
@@ -23957,9 +24109,9 @@
           },
           "travel_km": 675.8,
           "weather": {
-            "temperature_c": 6.5,
+            "temperature_c": 7.0,
             "precipitation_probability": 3,
-            "wind_speed_kmh": 3.8
+            "wind_speed_kmh": 3.1
           },
           "referee": {
             "name": "no confirmado",
@@ -24005,17 +24157,17 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 15
+              "source_items_checked": 16
             },
             "away": {
               "team": "Athletic Bilbao",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 4
+              "source_items_checked": 3
             }
           },
-          "context_updated_at": "2026-12-16T13:23:56.487357+00:00",
+          "context_updated_at": "2026-12-16T19:52:57.587670+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 60,
@@ -24036,11 +24188,11 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 2,
-              "availability_items": 5,
-              "official_items": 4,
-              "match_items": 0,
-              "team_items": 20,
-              "season_transition_items": 6,
+              "availability_items": 6,
+              "official_items": 2,
+              "match_items": 1,
+              "team_items": 19,
+              "season_transition_items": 5,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -24211,7 +24363,7 @@
             },
             "away_rotation_context": {
               "risk": "medium",
-              "score": 44,
+              "score": 54,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -24614,7 +24766,7 @@
           },
           "travel_km": 88.4,
           "weather": {
-            "temperature_c": 2.3,
+            "temperature_c": 2.4,
             "precipitation_probability": 0,
             "wind_speed_kmh": 5.1
           },
@@ -24640,10 +24792,20 @@
           "availability": {
             "home": {
               "team": "AVILA",
-              "items": [],
-              "count": 0,
-              "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 9
+              "items": [
+                {
+                  "player_name": "Puerto El Pico",
+                  "verificado": false,
+                  "status": "out",
+                  "headline": "Puerto El Pico (Ávila) registra la temperatura más baja del país: -6,4 grados - Córdoba Buenas Noticias",
+                  "source": "Córdoba Buenas Noticias",
+                  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaGMzdWp4YlhVMXNNYU0xUWNLck56MzRCX2dWV284WllsbldpSU9LTWt2MDhZcEpWY1hVV2x3alpRWml5NUctbll2akEzdF9uTnY2a3dzU3B2VGZXRVltbk1MUTlqS1VjVk5xb09sczFFOTk4NmxScU5PVnk0a05xZHVEMkxkc04zWUlTX0ZVTEJzTUdnYXpNYVlYalhOakphamJ2MjZPbFBVbi1KbW1NY1J2TVRtVTZkZkI1d1p5ak4yT2RRMnNj0gHMAUFVX3lxTE13OW1kcjNfNlMyRFEtNkhHNXV6RUJOSnFHeDhib0FUWGZVbHFzcy1JQW9lU0stY0R5d0lCcUFreFg2SG9QWldIdWRIczRreDdyREZoMTFFMFNFV0dDS21YaTNzMEItOW50OWg4Sm1XdEVCa2trRTFTUjczUFAwTHpQX1hHNnFvYVdUSktWdGhQYW5kNkVucTRwNVdjX1B6WXhUTGFSdC16dWloU25YVnBFc1NEbjlKUjNuWHpPMEtOTkxaSUFLdG1rMTRQRg?oc=5",
+                  "published_at": "Mon, 14 Dec 2026 08:33:34 GMT"
+                }
+              ],
+              "count": 1,
+              "verification_status": "confirmed_absences",
+              "source_items_checked": 16
             },
             "away": {
               "team": "Real Madrid",
@@ -24692,14 +24854,23 @@
                   "source": "懂球帝",
                   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5KczUzV1NXTWoxd044STl1eHZBTG03X3pwVDJqRHFsQWxobk1Idk5NbWlrUXhndFpZTjNlc3NrY0VhVTVPTDhCbkR0aDFubjg?oc=5",
                   "published_at": "Sun, 13 Dec 2026 03:21:00 GMT"
+                },
+                {
+                  "player_name": "Dean Huijsen",
+                  "verificado": true,
+                  "status": "out",
+                  "headline": "Dean Huijsen sufre lesión de rodilla y será baja con el Real Madrid - Excélsior",
+                  "source": "Excélsior",
+                  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB3SGxPZEJXTERySVktSXhhNzktTl83eWFsV1p5M3J3V3RjbTBackFXbWRfQXl0VFMyWms0VXZ6dnl4eHJ6YWNBYzhqTXZpbnR1UkhHNU9zR1MzRUg5VmYzdGp2QVNEdmkwY1BSZjlDelJfNjExRVVactIBfkFVX3lxTE05NzgyYWdBbTBVR3BRNE5JYVBQTHc0VFpKU0ppZkh3ZGdiV2Nma0xkTXZ5YTllc1d4bm1KTW5KZWh5aHVVXzlpN2NRRmRjQ2FqWGxKWHJLSG85aWlSUmVpNjc0M0lWOHgxRzkwdE1HNXdiMUw4VHY3NjlqTFBPUQ?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 19:16:34 GMT"
                 }
               ],
-              "count": 5,
+              "count": 6,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 22
+              "source_items_checked": 24
             }
           },
-          "context_updated_at": "2026-12-16T13:23:58.531444+00:00",
+          "context_updated_at": "2026-12-16T19:53:06.660595+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 55,
@@ -24720,14 +24891,14 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 5,
-              "availability_items": 17,
+              "injury_items": 7,
+              "availability_items": 20,
               "official_items": 0,
-              "match_items": 0,
-              "team_items": 47,
+              "match_items": 2,
+              "team_items": 56,
               "season_transition_items": 21,
               "verified_teams": 2,
-              "home_roster_status": "sources_checked_no_confirmed_absence",
+              "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
               "referee_confirmed": false
             }
@@ -24949,7 +25120,7 @@
           },
           "travel_km": 2354.3,
           "weather": {
-            "temperature_c": 6.3,
+            "temperature_c": 6.7,
             "precipitation_probability": 0,
             "wind_speed_kmh": 4.6
           },
@@ -24988,7 +25159,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-16T13:19:38.619056+00:00",
+          "context_updated_at": "2026-12-16T19:42:13.507706+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 82,
@@ -25238,9 +25409,9 @@
           },
           "travel_km": 1199.9,
           "weather": {
-            "temperature_c": 6.1,
-            "precipitation_probability": 93,
-            "wind_speed_kmh": 1.3
+            "temperature_c": 5.9,
+            "precipitation_probability": 95,
+            "wind_speed_kmh": 1.8
           },
           "referee": {
             "name": "Manfredas Lukjančukas",
@@ -25277,7 +25448,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-16T13:19:28.028528+00:00",
+          "context_updated_at": "2026-12-16T19:42:02.940253+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 72,
@@ -25508,9 +25679,9 @@
           },
           "travel_km": null,
           "weather": {
-            "temperature_c": 6.4,
+            "temperature_c": 8.3,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 11.9
+            "wind_speed_kmh": 10.1
           },
           "referee": {
             "name": "Nikola Dabanović",
@@ -25547,7 +25718,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-16T13:19:50.175464+00:00",
+          "context_updated_at": "2026-12-16T19:42:24.998670+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 62,
@@ -25660,8 +25831,8 @@
             "away_must_not_lose_index": 0,
             "direct_rivalry_index": 0,
             "home_rotation_context": {
-              "risk": "high",
-              "score": 90,
+              "risk": "medium",
+              "score": 72,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -26067,9 +26238,9 @@
           },
           "travel_km": 1341.0,
           "weather": {
-            "temperature_c": 6.1,
+            "temperature_c": 6.8,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 17.3
+            "wind_speed_kmh": 15.1
           },
           "referee": {
             "name": "Antoni Bandić",
@@ -26186,10 +26357,10 @@
               ],
               "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 20
+              "source_items_checked": 21
             }
           },
-          "context_updated_at": "2026-12-16T13:19:17.258605+00:00",
+          "context_updated_at": "2026-12-16T19:41:52.100035+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 86,
@@ -26210,10 +26381,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 9,
-              "availability_items": 18,
+              "availability_items": 22,
               "official_items": 0,
-              "match_items": 4,
-              "team_items": 46,
+              "match_items": 6,
+              "team_items": 48,
               "season_transition_items": 19,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -26221,7 +26392,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (64.8%). | sin clasificacion util: arranque de temporada: 2 jornadas disputadas. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 5 posibles altas u operaciones; 3 posibles salidas | Visitante: temporada anterior: sin registro en 25/26; 5 posibles altas u operaciones | local: la prensa reciente apunta a rotaciones/descanso (riesgo high) | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (7 vs 7 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (64.8%). | sin clasificacion util: arranque de temporada: 2 jornadas disputadas. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 5 posibles altas u operaciones; 3 posibles salidas | Visitante: temporada anterior: sin registro en 25/26; 5 posibles altas u operaciones | local: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (7 vs 7 días).",
           "analysis_ready": true
         }
       ]
@@ -26276,10 +26447,18 @@
   },
   "season_transition_audit": {
     "ok": true,
-    "degraded": true,
-    "tolerated_empty_sides": [],
-    "degraded_reason": "TheSportsDB no respondio durante el ciclo (447 peticiones rechazadas); se publica con menos contexto de plantillas",
-    "provider_failures": 447,
+    "degraded": false,
+    "tolerated_empty_sides": [
+      {
+        "match": "Athletic Bilbao - Real Betis",
+        "side": "home",
+        "team": "Athletic Bilbao",
+        "modest": false,
+        "season_underway": true
+      }
+    ],
+    "degraded_reason": "",
+    "provider_failures": 0,
     "focus_matches": 15,
     "checked_evidence": 216,
     "invalid_evidence_count": 0,
