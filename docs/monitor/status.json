@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-21T19:45:34.153725+00:00",
-  "snapshot_generated_at": "2026-12-21T19:45:30.408480+00:00",
+  "generated_at": "2026-12-22T06:25:42.855763+00:00",
+  "snapshot_generated_at": "2026-12-22T06:25:37.472254+00:00",
   "ok": true,
   "last_error": "",
   "poll_seconds": 7200,
   "coverage": {
-    "monitored_matches": 100,
+    "monitored_matches": 115,
     "focus_matches": 15,
     "tracked_quiniela_matches": 60,
     "quiniela_jornadas": 4,
     "quiniela_current_jornada": 32,
     "quiniela_latest_available_jornada": 33,
-    "weather_matches": 100,
-    "travel_matches": 99,
-    "history_matches": 93,
+    "weather_matches": 115,
+    "travel_matches": 114,
+    "history_matches": 109,
     "sources_total": 20,
-    "sources_ok": 20,
-    "fresh_headlines": 32,
+    "sources_ok": 14,
+    "fresh_headlines": 12,
     "structured_focus_matches": 60,
-    "structured_referees": 33,
+    "structured_referees": 32,
     "focus_valid_tables": 10,
-    "focus_rosters_checked": 8,
-    "focus_rosters_checked_partial": 4,
+    "focus_rosters_checked": 10,
+    "focus_rosters_checked_partial": 3,
     "focus_referees_confirmed": 0,
     "focus_season_transition_covered": 15,
     "focus_season_transition_evidence": 139,
@@ -29,9 +29,9 @@
   },
   "structured_db_summary": {
     "teams": 145,
-    "matches": 124,
-    "referees": 33,
-    "last_pruned_at": "2026-12-21T19:45:30.399097+00:00"
+    "matches": 123,
+    "referees": 32,
+    "last_pruned_at": "2026-12-22T06:25:37.462648+00:00"
   },
   "quiniela_integrity": {
     "ok": true,
@@ -39,15 +39,6 @@
     "mismatch_count": 0
   },
   "last_runs": [
-    {
-      "started_at": "2026-12-18T06:00:04.504333+00:00",
-      "finished_at": "2026-12-18T06:44:07.384148+00:00",
-      "ok": true,
-      "duration_seconds": 2642.88,
-      "monitored_matches": 135,
-      "tracked_matches": 60,
-      "current_jornada": 31
-    },
     {
       "started_at": "2026-12-18T13:00:04.990395+00:00",
       "finished_at": "2026-12-18T13:28:00.147755+00:00",
@@ -146,6 +137,15 @@
       "monitored_matches": 100,
       "tracked_matches": 60,
       "current_jornada": 32
+    },
+    {
+      "started_at": "2026-12-22T06:00:02.607108+00:00",
+      "finished_at": "2026-12-22T06:25:42.854852+00:00",
+      "ok": true,
+      "duration_seconds": 1540.25,
+      "monitored_matches": 115,
+      "tracked_matches": 60,
+      "current_jornada": 32
     }
   ],
   "public_jornadas": [
@@ -164,19 +164,19 @@
           "visitante": "Leeds United",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-26T12:30:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 2.31,
-            "X": 3.47,
-            "2": 3.07
+            "1": 2.36,
+            "X": 3.5,
+            "2": 3.12
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 41.35,
-            "X": 27.53,
+            "1": 41.14,
+            "X": 27.74,
             "2": 31.12
           },
           "official_percent": {
@@ -185,8 +185,8 @@
             "2": 21.0
           },
           "home_table": {
-            "position": 11,
-            "points": 22,
+            "position": 7,
+            "points": 25,
             "form": "DDWDW",
             "form_matches": 5
           },
@@ -198,26 +198,26 @@
           },
           "pressure": {
             "home": {
-              "score": 33.78,
-              "label": "low",
-              "future_difficulty": 58.0,
-              "hard_window_matches": 0,
+              "score": 46.31,
+              "label": "medium",
+              "future_difficulty": 91.47,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 10
             },
             "away": {
-              "score": 21.79,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 50.29,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 12
             }
           },
           "fatigue": {
             "home": {
-              "score": 9.0,
+              "score": 36.0,
               "label": "low",
-              "days_since_last_match": 12,
-              "matches_last_14_days": 1,
+              "days_since_last_match": 4,
+              "matches_last_14_days": 2,
               "rest_source": "espn-summary"
             },
             "away": {
@@ -232,9 +232,9 @@
             "season_context_phase": {
               "key": "middle",
               "label": "tramo medio",
-              "played": 15,
+              "played": 16,
               "total_rounds": 38,
-              "progress": 0.395,
+              "progress": 0.421,
               "source": "played_matches"
             },
             "competitive_stakes_label": "duelo directo por zona alta",
@@ -358,7 +358,7 @@
             "direct_rivalry_index": 90,
             "home_rotation_context": {
               "risk": "low",
-              "score": 8,
+              "score": 16,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -375,7 +375,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -664,21 +664,21 @@
           "travel_km": 160.9,
           "weather": {
             "temperature_c": 6.0,
-            "precipitation_probability": 53,
+            "precipitation_probability": 47,
             "wind_speed_kmh": 24.8
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Borussia Dortmund (UEFA Champions League)",
-          "future_away": "fuera vs Hull City (English Premier League, 8º) | casa vs Everton (English Premier League, 14º) | casa vs Manchester City (English Premier League, 2º) | fuera vs Tottenham Hotspur (English Premier League, 12º) | casa vs Chelsea (English Premier League, 9º)",
+          "future_home": "casa vs Liverpool (English Premier League, 4º) | casa vs Borussia Dortmund (UEFA Champions League)",
+          "future_away": "fuera vs Hull City (English Premier League, 9º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
             "median_played": 16.0,
             "minimum_expected": 14,
-            "home_played": 15,
+            "home_played": 16,
             "away_played": 16,
             "reason": "",
             "sample_regime": "normal",
@@ -712,17 +712,17 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 11
+              "source_items_checked": 12
             },
             "away": {
               "team": "Leeds United",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 1
+              "source_items_checked": 3
             }
           },
-          "context_updated_at": "2026-12-21T19:35:47.172814+00:00",
+          "context_updated_at": "2026-12-22T06:18:08.504981+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -741,10 +741,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 2,
-              "availability_items": 12,
+              "availability_items": 15,
               "official_items": 0,
-              "match_items": 1,
-              "team_items": 20,
+              "match_items": 3,
+              "team_items": 21,
               "season_transition_items": 12,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -752,7 +752,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (41.4%), pero el público de la quiniela lo sobrevalora aún más (53.0%). Hay valor matemático en buscar la sorpresa o el empate. | duelo directo por zona alta: equipos separados por 2 pts y 2 puestos. | Local: 4 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad; 1 señales de ascenso/descenso | Visitante: 1 altas/refuerzos confirmados; 4 bajas/disponibilidad | Aston Villa persigue zona alta a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de zona alta. Derrota aleja zona alta. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (41.1%), pero el público de la quiniela lo sobrevalora aún más (53.0%). Hay valor matemático en buscar la sorpresa o el empate. | duelo directo por zona alta: equipos separados por 2 pts y 2 puestos. | Local: 4 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad; 1 señales de ascenso/descenso | Visitante: 1 altas/refuerzos confirmados; 4 bajas/disponibilidad | Aston Villa persigue zona alta a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de zona alta. Derrota aleja zona alta. Calendario futuro con 1 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -761,20 +761,20 @@
           "visitante": "Sunderland",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-26T15:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 1.78,
-            "X": 3.62,
-            "2": 4.69
+            "1": 1.89,
+            "X": 3.49,
+            "2": 4.59
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 53.44,
-            "X": 26.28,
-            "2": 20.28
+            "1": 51.2,
+            "X": 27.72,
+            "2": 21.08
           },
           "official_percent": {
             "1": 58.0,
@@ -795,16 +795,16 @@
           },
           "pressure": {
             "home": {
-              "score": 15.98,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 44.48,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 6
             },
             "away": {
-              "score": 51.52,
+              "score": 45.18,
               "label": "medium",
-              "future_difficulty": 84.22,
+              "future_difficulty": 57.83,
               "hard_window_matches": 1,
               "gap_to_drop_zone": 1
             }
@@ -955,8 +955,8 @@
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
-              "risk": "medium",
-              "score": 36,
+              "risk": "low",
+              "score": 18,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -967,7 +967,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -1227,15 +1227,15 @@
           "travel_km": 195.4,
           "weather": {
             "temperature_c": 6.4,
-            "precipitation_probability": 73,
+            "precipitation_probability": 67,
             "wind_speed_kmh": 35.6
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Manchester City (English Premier League, 2º) | fuera vs Leeds United (English Premier League, 5º) | casa vs Aston Villa (English Premier League, 11º) | fuera vs Coventry City (English Premier League, 15º) | casa vs Brentford (English Premier League, 6º)",
-          "future_away": "casa vs Hull City (English Premier League, 8º) | fuera vs Anderlecht (UEFA Europa League)",
+          "future_home": "casa vs Manchester City (English Premier League, 2º)",
+          "future_away": "fuera vs Manchester United (English Premier League, 20º) | casa vs Hull City (English Premier League, 9º) | fuera vs Anderlecht (UEFA Europa League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -1287,23 +1287,14 @@
                   "source": "懂球帝",
                   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB6U0tUUEtrd2hvSFhOTHFLdVdLdnZtaG5qcTN2ZzBLVHZ1RGxBWU9Kem1ubDFxMndCcHNKTWpYNE1QS1ZLLTBGRE56YnRoaUU?oc=5",
                   "published_at": "Sun, 13 Dec 2026 13:47:00 GMT"
-                },
-                {
-                  "player_name": "Brian Brobbey",
-                  "verificado": true,
-                  "status": "doubtful",
-                  "headline": "Brian Brobbey, en duda para Sunderland vs. Nottingham Forest por una lesión muscular - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1uTGdnM3g3MHhkYWZTdDNXaUdMV1NnYnh4YkpIcFkzYS1pMzlQdGdnOEVDOEJSZ3JPaXlXT1pVLWIxNDZhc0w4N1lBV3BnWU0?oc=5",
-                  "published_at": "Fri, 11 Dec 2026 23:05:50 GMT"
                 }
               ],
-              "count": 4,
+              "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 7
+              "source_items_checked": 6
             }
           },
-          "context_updated_at": "2026-12-21T19:36:28.323927+00:00",
+          "context_updated_at": "2026-12-22T06:18:08.825575+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 89,
@@ -1322,11 +1313,11 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "partial_verification",
-              "injury_items": 4,
-              "availability_items": 8,
+              "injury_items": 3,
+              "availability_items": 7,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 21,
+              "team_items": 20,
               "season_transition_items": 12,
               "verified_teams": 1,
               "home_roster_status": "not_verified",
@@ -1334,7 +1325,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (53.4%) y el publico de Loterias lo refleja de forma similar (58.0%). Sin gran divergencia entre mercado y quiniela. | local persigue zona alta a 6 pts; visitante defiende salvacion con 2 pts de colchon | Local: 5 posibles altas u operaciones; 1 bajas/disponibilidad | Visitante: 2 altas/refuerzos confirmados; 1 posibles altas u operaciones | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Everton persigue zona alta a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 13 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (51.2%) y el publico de Loterias lo refleja de forma similar (58.0%). Sin gran divergencia entre mercado y quiniela. | local persigue zona alta a 6 pts; visitante defiende salvacion con 2 pts de colchon | Local: 5 posibles altas u operaciones; 1 bajas/disponibilidad | Visitante: 2 altas/refuerzos confirmados; 1 posibles altas u operaciones | Everton persigue zona alta a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario futuro con 1 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 13 días).",
           "analysis_ready": true
         },
         {
@@ -1343,20 +1334,20 @@
           "visitante": "Brighton and Hove Albion",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-26T15:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 3.83,
-            "X": 3.58,
-            "2": 1.97
+            "1": 4.12,
+            "X": 3.78,
+            "2": 1.9
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 24.91,
-            "X": 26.65,
-            "2": 48.43
+            "1": 23.48,
+            "X": 25.6,
+            "2": 50.92
           },
           "official_percent": {
             "1": 31.0,
@@ -1377,16 +1368,16 @@
           },
           "pressure": {
             "home": {
-              "score": 27.84,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 56.34,
+              "label": "high",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 1
             },
             "away": {
-              "score": 25.74,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 43.14,
+              "label": "medium",
+              "future_difficulty": 72.5,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 15
             }
@@ -1561,7 +1552,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -1739,15 +1730,15 @@
           "travel_km": 69.4,
           "weather": {
             "temperature_c": 7.7,
-            "precipitation_probability": 51,
+            "precipitation_probability": 57,
             "wind_speed_kmh": 23.4
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Arsenal (English Premier League, 1º) | fuera vs Nottingham Forest (English Premier League, 13º) | casa vs Tottenham Hotspur (English Premier League, 12º) | fuera vs Newcastle United (English Premier League, 7º) | casa vs Aston Villa (English Premier League, 11º)",
-          "future_away": "fuera vs Tottenham Hotspur (English Premier League, 12º) | casa vs Manchester United (English Premier League, 20º) | casa vs AFC Bournemouth (English Premier League, 10º) | fuera vs Brentford (English Premier League, 6º) | casa vs Manchester City (English Premier League, 2º)",
+          "future_home": "casa vs Arsenal (English Premier League, 1º)",
+          "future_away": "fuera vs Tottenham Hotspur (English Premier League, 12º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -1765,42 +1756,23 @@
           "availability": {
             "home": {
               "team": "Fulham",
-              "items": [
-                {
-                  "player_name": "Josh King",
-                  "verificado": true,
-                  "status": "watch",
-                  "headline": "Fulham pierde a Josh King unas seis semanas y a Ryan Sessegnon unas ocho por lesión - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBma3NTVjE4b3lic05FYzI3QTR1MFdtZm5uam1NMTR1dUVkX19VZ3VmXy1rTm1nRl9JWWxtTXZrUVllTmJnMnVhM1I3MjBndU0?oc=5",
-                  "published_at": "Sat, 12 Dec 2026 04:56:21 GMT"
-                },
-                {
-                  "player_name": "Ryan Sessegnon",
-                  "verificado": true,
-                  "status": "watch",
-                  "headline": "Fulham pierde a Josh King unas seis semanas y a Ryan Sessegnon unas ocho por lesión - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBma3NTVjE4b3lic05FYzI3QTR1MFdtZm5uam1NMTR1dUVkX19VZ3VmXy1rTm1nRl9JWWxtTXZrUVllTmJnMnVhM1I3MjBndU0?oc=5",
-                  "published_at": "Sat, 12 Dec 2026 04:56:21 GMT"
-                }
-              ],
-              "count": 2,
-              "verification_status": "confirmed_absences",
+              "items": [],
+              "count": 0,
+              "verification_status": "sources_checked_no_confirmed_absence",
               "source_items_checked": 6
             },
             "away": {
               "team": "Brighton and Hove Albion",
               "items": [],
               "count": 0,
-              "verification_status": "not_verified",
-              "source_items_checked": 0
+              "verification_status": "sources_checked_no_confirmed_absence",
+              "source_items_checked": 1
             }
           },
-          "context_updated_at": "2026-12-21T19:36:17.984023+00:00",
+          "context_updated_at": "2026-12-22T06:18:08.844937+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 79,
+            "score": 92,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -1808,28 +1780,26 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
+              "calendario próximo"
             ],
             "faltan": [
-              "calendario próximo",
-              "bajas/convocatorias del otro equipo",
               "arbitro confirmado"
             ],
             "cobertura_cualitativa": {
-              "roster_status": "partial_verification",
-              "injury_items": 2,
+              "roster_status": "sources_checked_no_confirmed_absence",
+              "injury_items": 0,
               "availability_items": 1,
               "official_items": 0,
-              "match_items": 0,
-              "team_items": 10,
+              "match_items": 1,
+              "team_items": 9,
               "season_transition_items": 6,
-              "verified_teams": 1,
-              "home_roster_status": "confirmed_absences",
-              "away_roster_status": "not_verified",
+              "verified_teams": 2,
+              "home_roster_status": "sources_checked_no_confirmed_absence",
+              "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (48.4%) y el publico de Loterias lo refleja de forma similar (41.0%). Sin gran divergencia entre mercado y quiniela. | local defiende salvacion con 2 pts de colchon; visitante defiende zona alta con 3 pts de colchon | Local: 4 posibles altas u operaciones; 1 cambios de entrenador | Visitante: 1 altas/refuerzos confirmados | Fulham defiende salvacion con 2 pts de colchon en tramo medio (must-win 38/100, no perder 64/100). Victoria abre colchon en salvacion. Derrota puede meterle en descenso o dejarle al borde. Calendario próximo equilibrado, sin presión de conservar fuerzas. Situación clasificatoria muy delicada, partido de alto voltaje emocional. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 13 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (50.9%), pero el publico de Loterias lo infravalora (41.0%). El favorito podría estar infravalorado en la quiniela. | local defiende salvacion con 2 pts de colchon; visitante defiende zona alta con 3 pts de colchon | Local: 4 posibles altas u operaciones; 1 cambios de entrenador | Visitante: 1 altas/refuerzos confirmados | Fulham defiende salvacion con 2 pts de colchon en tramo medio (must-win 38/100, no perder 64/100). Victoria abre colchon en salvacion. Derrota puede meterle en descenso o dejarle al borde. Calendario futuro con 1 rivales del top-6. Situación clasificatoria muy delicada, partido de alto voltaje emocional. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 13 días).",
           "analysis_ready": true
         },
         {
@@ -1838,20 +1808,20 @@
           "visitante": "Brentford",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-26T15:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 3.95,
-            "X": 4.07,
-            "2": 1.81
+            "1": 4.46,
+            "X": 4.23,
+            "2": 1.75
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 24.08,
-            "X": 23.37,
-            "2": 52.55
+            "1": 21.73,
+            "X": 22.91,
+            "2": 55.37
           },
           "official_percent": {
             "1": 32.0,
@@ -1872,16 +1842,16 @@
           },
           "pressure": {
             "home": {
-              "score": 29.92,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 58.42,
+              "label": "high",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 0
             },
             "away": {
-              "score": 23.8,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 35.98,
+              "label": "medium",
+              "future_difficulty": 50.75,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 13
             }
@@ -2044,7 +2014,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -2205,15 +2175,15 @@
           "travel_km": 119.7,
           "weather": {
             "temperature_c": 7.6,
-            "precipitation_probability": 55,
+            "precipitation_probability": 61,
             "wind_speed_kmh": 23.0
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Chelsea (English Premier League, 9º) | fuera vs Arsenal (English Premier League, 1º) | casa vs Coventry City (English Premier League, 15º) | fuera vs AFC Bournemouth (English Premier League, 10º) | casa vs Hull City (English Premier League, 8º)",
-          "future_away": "fuera vs Coventry City (English Premier League, 15º) | casa vs Crystal Palace (English Premier League, 18º) | fuera vs Arsenal (English Premier League, 1º) | casa vs Brighton & Hove Albion (English Premier League, 3º) | fuera vs Everton (English Premier League, 14º)",
+          "future_home": "casa vs Chelsea (English Premier League, 10º)",
+          "future_away": "fuera vs Coventry City (English Premier League, 15º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -2254,10 +2224,10 @@
               "source_items_checked": 5
             }
           },
-          "context_updated_at": "2026-12-21T19:36:07.548477+00:00",
+          "context_updated_at": "2026-12-22T06:18:10.218178+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 85,
+            "score": 95,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -2265,10 +2235,9 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
+              "calendario próximo"
             ],
             "faltan": [
-              "calendario próximo",
               "arbitro confirmado"
             ],
             "cobertura_cualitativa": {
@@ -2285,7 +2254,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (52.5%), pero el publico de Loterias lo infravalora (43.0%). El favorito podría estar infravalorado en la quiniela. | local defiende salvacion con 1 pts de colchon; visitante defiende zona alta con 1 pts de colchon | Local: 1 posibles altas u operaciones; 2 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de ascenso/descenso | Visitante: sin hechos recientes verificados en las fuentes consultadas; esto no significa que la plantilla no haya cambiado | Ipswich Town defiende salvacion con 1 pts de colchon en tramo medio (must-win 51/100, no perder 98/100). Victoria abre colchon en salvacion. Derrota puede meterle en descenso o dejarle al borde. Calendario próximo equilibrado, sin presión de conservar fuerzas. Urgencia clasificatoria alta, necesitan 1 puntos para la salvación. Juegan con la presión del descenso. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (55.4%), pero el publico de Loterias lo infravalora (43.0%). El favorito podría estar infravalorado en la quiniela. | local defiende salvacion con 1 pts de colchon; visitante defiende zona alta con 1 pts de colchon | Local: 1 posibles altas u operaciones; 2 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de ascenso/descenso | Visitante: sin hechos recientes verificados en las fuentes consultadas; esto no significa que la plantilla no haya cambiado | Ipswich Town defiende salvacion con 1 pts de colchon en tramo medio (must-win 51/100, no perder 98/100). Victoria abre colchon en salvacion. Derrota puede meterle en descenso o dejarle al borde. Calendario próximo sin rivales especialmente exigentes. Urgencia clasificatoria alta, necesitan 1 puntos para la salvación. Juegan con la presión del descenso. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -2294,20 +2263,20 @@
           "visitante": "Bournemouth",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-26T15:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 2.09,
+            "1": 2.24,
             "X": 3.65,
-            "2": 3.39
+            "2": 3.22
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 45.68,
-            "X": 26.16,
-            "2": 28.16
+            "1": 43.3,
+            "X": 26.57,
+            "2": 30.12
           },
           "official_percent": {
             "1": 52.0,
@@ -2321,23 +2290,23 @@
             "form_matches": 5
           },
           "away_table": {
-            "position": 10,
+            "position": 11,
             "points": 23,
             "form": "WWDLL",
             "form_matches": 5
           },
           "pressure": {
             "home": {
-              "score": 16.88,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 45.38,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 8
             },
             "away": {
-              "score": 31.7,
+              "score": 25.81,
               "label": "low",
-              "future_difficulty": 58.0,
+              "future_difficulty": 33.47,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 10
             }
@@ -2505,7 +2474,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -2739,15 +2708,15 @@
           "travel_km": 160.2,
           "weather": {
             "temperature_c": 7.7,
-            "precipitation_probability": 51,
+            "precipitation_probability": 57,
             "wind_speed_kmh": 23.4
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Brighton & Hove Albion (English Premier League, 3º) | fuera vs Manchester City (English Premier League, 2º) | fuera vs Fulham (English Premier League, 17º) | casa vs Leeds United (English Premier League, 5º) | fuera vs Crystal Palace (English Premier League, 18º)",
-          "future_away": "fuera vs Lillestrom (UEFA Europa League)",
+          "future_home": "casa vs Brighton and Hove Albion (English Premier League, 3º)",
+          "future_away": "fuera vs Crystal Palace (English Premier League, 18º) | fuera vs Lillestrom (UEFA Europa League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -2803,10 +2772,10 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 5
+              "source_items_checked": 4
             }
           },
-          "context_updated_at": "2026-12-21T19:35:57.107716+00:00",
+          "context_updated_at": "2026-12-22T06:18:11.477305+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -2828,7 +2797,7 @@
               "availability_items": 4,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 16,
+              "team_items": 14,
               "season_transition_items": 9,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -2836,7 +2805,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (45.7%) y el publico de Loterias lo refleja de forma similar (52.0%). Sin gran divergencia entre mercado y quiniela. | duelo directo por zona alta: equipos separados por 2 pts y 1 puestos. | Local: 4 posibles altas u operaciones; 1 bajas/disponibilidad | Visitante: 2 posibles altas u operaciones; 1 bajas/disponibilidad; 1 señales de vestuario | Tottenham Hotspur persigue zona alta a 4 pts en tramo medio (must-win 30/100, no perder 30/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (12 vs 13 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (43.3%), pero el público de la quiniela lo sobrevalora aún más (52.0%). Hay valor matemático en buscar la sorpresa o el empate. | duelo directo por zona alta: equipos separados por 2 pts y 1 puestos. | Local: 4 posibles altas u operaciones; 1 bajas/disponibilidad | Visitante: 2 posibles altas u operaciones; 1 bajas/disponibilidad; 1 señales de vestuario | Tottenham Hotspur persigue zona alta a 4 pts en tramo medio (must-win 30/100, no perder 30/100). Calendario futuro con 1 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (12 vs 13 días).",
           "analysis_ready": true
         },
         {
@@ -2849,16 +2818,16 @@
           "kickoff": "2026-12-26T17:30:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 5.63,
-            "X": 4.44,
-            "2": 1.54
+            "1": 6.11,
+            "X": 4.73,
+            "2": 1.52
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 16.88,
-            "X": 21.41,
-            "2": 61.71
+            "1": 15.84,
+            "X": 20.47,
+            "2": 63.69
           },
           "official_percent": {
             "1": 26.0,
@@ -2866,7 +2835,7 @@
             "2": 53.0
           },
           "home_table": {
-            "position": 8,
+            "position": 9,
             "points": 24,
             "form": "WWDWW",
             "form_matches": 5
@@ -2879,16 +2848,16 @@
           },
           "pressure": {
             "home": {
-              "score": 31.53,
-              "label": "low",
-              "future_difficulty": 36.25,
-              "hard_window_matches": 0,
+              "score": 44.31,
+              "label": "medium",
+              "future_difficulty": 70.76,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 12
             },
             "away": {
-              "score": 38.69,
+              "score": 42.37,
               "label": "medium",
-              "future_difficulty": 58.0,
+              "future_difficulty": 73.34,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 14
             }
@@ -3068,7 +3037,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -3211,15 +3180,15 @@
           "travel_km": 179.1,
           "weather": {
             "temperature_c": 5.1,
-            "precipitation_probability": 10,
+            "precipitation_probability": 12,
             "wind_speed_kmh": 24.8
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Sunderland (English Premier League, 16º)",
-          "future_away": "fuera vs Inter Milan (UEFA Champions League)",
+          "future_home": "casa vs Leeds United (English Premier League, 5º) | fuera vs Sunderland (English Premier League, 16º)",
+          "future_away": "fuera vs Aston Villa (English Premier League, 7º) | fuera vs Inter Milan (UEFA Champions League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -3321,10 +3290,10 @@
               ],
               "count": 6,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 9
+              "source_items_checked": 10
             }
           },
-          "context_updated_at": "2026-12-21T19:39:34.650066+00:00",
+          "context_updated_at": "2026-12-22T06:18:12.908095+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -3343,7 +3312,7 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 8,
-              "availability_items": 12,
+              "availability_items": 13,
               "official_items": 0,
               "match_items": 0,
               "team_items": 19,
@@ -3354,7 +3323,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (61.7%), pero el publico de Loterias lo infravalora (53.0%). El favorito podría estar infravalorado en la quiniela. | duelo directo por zona alta: equipos separados por 2 pts y 2 puestos. | Local: 1 bajas/disponibilidad; 1 señales de ascenso/descenso; 1 noticias de plantilla | Visitante: 1 cambios de entrenador | Hull City defiende zona alta con 0 pts de colchon en tramo medio (must-win 48/100, no perder 78/100). Victoria abre colchon en zona alta. Derrota deja en riesgo zona alta. Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). El visitante descansó 14 días vs 12 días del local. Ligera ventaja física para el visitante.",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (63.7%), pero el publico de Loterias lo infravalora (53.0%). El favorito podría estar infravalorado en la quiniela. | duelo directo por zona alta: equipos separados por 2 pts y 2 puestos. | Local: 1 bajas/disponibilidad; 1 señales de ascenso/descenso; 1 noticias de plantilla | Visitante: 1 cambios de entrenador | Hull City defiende zona alta con 0 pts de colchon en tramo medio (must-win 48/100, no perder 78/100). Victoria abre colchon en zona alta. Derrota deja en riesgo zona alta. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). El visitante descansó 14 días vs 12 días del local. Ligera ventaja física para el visitante.",
           "analysis_ready": true
         },
         {
@@ -3363,20 +3332,20 @@
           "visitante": "Manchester City",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-26T20:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 3.88,
-            "X": 4.11,
-            "2": 1.82
+            "1": 3.91,
+            "X": 4.17,
+            "2": 1.86
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 24.53,
-            "X": 23.16,
-            "2": 52.3
+            "1": 24.75,
+            "X": 23.21,
+            "2": 52.04
           },
           "official_percent": {
             "1": 29.0,
@@ -3384,7 +3353,7 @@
             "2": 45.0
           },
           "home_table": {
-            "position": 7,
+            "position": 8,
             "points": 25,
             "form": "DWWLW",
             "form_matches": 5
@@ -3397,16 +3366,16 @@
           },
           "pressure": {
             "home": {
-              "score": 18.82,
+              "score": 32.74,
               "label": "low",
-              "future_difficulty": 0.0,
+              "future_difficulty": 58.0,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 10
             },
             "away": {
-              "score": 40.62,
+              "score": 40.83,
               "label": "medium",
-              "future_difficulty": 58.0,
+              "future_difficulty": 58.84,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 16
             }
@@ -3575,7 +3544,7 @@
             },
             "away_rotation_context": {
               "risk": "medium",
-              "score": 42,
+              "score": 50,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -3586,7 +3555,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -3901,15 +3870,15 @@
           "travel_km": 174.9,
           "weather": {
             "temperature_c": 4.2,
-            "precipitation_probability": 9,
+            "precipitation_probability": 3,
             "wind_speed_kmh": 25.6
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Nottingham Forest (English Premier League, 13º) | fuera vs Chelsea (English Premier League, 9º) | fuera vs Manchester United (English Premier League, 20º) | casa vs Fulham (English Premier League, 17º) | fuera vs Arsenal (English Premier League, 1º)",
-          "future_away": "fuera vs RC Lens (UEFA Champions League)",
+          "future_home": "casa vs Nottingham Forest (English Premier League, 13º)",
+          "future_away": "fuera vs Everton (English Premier League, 14º) | fuera vs RC Lens (UEFA Champions League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -3940,7 +3909,7 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 4
+              "source_items_checked": 5
             },
             "away": {
               "team": "Manchester City",
@@ -3958,10 +3927,10 @@
                   "player_name": "Maresca",
                   "verificado": false,
                   "status": "suspended",
-                  "headline": "Maresca descarta que la amenaza de sanción disuada a los jugadores de fichar por el Manchester City - Europa Press",
-                  "source": "Europa Press",
-                  "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRGFkNHNFQXgyQlczU0lOb1FqUzVzTzU1a05EN0puZXlzRUl5OUVFZ2hPS2R1YlZERG1famgtUWJTMms4RDNWM0xKelhqNmJra011anFxOExNcF9YN1lqc2JVcEsyWHd1MnY0dGRLVHFlSVlPTHFqaHhFSEIzbXVnMU1YVE1rRjN0SVlfUmh0MU12aHRwWEJ2dVo2X2dZbE9EZlZPckl2dXcteUVIc3lUNGRFZTZ1NkxITXR1YW5yWUZ3Tk1UbGtMVE9Mbm5qYk9oWnkzQkJ4eEZfTjdVSTRtMUk5U0Q?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 11:54:28 GMT"
+                  "headline": "Maresca descarta que la amenaza de sanción disuada a los jugadores de fichar por el Manchester City - Infobae",
+                  "source": "Infobae",
+                  "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPRHVrUmltVHR1Q0pjRnVHMmZtaHZBa1dueU9RMkRVODRER3NFMUxBcHdoR05CTS11Q3g3SWYwU2xSc0V4dlBqYWo2YzZvb1ROT2NyVlU1LXZEeWwxQXVaRXo5clhCNFRKNmp5YWRyZFdDaE5HZ09mVlhHQmw3NjBwbXFCZ3B5NmFlUVM0M2ZKWWhYZFdoOVR2WDNHLS0wVnVMNXZqRmdwRmpDTVpmcjZFVGw1dHJRUjU1WlBSUzF0STJURkxwOHdHQjRoWERKNE5IOHBYanNac2FOUG91Vi1XTW9VenE4YzDSAYICQVVfeXFMTXJnOHhzWEJPczcteWFXeHZteG5neWJxazRraVQyYzI4c2JnSmVxeURPeWFUZkJHYlIxd21adXk4VkQ1OTRiTVQyU0Z2VHlTVjJiNUE2TGVsU3JmYmJhdzhEd2l2MENGRElGZ3o3dUJESTgxNmtVQkN4U3NsVlRMUTZFNFhaWnVrU0RSeFFOOGk2VGhSNFIyQkNPWlBWMUR1clROWTVtMGxKZEtNV2x0cUNtVmJ4R0RjMGs5dWppMnJMTkE4ZVM3OEY5VDM3cFNmU09MME84d0JnNEhxZFlXcTA3dndDaTJVWHNXZDBnSWs4TExraWVmcXo3TGdTVHlEZDR3?oc=5",
+                  "published_at": "Fri, 18 Dec 2026 12:16:00 GMT"
                 },
                 {
                   "player_name": "Haaland",
@@ -3984,10 +3953,10 @@
               ],
               "count": 4,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 18
+              "source_items_checked": 19
             }
           },
-          "context_updated_at": "2026-12-21T19:36:49.204114+00:00",
+          "context_updated_at": "2026-12-22T06:18:13.033340+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -4006,9 +3975,9 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 5,
-              "availability_items": 19,
+              "availability_items": 20,
               "official_items": 0,
-              "match_items": 3,
+              "match_items": 4,
               "team_items": 31,
               "season_transition_items": 15,
               "verified_teams": 2,
@@ -4017,7 +3986,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (52.3%) y el publico de Loterias lo refleja de forma similar (45.0%). Sin gran divergencia entre mercado y quiniela. | local persigue zona alta a 2 pts; visitante defiende zona alta con 4 pts de colchon | Local: 3 altas/refuerzos confirmados; 1 posibles altas u operaciones | Visitante: 5 posibles altas u operaciones; 1 posibles salidas; 2 bajas/disponibilidad | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Newcastle United persigue zona alta a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de zona alta. Derrota aleja zona alta. Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (52.0%) y el publico de Loterias lo refleja de forma similar (45.0%). Sin gran divergencia entre mercado y quiniela. | local persigue zona alta a 2 pts; visitante defiende zona alta con 4 pts de colchon | Local: 3 altas/refuerzos confirmados; 1 posibles altas u operaciones | Visitante: 5 posibles altas u operaciones; 1 posibles salidas; 2 bajas/disponibilidad | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Newcastle United persigue zona alta a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de zona alta. Derrota aleja zona alta. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -4026,20 +3995,20 @@
           "visitante": "Chelsea",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-27T14:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 4.33,
-            "X": 4.3,
-            "2": 1.7
+            "1": 4.75,
+            "X": 4.53,
+            "2": 1.66
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 21.96,
-            "X": 22.11,
-            "2": 55.93
+            "1": 20.37,
+            "X": 21.36,
+            "2": 58.28
           },
           "official_percent": {
             "1": 26.0,
@@ -4053,23 +4022,23 @@
             "form_matches": 5
           },
           "away_table": {
-            "position": 9,
+            "position": 10,
             "points": 23,
             "form": "LLWWD",
             "form_matches": 5
           },
           "pressure": {
             "home": {
-              "score": 20.58,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 49.08,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 3
             },
             "away": {
-              "score": 20.82,
+              "score": 27.78,
               "label": "low",
-              "future_difficulty": 0.0,
+              "future_difficulty": 29.0,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 11
             }
@@ -4083,10 +4052,10 @@
               "rest_source": "espn-summary"
             },
             "away": {
-              "score": 3.43,
+              "score": 22.43,
               "label": "low",
-              "days_since_last_match": 14,
-              "matches_last_14_days": 0,
+              "days_since_last_match": 5,
+              "matches_last_14_days": 1,
               "rest_source": "espn-summary"
             }
           },
@@ -4221,7 +4190,7 @@
             },
             "away_rotation_context": {
               "risk": "low",
-              "score": 0,
+              "score": 8,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -4232,7 +4201,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -4527,22 +4496,22 @@
           "travel_km": 137.0,
           "weather": {
             "temperature_c": 9.7,
-            "precipitation_probability": 20,
+            "precipitation_probability": 3,
             "wind_speed_kmh": 27.0
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Brentford (English Premier League, 6º) | fuera vs Liverpool (English Premier League, 4º) | fuera vs Ipswich Town (English Premier League, 19º) | casa vs Everton (English Premier League, 14º) | fuera vs Sunderland (English Premier League, 16º)",
-          "future_away": "fuera vs Ipswich Town (English Premier League, 19º) | casa vs Newcastle United (English Premier League, 7º) | fuera vs Crystal Palace (English Premier League, 18º) | casa vs Sunderland (English Premier League, 16º) | fuera vs Leeds United (English Premier League, 5º)",
+          "future_home": "casa vs Brentford (English Premier League, 6º)",
+          "future_away": "fuera vs Ipswich Town (English Premier League, 19º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
             "median_played": 16.0,
             "minimum_expected": 14,
             "home_played": 16,
-            "away_played": 15,
+            "away_played": 16,
             "reason": "",
             "sample_regime": "normal",
             "positions_usable": true,
@@ -4616,6 +4585,15 @@
                   "published_at": "Sun, 13 Dec 2026 18:17:17 GMT"
                 },
                 {
+                  "player_name": "Dário Essugo",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Dário Essugo tiene previsto regresar anticipadamente a Chelsea desde Strasbourg tras una lesión de rodilla - Fútbol Centroamérica",
+                  "source": "Fútbol Centroamérica",
+                  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMVcwRlZWX1prUzlDWmltNDI5YTRQY1Z4N2V3VFY2VDUtNGZMc0FCeEJwU3VLYms0ZUFtb05Ed2drTzRHNXY5TElYUXVoU2RfWWdpMkpTUkZYMWxTRGQtUFA2T2YtRWsyajZoZUZYSnYzN0t5MHM5M0JxQkkzVndxb1pvSTRUTlNOeHdRbUxndG9GbF9IZVpsekRzSFplWG5FOXZURkVhODJjVDhweFVsQVlKVGVzTVdnWm43ZlcyeEE5UjlQY0dHSk81dUw4NXlvV0lFYzR2UV9XdVk?oc=5",
+                  "published_at": "Tue, 22 Dec 2026 00:51:29 GMT"
+                },
+                {
                   "player_name": "Siguen",
                   "verificado": false,
                   "status": "watch",
@@ -4623,44 +4601,17 @@
                   "source": "Récord",
                   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT1EtczFWSHNYSkVUc1J5dVNIV0dSUnVucDd0QjZnaWtObWFJRVdiVTNHZzZmNmlGdDBmWm1sejcxcUNMeVNfUF9SVXljXy04OGIzVU1oVVN2OFQ4RFo5eXNPUm5ObHBiSmJEWUNrdFZGLV9KVTE1Ym5YSk5fOXRYUGJNRDI4WVJyRzQ1OFlsNTBtN2ZraXFSZ1pNaGZ6YzB0VmJTdV84SXA?oc=5",
                   "published_at": "Sun, 20 Dec 2026 21:03:00 GMT"
-                },
-                {
-                  "player_name": "Marco Palestra",
-                  "verificado": true,
-                  "status": "watch",
-                  "headline": "Marco Palestra se gana un sitio en el Chelsea: «El inicio fue difícil por la lesión y me sorprendió la intensidad». Sobre su no al Inter: «Vine para enfrentarme a grandes estrellas» - Goal.com",
-                  "source": "Goal.com",
-                  "link": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOWHhlQ1B2QkVaMW1NVjgxOFFGaFpjTVExVnh5RTZ6ampuSGotR0kwTmFrenZSZlFpdHRrZ3N0RzdtYzA5ZVB2S0xibnhmbnp3eHNKTG5fWW5FbEsxQ2xkZ3ZpY2h5VXcyWFM3LXpkTG9yV1ltZVRvZzkzMkl3RFAwcHV6NFdSODRGZUNTSkYyaUQySWNtNHVtOEFVYmZwN3JpM0czU3EyWDRlQVJsM1R5dXNPX05lczFGX09RN0JIX3VCRUdnZFZIc1BybG1SRDllR25rYWEzZXlIcFZuSWhLMG1uVFNqaENCNnU3N0F0QW81LU1fSG85emxkTzBLei1FdjNvd0RlVlZtRVI0eVBjeFd4VjZBeExjZU5abWppWlQxcTBkMGg5SU5EZ3hlMWNjQ0hpbkt6UW5ZWHJzb2xYZkVCN1BjUURHS3ZmQno1OA?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 07:58:31 GMT"
-                },
-                {
-                  "player_name": "Sobre",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Marco Palestra se gana un sitio en el Chelsea: «El inicio fue difícil por la lesión y me sorprendió la intensidad». Sobre su no al Inter: «Vine para enfrentarme a grandes estrellas» - Goal.com",
-                  "source": "Goal.com",
-                  "link": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOWHhlQ1B2QkVaMW1NVjgxOFFGaFpjTVExVnh5RTZ6ampuSGotR0kwTmFrenZSZlFpdHRrZ3N0RzdtYzA5ZVB2S0xibnhmbnp3eHNKTG5fWW5FbEsxQ2xkZ3ZpY2h5VXcyWFM3LXpkTG9yV1ltZVRvZzkzMkl3RFAwcHV6NFdSODRGZUNTSkYyaUQySWNtNHVtOEFVYmZwN3JpM0czU3EyWDRlQVJsM1R5dXNPX05lczFGX09RN0JIX3VCRUdnZFZIc1BybG1SRDllR25rYWEzZXlIcFZuSWhLMG1uVFNqaENCNnU3N0F0QW81LU1fSG85emxkTzBLei1FdjNvd0RlVlZtRVI0eVBjeFd4VjZBeExjZU5abWppWlQxcTBkMGg5SU5EZ3hlMWNjQ0hpbkt6UW5ZWHJzb2xYZkVCN1BjUURHS3ZmQno1OA?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 07:58:31 GMT"
-                },
-                {
-                  "player_name": "Vine",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Marco Palestra se gana un sitio en el Chelsea: «El inicio fue difícil por la lesión y me sorprendió la intensidad». Sobre su no al Inter: «Vine para enfrentarme a grandes estrellas» - Goal.com",
-                  "source": "Goal.com",
-                  "link": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOWHhlQ1B2QkVaMW1NVjgxOFFGaFpjTVExVnh5RTZ6ampuSGotR0kwTmFrenZSZlFpdHRrZ3N0RzdtYzA5ZVB2S0xibnhmbnp3eHNKTG5fWW5FbEsxQ2xkZ3ZpY2h5VXcyWFM3LXpkTG9yV1ltZVRvZzkzMkl3RFAwcHV6NFdSODRGZUNTSkYyaUQySWNtNHVtOEFVYmZwN3JpM0czU3EyWDRlQVJsM1R5dXNPX05lczFGX09RN0JIX3VCRUdnZFZIc1BybG1SRDllR25rYWEzZXlIcFZuSWhLMG1uVFNqaENCNnU3N0F0QW81LU1fSG85emxkTzBLei1FdjNvd0RlVlZtRVI0eVBjeFd4VjZBeExjZU5abWppWlQxcTBkMGg5SU5EZ3hlMWNjQ0hpbkt6UW5ZWHJzb2xYZkVCN1BjUURHS3ZmQno1OA?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 07:58:31 GMT"
                 }
               ],
-              "count": 10,
+              "count": 8,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 16
+              "source_items_checked": 17
             }
           },
-          "context_updated_at": "2026-12-21T19:36:59.738310+00:00",
+          "context_updated_at": "2026-12-22T06:18:14.140358+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 80,
+            "score": 90,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -4668,17 +4619,16 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
+              "calendario próximo"
             ],
             "faltan": [
-              "calendario próximo",
               "H2H",
               "arbitro confirmado"
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 10,
-              "availability_items": 11,
+              "injury_items": 8,
+              "availability_items": 12,
               "official_items": 0,
               "match_items": 0,
               "team_items": 29,
@@ -4689,7 +4639,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (55.9%) y el publico de Loterias lo refleja de forma similar (54.0%). Sin gran divergencia entre mercado y quiniela. | local defiende salvacion con 4 pts de colchon; visitante persigue zona alta a 1 pts | Local: 1 noticias de plantilla | Visitante: 5 posibles altas u operaciones; 5 posibles salidas | Coventry City defiende salvacion con 4 pts de colchon en tramo medio (must-win 28/100, no perder 40/100). Victoria abre colchon en salvacion. Calendario próximo equilibrado, sin presión de conservar fuerzas. Cierta tensión clasificatoria, aunque no en zona crítica. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 15 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (58.3%) y el publico de Loterias lo refleja de forma similar (54.0%). Sin gran divergencia entre mercado y quiniela. | local defiende salvacion con 4 pts de colchon; visitante persigue zona alta a 1 pts | Local: 1 noticias de plantilla | Visitante: 5 posibles altas u operaciones; 5 posibles salidas | Coventry City defiende salvacion con 4 pts de colchon en tramo medio (must-win 28/100, no perder 40/100). Victoria abre colchon en salvacion. Calendario futuro con 1 rivales del top-6. Cierta tensión clasificatoria, aunque no en zona crítica. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 15 días).",
           "analysis_ready": true
         },
         {
@@ -4698,20 +4648,20 @@
           "visitante": "Nottingham Forest",
           "league": "English Premier League",
           "league_key": "soccer_epl",
-          "league_source": "feed-de-cuotas",
+          "league_source": "odds-snapshot",
           "kickoff": "2026-12-27T16:30:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 2.12,
-            "X": 3.67,
-            "2": 3.3
+            "1": 2.15,
+            "X": 3.89,
+            "2": 3.24
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 45.04,
-            "X": 26.02,
-            "2": 28.94
+            "1": 45.12,
+            "X": 24.94,
+            "2": 29.94
           },
           "official_percent": {
             "1": 50.0,
@@ -4732,16 +4682,16 @@
           },
           "pressure": {
             "home": {
-              "score": 46.95,
+              "score": 43.67,
               "label": "medium",
-              "future_difficulty": 58.0,
+              "future_difficulty": 44.34,
               "hard_window_matches": 0,
               "gap_to_drop_zone": -1
             },
             "away": {
-              "score": 21.62,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 42.5,
+              "label": "medium",
+              "future_difficulty": 87.0,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 3
             }
@@ -4897,8 +4847,8 @@
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
-              "risk": "high",
-              "score": 80,
+              "risk": "medium",
+              "score": 44,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -4909,7 +4859,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -5234,15 +5184,15 @@
           "travel_km": 97.0,
           "weather": {
             "temperature_c": 10.4,
-            "precipitation_probability": 44,
+            "precipitation_probability": 22,
             "wind_speed_kmh": 32.8
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Bayern Munich (UEFA Champions League)",
-          "future_away": "fuera vs Newcastle United (English Premier League, 7º) | casa vs Fulham (English Premier League, 17º) | casa vs Hull City (English Premier League, 8º) | fuera vs Manchester City (English Premier League, 2º) | casa vs AFC Bournemouth (English Premier League, 10º)",
+          "future_home": "casa vs Sunderland (English Premier League, 16º) | casa vs Bayern Munich (UEFA Champions League)",
+          "future_away": "fuera vs Newcastle United (English Premier League, 8º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -5262,6 +5212,15 @@
               "team": "Manchester United",
               "items": [
                 {
+                  "player_name": "Osimhen",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "MERCOSUR: Osimhen, con preferencia por el Manchester United pese a su lesión y al interés del Bayern - Prensa Mercosur",
+                  "source": "Prensa Mercosur",
+                  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSUdobklSS082NTh5cGtTdDRVVmR6ZDBrU0VjVXpqUjVpeURXSkhSQmFySmc3cWFlT0s1ME5EQ2lvQ21jUDgySFhvRFkyQVJFdUlxc1lrQTZrdUxMb2RuNVdCallPLVhxWEw2M2h5NEIxNzJsSmpQRDhxWjg1NmFuRkN2S0RVcUdnVVBIX3ZiS2hsVTl2d2xucGNMXzR0WjRsaU5JQmxzQURCRUV0QlV6ZEQ2V1VheWgxTFlrZm5mbDZlWGRsU0l3OERxMEtFZUNkdzJj?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 18:26:01 GMT"
+                },
+                {
                   "player_name": "Ayden Heaven",
                   "verificado": true,
                   "status": "watch",
@@ -5280,9 +5239,9 @@
                   "published_at": "Mon, 14 Dec 2026 12:10:05 GMT"
                 }
               ],
-              "count": 2,
+              "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 15
+              "source_items_checked": 19
             },
             "away": {
               "team": "Nottingham Forest",
@@ -5292,7 +5251,7 @@
               "source_items_checked": 6
             }
           },
-          "context_updated_at": "2026-12-21T19:37:10.326056+00:00",
+          "context_updated_at": "2026-12-22T06:18:14.212139+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -5310,11 +5269,11 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 2,
-              "availability_items": 11,
+              "injury_items": 3,
+              "availability_items": 13,
               "official_items": 0,
-              "match_items": 2,
-              "team_items": 34,
+              "match_items": 4,
+              "team_items": 32,
               "season_transition_items": 17,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
@@ -5322,7 +5281,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (45.0%) y el publico de Loterias lo refleja de forma similar (50.0%). Sin gran divergencia entre mercado y quiniela. | duelo directo por salvacion: equipos separados por 4 pts y 5 puestos. | Local: 5 posibles altas u operaciones; 2 posibles salidas; 1 bajas/disponibilidad | Visitante: 1 posibles altas u operaciones; 1 posibles salidas; 1 cambios de entrenador | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo high) | Manchester United persigue salvacion a 1 pts en tramo medio (must-win 85/100, no perder 71/100). Victoria supera linea de salvacion. Derrota aleja salvacion. Calendario próximo sin rivales especialmente exigentes. Urgencia clasificatoria alta, necesitan 2 puntos para la salvación. Juegan con la presión del descenso. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (45.1%) y el publico de Loterias lo refleja de forma similar (50.0%). Sin gran divergencia entre mercado y quiniela. | duelo directo por salvacion: equipos separados por 4 pts y 5 puestos. | Local: 5 posibles altas u operaciones; 2 posibles salidas; 1 bajas/disponibilidad | Visitante: 1 posibles altas u operaciones; 1 posibles salidas; 1 cambios de entrenador | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Manchester United persigue salvacion a 1 pts en tramo medio (must-win 85/100, no perder 71/100). Victoria supera linea de salvacion. Derrota aleja salvacion. Calendario próximo sin rivales especialmente exigentes. Urgencia clasificatoria alta, necesitan 2 puntos para la salvación. Juegan con la presión del descenso. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -5335,16 +5294,16 @@
           "kickoff": "2026-12-26T15:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 1.26,
-            "X": 6.46,
-            "2": 9.03
+            "1": 1.24,
+            "X": 6.76,
+            "2": 9.81
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 74.93,
-            "X": 14.61,
-            "2": 10.46
+            "1": 76.35,
+            "X": 14.0,
+            "2": 9.65
           },
           "official_percent": {
             "1": 65.0,
@@ -5402,7 +5361,7 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "low",
-              "score": 0,
+              "score": 8,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -5552,7 +5511,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "temporada anterior: sin registro en 25/26; 1 altas/refuerzos confirmados; 1 posibles altas u operaciones; 1 noticias de plantilla; 1 señales de vestuario"
               },
               "away": {
@@ -5592,7 +5551,7 @@
           "travel_km": 531.2,
           "weather": {
             "temperature_c": 7.6,
-            "precipitation_probability": 51,
+            "precipitation_probability": 57,
             "wind_speed_kmh": 23.0
           },
           "referee": {
@@ -5614,7 +5573,7 @@
               "items": [],
               "count": 0,
               "verification_status": "not_verified",
-              "source_items_checked": 2
+              "source_items_checked": 3
             },
             "away": {
               "team": "Motherwell",
@@ -5624,7 +5583,7 @@
               "source_items_checked": 2
             }
           },
-          "context_updated_at": "2026-12-21T19:37:46.083758+00:00",
+          "context_updated_at": "2026-12-22T06:16:41.391597+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 83,
@@ -5650,14 +5609,14 @@
               "official_items": 0,
               "match_items": 0,
               "team_items": 8,
-              "season_transition_items": 5,
+              "season_transition_items": 4,
               "verified_teams": 1,
               "home_roster_status": "not_verified",
               "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (74.9%), pero el publico de Loterias lo infravalora (65.0%). El favorito podría estar infravalorado en la quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 1 altas/refuerzos confirmados; 1 posibles altas u operaciones; 1 noticias de plantilla; 1 señales de vestuario | Visitante: temporada anterior: sin registro en 25/26 | Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Medium).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (76.3%), pero el publico de Loterias lo infravalora (65.0%). El favorito podría estar infravalorado en la quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 1 altas/refuerzos confirmados; 1 posibles altas u operaciones; 1 noticias de plantilla; 1 señales de vestuario | Visitante: temporada anterior: sin registro en 25/26 | Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Medium).",
           "analysis_ready": true
         },
         {
@@ -5870,7 +5829,7 @@
           "travel_km": 113.4,
           "weather": {
             "temperature_c": 3.8,
-            "precipitation_probability": 18,
+            "precipitation_probability": 10,
             "wind_speed_kmh": 23.4
           },
           "referee": {
@@ -5902,7 +5861,7 @@
               "source_items_checked": 1
             }
           },
-          "context_updated_at": "2026-12-21T19:37:56.429954+00:00",
+          "context_updated_at": "2026-12-22T06:16:51.755977+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 73,
@@ -5949,16 +5908,16 @@
           "kickoff": "2026-12-26T15:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 2.78,
+            "1": 2.66,
             "X": 3.69,
-            "2": 2.4
+            "2": 2.5
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 34.34,
-            "X": 25.87,
-            "2": 39.78
+            "1": 35.91,
+            "X": 25.89,
+            "2": 38.21
           },
           "official_percent": {
             "1": 37.0,
@@ -6186,7 +6145,7 @@
           "travel_km": 72.1,
           "weather": {
             "temperature_c": 3.9,
-            "precipitation_probability": 51,
+            "precipitation_probability": 59,
             "wind_speed_kmh": 16.2
           },
           "referee": {
@@ -6218,7 +6177,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-21T19:38:06.816377+00:00",
+          "context_updated_at": "2026-12-22T06:17:02.137546+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 72,
@@ -6252,7 +6211,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (39.8%), pero el publico de Loterias lo infravalora (29.0%). El favorito podría estar infravalorado en la quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26 | Visitante: temporada anterior: sin registro en 25/26; 2 bajas/disponibilidad; 1 señales de vestuario | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Medium).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (38.2%), pero el publico de Loterias lo infravalora (29.0%). El favorito podría estar infravalorado en la quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26 | Visitante: temporada anterior: sin registro en 25/26; 2 bajas/disponibilidad; 1 señales de vestuario | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Medium).",
           "analysis_ready": true
         },
         {
@@ -6265,16 +6224,16 @@
           "kickoff": "2026-12-26T15:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 2.46,
-            "X": 3.43,
-            "2": 2.86
+            "1": 2.5,
+            "X": 3.47,
+            "2": 2.78
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 38.8,
-            "X": 27.83,
-            "2": 33.37
+            "1": 38.17,
+            "X": 27.5,
+            "2": 34.33
           },
           "official_percent": {
             "1": 42.0,
@@ -6465,7 +6424,7 @@
           "travel_km": 117.7,
           "weather": {
             "temperature_c": 3.9,
-            "precipitation_probability": 31,
+            "precipitation_probability": 35,
             "wind_speed_kmh": 15.8
           },
           "referee": {
@@ -6486,21 +6445,21 @@
               "team": "St Johnstone",
               "items": [],
               "count": 0,
-              "verification_status": "not_verified",
-              "source_items_checked": 1
+              "verification_status": "sources_checked_no_confirmed_absence",
+              "source_items_checked": 2
             },
             "away": {
               "team": "Aberdeen",
               "items": [],
               "count": 0,
-              "verification_status": "not_verified",
-              "source_items_checked": 0
+              "verification_status": "sources_checked_no_confirmed_absence",
+              "source_items_checked": 1
             }
           },
-          "context_updated_at": "2026-12-21T19:37:30.422815+00:00",
+          "context_updated_at": "2026-12-22T06:15:00.534319+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 72,
+            "score": 76,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -6514,24 +6473,23 @@
               "calendario próximo",
               "mas fuentes sobre altas, salidas y pretemporada",
               "H2H",
-              "bajas/convocatorias verificadas",
               "arbitro confirmado"
             ],
             "cobertura_cualitativa": {
-              "roster_status": "not_verified",
+              "roster_status": "sources_checked_no_confirmed_absence",
               "injury_items": 0,
-              "availability_items": 0,
+              "availability_items": 3,
               "official_items": 0,
-              "match_items": 0,
-              "team_items": 2,
+              "match_items": 1,
+              "team_items": 4,
               "season_transition_items": 1,
-              "verified_teams": 0,
-              "home_roster_status": "not_verified",
-              "away_roster_status": "not_verified",
+              "verified_teams": 2,
+              "home_roster_status": "sources_checked_no_confirmed_absence",
+              "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (38.8%) y el publico de Loterias lo refleja de forma similar (42.0%). Sin gran divergencia entre mercado y quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 1 altas/refuerzos confirmados | Visitante: temporada anterior: sin registro en 25/26 | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Medium).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (38.2%) y el publico de Loterias lo refleja de forma similar (42.0%). Sin gran divergencia entre mercado y quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 1 altas/refuerzos confirmados | Visitante: temporada anterior: sin registro en 25/26 | Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Medium).",
           "analysis_ready": true
         },
         {
@@ -6544,16 +6502,16 @@
           "kickoff": "2026-12-26T17:45:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 6.73,
-            "X": 5.36,
-            "2": 1.37
+            "1": 6.52,
+            "X": 5.2,
+            "2": 1.41
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 13.95,
-            "X": 17.52,
-            "2": 68.53
+            "1": 14.54,
+            "X": 18.23,
+            "2": 67.23
           },
           "official_percent": {
             "1": 27.0,
@@ -6914,7 +6872,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 4,
+                "stale_rumours_dropped": 0,
                 "summary": "temporada anterior: sin registro en 25/26; 2 posibles altas u operaciones; 2 salidas confirmadas; 2 cambios de entrenador; 4 señales de ascenso/descenso"
               },
               "evidence_count": 11,
@@ -6929,7 +6887,7 @@
           "travel_km": 1548.9,
           "weather": {
             "temperature_c": 2.8,
-            "precipitation_probability": 69,
+            "precipitation_probability": 76,
             "wind_speed_kmh": 14.0
           },
           "referee": {
@@ -6961,7 +6919,7 @@
               "source_items_checked": 8
             }
           },
-          "context_updated_at": "2026-12-21T19:38:22.835649+00:00",
+          "context_updated_at": "2026-12-22T06:17:12.758850+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 79,
@@ -6986,15 +6944,15 @@
               "availability_items": 1,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 22,
-              "season_transition_items": 15,
+              "team_items": 17,
+              "season_transition_items": 11,
               "verified_teams": 0,
               "home_roster_status": "not_verified",
               "away_roster_status": "not_verified",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (68.5%), pero el publico de Loterias lo infravalora (53.0%). El favorito podría estar infravalorado en la quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 1 bajas/disponibilidad | Visitante: temporada anterior: sin registro en 25/26; 2 posibles altas u operaciones; 2 salidas confirmadas; 2 cambios de entrenador; 4 señales de ascenso/descenso | Calendario próximo equilibrado, sin presión de conservar fuerzas. | El visitante llega con mayor carga física (high) frente al local (medium). Ventaja física para el equipo local.",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (67.2%), pero el publico de Loterias lo infravalora (53.0%). El favorito podría estar infravalorado en la quiniela. | sin clasificacion util: tabla incompleta o inexistente. No hay ni lider, ni descenso, ni puestos europeos que perseguir | Local: temporada anterior: sin registro en 25/26; 1 bajas/disponibilidad | Visitante: temporada anterior: sin registro en 25/26; 2 posibles altas u operaciones; 2 salidas confirmadas; 2 cambios de entrenador; 4 señales de ascenso/descenso | Calendario próximo equilibrado, sin presión de conservar fuerzas. | El visitante llega con mayor carga física (high) frente al local (medium). Ventaja física para el equipo local.",
           "analysis_ready": true
         },
         {
@@ -7007,16 +6965,16 @@
           "kickoff": "2026-12-27T19:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 6.45,
-            "X": 4.67,
-            "2": 1.46
+            "1": 7.01,
+            "X": 4.89,
+            "2": 1.45
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 14.71,
-            "X": 20.31,
-            "2": 64.98
+            "1": 13.76,
+            "X": 19.72,
+            "2": 66.52
           },
           "official_percent": {},
           "home_table": {
@@ -7033,16 +6991,16 @@
           },
           "pressure": {
             "home": {
-              "score": 45.91,
+              "score": 47.85,
               "label": "medium",
-              "future_difficulty": 58.0,
+              "future_difficulty": 66.09,
               "hard_window_matches": 0,
               "gap_to_drop_zone": -1
             },
             "away": {
-              "score": 41.23,
+              "score": 38.82,
               "label": "medium",
-              "future_difficulty": 58.0,
+              "future_difficulty": 47.97,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 22
             }
@@ -7206,7 +7164,7 @@
             },
             "away_rotation_context": {
               "risk": "high",
-              "score": 100,
+              "score": 96,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -7217,7 +7175,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 16.0,
-              "min_played": 15,
+              "min_played": 16,
               "points_spread": 26,
               "reason": "",
               "source": "espn-standings"
@@ -7678,15 +7636,15 @@
           "travel_km": 15.2,
           "weather": {
             "temperature_c": 11.2,
-            "precipitation_probability": 5,
+            "precipitation_probability": 0,
             "wind_speed_kmh": 22.7
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Sparta Prague (UEFA Europa League)",
-          "future_away": "fuera vs Real Betis (UEFA Champions League)",
+          "future_home": "casa vs Bournemouth (English Premier League, 11º) | casa vs Sparta Prague (UEFA Europa League)",
+          "future_away": "fuera vs Fulham (English Premier League, 17º) | fuera vs Real Betis (UEFA Champions League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -7707,7 +7665,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 7
+              "source_items_checked": 10
             },
             "away": {
               "team": "Arsenal",
@@ -7724,10 +7682,10 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 17
+              "source_items_checked": 20
             }
           },
-          "context_updated_at": "2026-12-21T19:39:35.901061+00:00",
+          "context_updated_at": "2026-12-22T06:18:14.286955+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -7747,10 +7705,10 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
-              "availability_items": 6,
+              "availability_items": 10,
               "official_items": 0,
-              "match_items": 0,
-              "team_items": 45,
+              "match_items": 2,
+              "team_items": 46,
               "season_transition_items": 25,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -7758,7 +7716,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (65.0%). | local persigue salvacion a 1 pts; visitante defiende titulo con 6 pts de colchon | Local: 3 posibles altas u operaciones; 5 cambios de entrenador | Visitante: 5 posibles altas u operaciones; 2 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de pretemporada | Crystal Palace persigue salvacion a 1 pts en tramo medio (must-win 85/100, no perder 71/100). Victoria supera linea de salvacion. Derrota aleja salvacion. Calendario próximo sin rivales especialmente exigentes. Urgencia clasificatoria alta, necesitan 2 puntos para la salvación. Juegan con la presión del descenso. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (66.5%). | local persigue salvacion a 1 pts; visitante defiende titulo con 6 pts de colchon | Local: 3 posibles altas u operaciones; 5 cambios de entrenador | Visitante: 5 posibles altas u operaciones; 2 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de pretemporada | Crystal Palace persigue salvacion a 1 pts en tramo medio (must-win 85/100, no perder 71/100). Victoria supera linea de salvacion. Derrota aleja salvacion. Calendario próximo sin rivales especialmente exigentes. Urgencia clasificatoria alta, necesitan 2 puntos para la salvación. Juegan con la presión del descenso. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         }
       ]
@@ -11538,7 +11496,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -11890,8 +11848,8 @@
             "name": "César Soto",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Villarreal (LaLiga, 6º) | fuera vs Tenerife (Copa del Rey) | casa vs Celta Vigo (LaLiga, 17º) | fuera vs Rayo Vallecano (LaLiga, 11º) | fuera vs Valencia (LaLiga, 15º)",
-          "future_away": "casa vs Athletic Bilbao (LaLiga, 8º) | fuera vs Atlético Madrid (LaLiga, 3º) | casa vs Osasuna (LaLiga, 14º) | casa vs Celta Vigo (LaLiga, 17º) | fuera vs Villarreal (LaLiga, 6º)",
+          "future_home": "fuera vs Villarreal (LaLiga, 7º) | fuera vs Tenerife (Copa del Rey) | casa vs Celta Vigo (LaLiga, 17º) | fuera vs Rayo Vallecano (LaLiga, 11º) | fuera vs Valencia (LaLiga, 15º)",
+          "future_away": "casa vs Athletic Bilbao (LaLiga, 6º) | fuera vs Atlético Madrid (LaLiga, 3º) | casa vs Osasuna (LaLiga, 14º) | casa vs Celta Vigo (LaLiga, 17º) | fuera vs Villarreal (LaLiga, 7º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -12282,7 +12240,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -12699,16 +12657,16 @@
           },
           "travel_km": 294.4,
           "weather": {
-            "temperature_c": 12.7,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 21.3
+            "temperature_c": 10.9,
+            "precipitation_probability": 13,
+            "wind_speed_kmh": 16.6
           },
           "referee": {
             "name": "Ricardo De Burgos",
             "bias_summary": "sin historico arbitral fiable"
           },
           "future_home": "fuera vs Levante (LaLiga, 18º) | casa vs Alavés (Copa del Rey) | casa vs Málaga (LaLiga, 20º) | fuera vs Celta Vigo (LaLiga, 17º) | casa vs Sevilla (LaLiga, 5º)",
-          "future_away": "casa vs Barcelona (LaLiga, 1º) | casa vs Real Betis (LaLiga, 4º) | fuera vs Levante (LaLiga, 18º) | casa vs Villarreal (LaLiga, 6º) | fuera vs Atlético Madrid (LaLiga, 3º)",
+          "future_away": "casa vs Barcelona (LaLiga, 1º) | casa vs Real Betis (LaLiga, 4º) | fuera vs Levante (LaLiga, 18º) | casa vs Villarreal (LaLiga, 7º) | fuera vs Atlético Madrid (LaLiga, 3º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -12895,7 +12853,7 @@
             "form_matches": 5
           },
           "away_table": {
-            "position": 6,
+            "position": 7,
             "points": 27,
             "form": "WLWWW",
             "form_matches": 5
@@ -13127,7 +13085,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -13435,15 +13393,15 @@
           },
           "travel_km": 345.0,
           "weather": {
-            "temperature_c": 7.1,
-            "precipitation_probability": 73,
-            "wind_speed_kmh": 19.2
+            "temperature_c": 8.3,
+            "precipitation_probability": 95,
+            "wind_speed_kmh": 10.0
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Real Sociedad (LaLiga, 7º) | casa vs Barcelona (LaLiga, 1º) | fuera vs Racing Santander (LaLiga, 12º) | fuera vs Getafe (LaLiga, 16º) | casa vs Deportivo (LaLiga, 13º)",
+          "future_home": "fuera vs Real Sociedad (LaLiga, 8º) | casa vs Barcelona (LaLiga, 1º) | fuera vs Racing Santander (LaLiga, 12º) | fuera vs Getafe (LaLiga, 16º) | casa vs Deportivo (LaLiga, 13º)",
           "future_away": "casa vs Sevilla (LaLiga, 5º) | fuera vs Fenerbahce (UEFA Champions League)",
           "history_quality": {
             "valid": true,
@@ -13465,17 +13423,17 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 17
+              "source_items_checked": 16
             },
             "away": {
               "team": "Villarreal",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 8
+              "source_items_checked": 9
             }
           },
-          "context_updated_at": "2026-12-21T19:39:50.423213+00:00",
+          "context_updated_at": "2026-12-22T06:18:26.216606+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 92,
@@ -13494,10 +13452,10 @@
             "cobertura_cualitativa": {
               "roster_status": "sources_checked_no_confirmed_absence",
               "injury_items": 0,
-              "availability_items": 18,
+              "availability_items": 16,
               "official_items": 2,
               "match_items": 6,
-              "team_items": 25,
+              "team_items": 24,
               "season_transition_items": 13,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
@@ -13541,7 +13499,7 @@
             "form_matches": 5
           },
           "away_table": {
-            "position": 7,
+            "position": 8,
             "points": 25,
             "form": "LLLLW",
             "form_matches": 5
@@ -13751,7 +13709,7 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "medium",
-              "score": 44,
+              "score": 62,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -13768,7 +13726,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -14193,16 +14151,16 @@
           },
           "travel_km": 400.1,
           "weather": {
-            "temperature_c": 10.6,
+            "temperature_c": 8.5,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 19.6
+            "wind_speed_kmh": 4.4
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
           "future_home": "fuera vs Espanyol (LaLiga, 10º) | fuera vs Sporting Lisbon (UEFA Champions League)",
-          "future_away": "casa vs CA Osasuna (LaLiga, 14º) | fuera vs Antequera CF (Copa del Rey) | fuera vs Alavés (LaLiga, 9º) | fuera vs Atlético Madrid (LaLiga, 3º) | casa vs Viktoria Plzeň (UEFA Europa League)",
+          "future_away": "casa vs Osasuna (LaLiga, 14º) | fuera vs Antequera CF (Copa del Rey) | fuera vs Alavés (LaLiga, 9º) | fuera vs Atlético Madrid (LaLiga, 3º) | casa vs Viktoria Plzen (UEFA Europa League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -14222,100 +14180,100 @@
               "team": "Barcelona",
               "items": [
                 {
-                  "player_name": "Alineaciones",
+                  "player_name": "Por Julián Álvarez",
                   "verificado": false,
-                  "status": "out",
-                  "headline": "Alineaciones de Calamocha contra FC Barcelona Atlètic: once probable, bajas y lesionados - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBMkcyaXUxVWRlbUNEaDR4djd3T1ZFUzJFcHY2Qm0xOTg0cVVWTGFRbnR2V0dfT0NkX3o2Wm5yZXRrUzdwd1dBM3JlUmg5QTFNaVM1OF9n?oc=5",
-                  "published_at": "Sun, 13 Dec 2026 22:34:35 GMT"
+                  "status": "suspended",
+                  "headline": "El Barcelona Evita Sanción Económica Tras Reclamo Del Atlético Por Julián Álvarez - La Red 106.1 FM",
+                  "source": "La Red 106.1 FM",
+                  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVjJxWVQxSUVPM1J2YUFqczJUaWREZmtEaVMtX08tazRjcFlOckY3a3dqQmlNZ3BqbTFrNVpoTnllejhENjFzYmhSVmVOZFhJOWdscWxtQzF4dVVTb096c2IteUJZdmhrWktnTlJYYVZPSUQ3WFFCNmh6eHRkTFBEbXZQd2tGRDFtTWxsLWh4MHU0bWtzbjZ6SDlWUGFWTm1oZkVIQ0FqdWdpdzd6LXdQVjZBcw?oc=5",
+                  "published_at": "Mon, 21 Dec 2026 15:09:05 GMT"
                 },
                 {
-                  "player_name": "Calamocha",
+                  "player_name": "Dejaré",
                   "verificado": false,
-                  "status": "out",
-                  "headline": "Alineaciones de Calamocha contra FC Barcelona Atlètic: once probable, bajas y lesionados - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBMkcyaXUxVWRlbUNEaDR4djd3T1ZFUzJFcHY2Qm0xOTg0cVVWTGFRbnR2V0dfT0NkX3o2Wm5yZXRrUzdwd1dBM3JlUmg5QTFNaVM1OF9n?oc=5",
-                  "published_at": "Sun, 13 Dec 2026 22:34:35 GMT"
+                  "status": "watch",
+                  "headline": "\"Dejaré que Joan me pida prestada la máscara\": Eric García bromea tras la lesión del portero del Barcelona - Tribuna.com",
+                  "source": "Tribuna.com",
+                  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeEZCTF9MdjFFYU5QN253R2JPWm53S2R3WTBvbURMVVF1alVVVEJrejFON0pkempJUVkydmJmOGJ0UmU5Q3I1QlAzVmc1cGoxbjA1Tzl4T1lqdm9JMUlmZU5GbWtfUlRQUHJ4UzNDSE5xTHhRa2E2YkxWT19LQUE0YU00QjRxRWh5ZXFrNHlXUXZUNTJ5dDljRjJJWTBjVFFtSVNlUEhTY3dvNnhhTGFRcXRBbmg1ZDlIZ3JDdDRzYWduNnRPc2U3X9IBzgFBVV95cUxOUFhLeEF2U2YtSTc5dW5oOGFVSzgyeF9yQlpLcjNET2d5QjFRYWYyWWVra0JBOHdZOHQwUGplNE1SRFh2ZGdhMWJvdWc2N0FXRHNlN0lPUHZrY0JDckM0MUVQbWtrOXpuN3g1cVFySWNFLVBYaWVSM0ZGVUhMNUJlenh4YjQzWkZ4QUJscVlnZURiZzJ0UUVQQVhzSzQ4Sk1qT0JhWmRwTWRxb2N1ZkloZEs4Z3dUT2JhS0xaS3NIbWh3ZDE0OWFEOGlfdWo0QQ?oc=5",
+                  "published_at": "Sun, 20 Dec 2026 09:52:00 GMT"
                 },
                 {
-                  "player_name": "Lamine Yamal",
+                  "player_name": "Joan",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "\"Dejaré que Joan me pida prestada la máscara\": Eric García bromea tras la lesión del portero del Barcelona - Tribuna.com",
+                  "source": "Tribuna.com",
+                  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeEZCTF9MdjFFYU5QN253R2JPWm53S2R3WTBvbURMVVF1alVVVEJrejFON0pkempJUVkydmJmOGJ0UmU5Q3I1QlAzVmc1cGoxbjA1Tzl4T1lqdm9JMUlmZU5GbWtfUlRQUHJ4UzNDSE5xTHhRa2E2YkxWT19LQUE0YU00QjRxRWh5ZXFrNHlXUXZUNTJ5dDljRjJJWTBjVFFtSVNlUEhTY3dvNnhhTGFRcXRBbmg1ZDlIZ3JDdDRzYWduNnRPc2U3X9IBzgFBVV95cUxOUFhLeEF2U2YtSTc5dW5oOGFVSzgyeF9yQlpLcjNET2d5QjFRYWYyWWVra0JBOHdZOHQwUGplNE1SRFh2ZGdhMWJvdWc2N0FXRHNlN0lPUHZrY0JDckM0MUVQbWtrOXpuN3g1cVFySWNFLVBYaWVSM0ZGVUhMNUJlenh4YjQzWkZ4QUJscVlnZURiZzJ0UUVQQVhzSzQ4Sk1qT0JhWmRwTWRxb2N1ZkloZEs4Z3dUT2JhS0xaS3NIbWh3ZDE0OWFEOGlfdWo0QQ?oc=5",
+                  "published_at": "Sun, 20 Dec 2026 09:52:00 GMT"
+                },
+                {
+                  "player_name": "Eric García",
+                  "verificado": true,
+                  "status": "watch",
+                  "headline": "\"Dejaré que Joan me pida prestada la máscara\": Eric García bromea tras la lesión del portero del Barcelona - Tribuna.com",
+                  "source": "Tribuna.com",
+                  "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOeEZCTF9MdjFFYU5QN253R2JPWm53S2R3WTBvbURMVVF1alVVVEJrejFON0pkempJUVkydmJmOGJ0UmU5Q3I1QlAzVmc1cGoxbjA1Tzl4T1lqdm9JMUlmZU5GbWtfUlRQUHJ4UzNDSE5xTHhRa2E2YkxWT19LQUE0YU00QjRxRWh5ZXFrNHlXUXZUNTJ5dDljRjJJWTBjVFFtSVNlUEhTY3dvNnhhTGFRcXRBbmg1ZDlIZ3JDdDRzYWduNnRPc2U3X9IBzgFBVV95cUxOUFhLeEF2U2YtSTc5dW5oOGFVSzgyeF9yQlpLcjNET2d5QjFRYWYyWWVra0JBOHdZOHQwUGplNE1SRFh2ZGdhMWJvdWc2N0FXRHNlN0lPUHZrY0JDckM0MUVQbWtrOXpuN3g1cVFySWNFLVBYaWVSM0ZGVUhMNUJlenh4YjQzWkZ4QUJscVlnZURiZzJ0UUVQQVhzSzQ4Sk1qT0JhWmRwTWRxb2N1ZkloZEs4Z3dUT2JhS0xaS3NIbWh3ZDE0OWFEOGlfdWo0QQ?oc=5",
+                  "published_at": "Sun, 20 Dec 2026 09:52:00 GMT"
+                },
+                {
+                  "player_name": "Joan Garcia",
                   "verificado": true,
                   "status": "out",
-                  "headline": "Barcelona boss Flick provides Lamine Yamal injury update - Yahoo Sports",
-                  "source": "Yahoo Sports",
-                  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQXhDTFl1dVJ3SFdPUmptcmQwcG9QSmlpdVVxWGt2NThiSEFkNTFLQm02SjhoNDNtaWxFVm9KVHR1RTQxR0NqUEZXb2ZRb1ItdHBvZEpqSXZkdkZzaHk1R1BlVFNiOHZ3c014MUMxa2o5cEp4OEZrVlRCWTMyUVE1SG9nMGl3TFlVSkxkR01nU2U3MGY5YVdJ?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 19:18:00 GMT"
+                  "headline": "Parte médico lesión Joan Garcia: qué le pasa, cómo se ha lesionado, cuánto tiempo estará de baja y qué partidos se perderá con el FC Barcelona - DAZN",
+                  "source": "DAZN",
+                  "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOb3pUYzhTM0xnblhnWTdoTktma0ZnWC1rd2oxenBZNUkydnI1NExmUW93eU9MVm41aUxnRUZleWplTVFQQlJBb080Q3JYM25NYWZxS1JER0ZtbVFLTUoyOW8wNEJFQnZoTFBQS2JMMkp2R3JNem1FUUIwV0RwOWJPOGRGbXlIZHFKcjliR3JMMkNpVGRxNExseU95ZkpEb3hra0VBcTdDR3pkOGJpRVEtUmt3ZmtKdHROckpvdVpCWFlYMHJ1ektacnlmWklBa01FUHU3azJVWFFsbHpWLXNab0c4SlpRM21LVFZ0Y2hDeFo5MzRXc3c?oc=5",
+                  "published_at": "Sat, 19 Dec 2026 21:36:36 GMT"
+                },
+                {
+                  "player_name": "Xavi Espart",
+                  "verificado": true,
+                  "status": "out",
+                  "headline": "Parte médico lesión Xavi Espart: qué le pasa, cómo se ha lesionado, cuánto tiempo estará de baja y qué partidos se perderá con el FC Barcelona - DAZN",
+                  "source": "DAZN",
+                  "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQzdWLWNuUVdIYXlDUEFyTXRjSVdXTGY3RmtDb3otTDZIVUM1bjJDZkNiSW80aXprY0tMQzdBZThEYmRKbzlhUDlDcVB2X05NcFFHTTZqeG5oV1V3czdjM2NoWWlOUXdKUGsxc3BBUkJ2MWhmWU1qTEFVQ2ctaDV2cy01QTZ4WDlyZDZDQWJxOUJwUzdQUUR6LWk3X19nM19aaEJhMFJIX3lZWElORExDU3pNZllnclZ3Z0tWaFRBYzNVVGoxQWo2dW03ZGdhNGRKWUEwWmR5dG5CTVpXVDAtbG9reXc?oc=5",
+                  "published_at": "Fri, 18 Dec 2026 14:15:40 GMT"
                 },
                 {
                   "player_name": "Pedri",
                   "verificado": true,
-                  "status": "watch",
-                  "headline": "Pedro 'Pedri' regresa a los entrenamientos con el Barcelona tras superar su lesión en el aductor derecho - Pulzo",
-                  "source": "Pulzo",
-                  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUTZ1ZFR5bnBZN1hvblhXVGtITUtJYXZVNFA5bFlxbHpEMmVlUHpOQnRlMXJaUWdkYTFBNk8wN2RnVFBsNjhZaXRMdjFXZGdtNkF1b3lyWXc2bFpIdXFxN3B6aTBRRWc1Qnh4OXppVGw5MzJ5QWgxNXlLUWxOYzBzdy00NlY5ZzhSUnlkVm9COVdhMmZ6Wm9kOXJxS1dfR3JpLUxINWx4T1c5M1Q4Q0ZzdHdnWW02MTRjYVlQcDh5TkhHODl0bDZZQmx6S3ZCRzlPUmfSAdcBQVVfeXFMTVNyZXcwWmFSeFhSQ2JKbXNxM29ndzV2dnJlX0FBQl9HMy03dXFwNU5IYjFJRl8tdEFXa044NXJXM1V6VDF2b05oXzdkT2thcEVGRXlmVlAxVEZXd1VRczg5Q2ppWm54T3ZZaHlBS2FsTXV3YXpHMGhLVjF3M1pFVElPSERySktLbmV0VV9HcjRwemNqQWdySExjQjhyQlpIa3F1bEdOVEZkOHdRSmh6RW1nWU1tNFM4anFEX2FJT1NmaTlYbVBySzBlN184QkJyR3ZVVlRiVGc?oc=5",
-                  "published_at": "Thu, 17 Dec 2026 13:54:39 GMT"
-                },
-                {
-                  "player_name": "Necesitaba",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Samuel Umititi habla sin tapujos de su lesión en el Barcelona: \"Necesitaba ayuda y cariño\" - DAZN",
-                  "source": "DAZN",
-                  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQT1dCV0hOVjB5VFVhMTktSlFLSVFPX28yLWV0cWctcUJvSDZyNXRjSWV5cThtREVJeExZamdfc0x6Mnc3MVk2cGZaOTB6a1dRZzZpN2o1UnoyeHpfbTdDMjVxcm16U3JVT2dubjE2TlMxV2JlRnFQQ19ya0dTVHh6UUxTUjBXZ3YzUUU4cC1oTEU2NmlvY0IxdjZiaUJ3YUpXSWFQa1pEdGpBdlk4WHVWWGZBN2NVYzR6WmE3dUV1QXNnQk5YWXpjc2Z5SXJrZTQ?oc=5",
-                  "published_at": "Wed, 16 Dec 2026 16:33:42 GMT"
-                },
-                {
-                  "player_name": "Samuel Umtiti Revela",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Samuel Umtiti Revela Que Se Sintió Abandonado Por El Barcelona Tras Su Lesión - La Red 106.1 FM",
-                  "source": "La Red 106.1 FM",
-                  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQmFLR2daVVFPc21MSVR4bTQ3ZjNMemwzX3E1cGZnbW1nYTB2NjBDb0w1bHA5WlhKajg0VF85Mnlwc285VDBGLTh3S21ydWd4RGllSlRLSmszNXRfS1VpYmZiRFBqb19lVWFBalJKUWFTUEZfVWpJY0pZQVdTUTRJRmx4YThTU3lLRGtZSDNmQzB0OUJRY0duT2prdEdjQUs1SXcwRUEtMXdTVnBSeFE?oc=5",
-                  "published_at": "Tue, 15 Dec 2026 15:01:05 GMT"
-                },
-                {
-                  "player_name": "Que Se Sintió",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Samuel Umtiti Revela Que Se Sintió Abandonado Por El Barcelona Tras Su Lesión - La Red 106.1 FM",
-                  "source": "La Red 106.1 FM",
-                  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQmFLR2daVVFPc21MSVR4bTQ3ZjNMemwzX3E1cGZnbW1nYTB2NjBDb0w1bHA5WlhKajg0VF85Mnlwc285VDBGLTh3S21ydWd4RGllSlRLSmszNXRfS1VpYmZiRFBqb19lVWFBalJKUWFTUEZfVWpJY0pZQVdTUTRJRmx4YThTU3lLRGtZSDNmQzB0OUJRY0duT2prdEdjQUs1SXcwRUEtMXdTVnBSeFE?oc=5",
-                  "published_at": "Tue, 15 Dec 2026 15:01:05 GMT"
-                },
-                {
-                  "player_name": "Abandonado Por El",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Samuel Umtiti Revela Que Se Sintió Abandonado Por El Barcelona Tras Su Lesión - La Red 106.1 FM",
-                  "source": "La Red 106.1 FM",
-                  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQmFLR2daVVFPc21MSVR4bTQ3ZjNMemwzX3E1cGZnbW1nYTB2NjBDb0w1bHA5WlhKajg0VF85Mnlwc285VDBGLTh3S21ydWd4RGllSlRLSmszNXRfS1VpYmZiRFBqb19lVWFBalJKUWFTUEZfVWpJY0pZQVdTUTRJRmx4YThTU3lLRGtZSDNmQzB0OUJRY0duT2prdEdjQUs1SXcwRUEtMXdTVnBSeFE?oc=5",
-                  "published_at": "Tue, 15 Dec 2026 15:01:05 GMT"
-                },
-                {
-                  "player_name": "Justin Minaya",
-                  "verificado": false,
                   "status": "out",
-                  "headline": "Justin Minaya, baja en Barcelona alrededor de tres semanas por lesión en la pantorrilla - 懂球帝",
-                  "source": "懂球帝",
-                  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9rZk92dHh0SEVKeWF3Mzc2bjQ0RWl6emxqR0NYNml5Mzk4ejMzdzd1VmFuU2NDZkNSOTE5bEl6WW5oOXFzbW1jdHRTTDBLLWM?oc=5",
-                  "published_at": "Sun, 13 Dec 2026 11:02:00 GMT"
+                  "headline": "Parte médico lesión Pedri: qué le pasa, qué lesión tiene, cuánto tiempo estará de baja y qué partidos se perderá con el FC Barcelona - DAZN",
+                  "source": "DAZN",
+                  "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOcjdpUVJIOEhHTkdJeWhVbXppNVRTS3hyZEhmcE9MTzJWdHZWRjZCaHhvRk8xUGdvNExtVXVvVk1zbWVaX0NFcURLMnBKbnNIYlQ0b3ZldHZQc0tHUkN5RGU3LUtRWWxuWlRWeUVKbVhpQnRKQ2JpZ0huQUl3WldGLU1HaXp6TUwwc3NkeUZtYkMxdnJ3M1p2dUJfb1VUVGhUNHYtUF9TM0VwOHBjX2xCN2lYMTd6OURseDMxTHZJcmVZWUZzU3QxSjFoSUNscEpOcjlEMkEtMjI4WW9udWJfU0tlTFFPUHAzUHIwQ2hyVUhXc3plUF9SYmV5cVpGZw?oc=5",
+                  "published_at": "Fri, 18 Dec 2026 14:10:34 GMT"
+                },
+                {
+                  "player_name": "Sangre",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "¡Sangre y huesos rotos! Joan Garcia sufre una aparatosa lesión de nariz en la victoria del Barcelona ante la Real Sociedad y Hansi Flick informa de su estado - Goal.com",
+                  "source": "Goal.com",
+                  "link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxORU1NMi00SzdDaWtqV3N5bkpLVHBZWG54blV1bTFxemhCMGdvM3VvcC1ZeHRLOF9ZdVoyUjFtMkNEUmtuRldNS284SDdfSFlLUDJOS1NJNVY4MmJpS3l6c013SHFZV2ZXOHFWN3gzdHhJOFFKUlU5VEhFOXo0N3B6LWtENnJDX1ZHQ282QXI3ek5uWVVGQW8xR1lqc0hGZGxJUjlYT0FuNXFLdXFGWEZNbl9CYnF4SWF1bTdiZXplUURJZWUyRjY4NDNWc3ZUNjJaMXdsa1N1dUNuZVg4eEhMOGhTM2tPM1RzV05Hbjh4MW1RcUR1bjRwSE9MTFBILTNDOFhfU3NQWF91YzlkR3ZYZVdZY2F5Y0RfYUo3TkpPT1YwQjdJUjBCVGFqczV5cXhGdlE?oc=5",
+                  "published_at": "Sun, 20 Dec 2026 05:47:17 GMT"
+                },
+                {
+                  "player_name": "Hansi Flick",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "¡Sangre y huesos rotos! Joan Garcia sufre una aparatosa lesión de nariz en la victoria del Barcelona ante la Real Sociedad y Hansi Flick informa de su estado - Goal.com",
+                  "source": "Goal.com",
+                  "link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxORU1NMi00SzdDaWtqV3N5bkpLVHBZWG54blV1bTFxemhCMGdvM3VvcC1ZeHRLOF9ZdVoyUjFtMkNEUmtuRldNS284SDdfSFlLUDJOS1NJNVY4MmJpS3l6c013SHFZV2ZXOHFWN3gzdHhJOFFKUlU5VEhFOXo0N3B6LWtENnJDX1ZHQ282QXI3ek5uWVVGQW8xR1lqc0hGZGxJUjlYT0FuNXFLdXFGWEZNbl9CYnF4SWF1bTdiZXplUURJZWUyRjY4NDNWc3ZUNjJaMXdsa1N1dUNuZVg4eEhMOGhTM2tPM1RzV05Hbjh4MW1RcUR1bjRwSE9MTFBILTNDOFhfU3NQWF91YzlkR3ZYZVdZY2F5Y0RfYUo3TkpPT1YwQjdJUjBCVGFqczV5cXhGdlE?oc=5",
+                  "published_at": "Sun, 20 Dec 2026 05:47:17 GMT"
                 }
               ],
               "count": 9,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 32
+              "source_items_checked": 33
             },
             "away": {
               "team": "Real Sociedad",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 18
+              "source_items_checked": 20
             }
           },
-          "context_updated_at": "2026-12-20T10:38:43.306162+00:00",
+          "context_updated_at": "2026-12-22T06:18:43.655473+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -14335,7 +14293,7 @@
               "roster_status": "confirmed_absences",
               "injury_items": 9,
               "availability_items": 34,
-              "official_items": 3,
+              "official_items": 4,
               "match_items": 12,
               "team_items": 41,
               "season_transition_items": 21,
@@ -14345,7 +14303,7 @@
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (84.7%) y el publico de Loterias lo refleja de forma similar (90.0%). Sin gran divergencia entre mercado y quiniela. | visitante persigue Europa League a 1 pts | Local: 5 posibles altas u operaciones; 1 cambios de entrenador; 1 señales de pretemporada; 1 señales de ascenso/descenso | Visitante: 5 posibles altas u operaciones; 2 posibles salidas; 2 bajas/disponibilidad; 1 noticias de plantilla | local: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Barcelona defiende titulo con 8 pts de colchon en tramo medio (must-win 8/100, no perder 0/100). Victoria abre colchon en titulo. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (7 vs 6 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (92.0%) y el publico de Loterias lo refleja de forma similar (92.0%). Sin gran divergencia entre mercado y quiniela. | visitante persigue Europa League a 1 pts | Local: 5 posibles altas u operaciones; 1 cambios de entrenador; 1 señales de pretemporada; 1 señales de ascenso/descenso | Visitante: 5 posibles altas u operaciones; 2 posibles salidas; 2 bajas/disponibilidad; 1 noticias de plantilla | local: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Barcelona defiende titulo con 8 pts de colchon en tramo medio (must-win 8/100, no perder 0/100). Victoria abre colchon en titulo. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (7 vs 6 días).",
           "analysis_ready": true
         },
         {
@@ -14388,9 +14346,9 @@
           },
           "pressure": {
             "home": {
-              "score": 47.38,
+              "score": 48.33,
               "label": "medium",
-              "future_difficulty": 78.91,
+              "future_difficulty": 82.85,
               "hard_window_matches": 3,
               "gap_to_drop_zone": 5
             },
@@ -14613,7 +14571,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -14974,16 +14932,16 @@
           },
           "travel_km": 413.6,
           "weather": {
-            "temperature_c": 6.3,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 10.1
+            "temperature_c": 6.7,
+            "precipitation_probability": 5,
+            "wind_speed_kmh": 10.9
           },
           "referee": {
             "name": "Adrián Cordero",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Atlético Madrid (LaLiga, 3º) | fuera vs Deportivo (LaLiga, 13º) | casa vs Sevilla (LaLiga, 5º) | fuera vs Elche (LaLiga, 19º) | casa vs Real Madrid (LaLiga, 2º)",
-          "future_away": "casa vs Elche CF (LaLiga, 19º) | fuera vs Valencia (LaLiga, 15º) | casa vs Real Madrid (LaLiga, 2º) | fuera vs Real Sociedad (LaLiga, 7º) | casa vs Alavés (LaLiga, 9º)",
+          "future_home": "casa vs Atlético Madrid (LaLiga, 3º) | fuera vs Deportivo La Coruña (LaLiga, 13º) | casa vs Sevilla (LaLiga, 5º) | fuera vs Elche (LaLiga, 19º) | casa vs Real Madrid (LaLiga, 2º)",
+          "future_away": "casa vs Elche CF (LaLiga, 19º) | fuera vs Valencia (LaLiga, 15º) | casa vs Real Madrid (LaLiga, 2º) | fuera vs Real Sociedad (LaLiga, 8º) | casa vs Alavés (LaLiga, 9º)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -15109,9 +15067,9 @@
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 21.77,
-            "X": 29.92,
-            "2": 48.3
+            "1": 12.0,
+            "X": 20.0,
+            "2": 68.0
           },
           "official_percent": {
             "1": 12.0,
@@ -15352,7 +15310,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -15370,7 +15328,7 @@
                 "previous_season": {},
                 "coverage": "rich",
                 "lookback_days": 120,
-                "evidence_count": 5,
+                "evidence_count": 6,
                 "signings": [
                   {
                     "title": "¡Onces confirmados del Celta de Vigo-Juventus! - Fichajes.com",
@@ -15391,6 +15349,15 @@
                     "category": "signing",
                     "fact_status": "reported",
                     "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Fichajes del Real Club Celta de Vigo 2026-2027 - Relevo Deportes",
+                    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBVG9mSGxqNXFPclFjTVctT0pHaV9HNXVkQnhQYWVTUTkwNDRYMGkwZ2xtTVpyOEhrUDUya1B2ZEgwRUhwdzUwVENFVnlUQWtaVGhpOERhdkRnX1ZtVUJUVXJLSldmd3ZTVWRFLQ?oc=5",
+                    "published_at": "Thu, 10 Dec 2026 12:10:27 GMT",
+                    "source": "Relevo Deportes",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
                   },
                   {
                     "title": "El Celta de Vigo no frena su caída - Fichajes.com",
@@ -15441,6 +15408,15 @@
                     "evidence_quality": "medium"
                   },
                   {
+                    "title": "Fichajes del Real Club Celta de Vigo 2026-2027 - Relevo Deportes",
+                    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBVG9mSGxqNXFPclFjTVctT0pHaV9HNXVkQnhQYWVTUTkwNDRYMGkwZ2xtTVpyOEhrUDUya1B2ZEgwRUhwdzUwVENFVnlUQWtaVGhpOERhdkRnX1ZtVUJUVXJLSldmd3ZTVWRFLQ?oc=5",
+                    "published_at": "Thu, 10 Dec 2026 12:10:27 GMT",
+                    "source": "Relevo Deportes",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
+                  },
+                  {
                     "title": "El Celta de Vigo no frena su caída - Fichajes.com",
                     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdXNXeG94Y3JfaDJDQlpIaVJXb1BaS0prM2otMTFCSHhIRHloT2lEWGpVU1JXTXlXSXlCeGdJZEFYRnRTazNyel9Ha09KQmxBekl3REo5aTlHYkkwQTBmU1RITnN1ZEhXa1VLQVB2MkhTQ1RvLVJzbVYyWklLVWVZSUJ2NmhVVjA?oc=5",
                     "published_at": "Sun, 06 Dec 2026 08:00:00 GMT",
@@ -15477,8 +15453,8 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "1 altas/refuerzos confirmados; 2 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad"
+                "stale_rumours_dropped": 8,
+                "summary": "1 altas/refuerzos confirmados; 3 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad"
               },
               "away": {
                 "team": "Atlético Madrid",
@@ -15638,7 +15614,7 @@
                 "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones; 1 cambios de entrenador"
               },
-              "evidence_count": 14,
+              "evidence_count": 15,
               "analysis_priorities": [
                 "Usar la temporada anterior como base cuando la tabla actual no tenga muestra.",
                 "Valorar altas, salidas, entrenador, bajas y pretemporada por titular, fuente y fecha.",
@@ -15649,16 +15625,16 @@
           },
           "travel_km": 488.4,
           "weather": {
-            "temperature_c": 11.8,
-            "precipitation_probability": 13,
-            "wind_speed_kmh": 2.4
+            "temperature_c": 14.9,
+            "precipitation_probability": 83,
+            "wind_speed_kmh": 14.1
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "casa vs Deportivo La Coruña (LaLiga, 13º) | fuera vs Sevilla (LaLiga, 5º) | casa vs Valencia (LaLiga, 15º) | fuera vs Hapoel Be'er (UEFA Europa League) | fuera vs Racing Santander (LaLiga, 12º)",
-          "future_away": "fuera vs Rayo Vallecano (LaLiga, 11º) | fuera vs Rayo Majadahonda (Copa del Rey) | casa vs Racing Santander (LaLiga, 12º) | casa vs Real Sociedad (LaLiga, 7º) | fuera vs Bodo/Glimt (UEFA Champions League)",
+          "future_home": "casa vs Deportivo La Coruña (LaLiga, 13º) | fuera vs Sevilla (LaLiga, 5º) | casa vs Valencia (LaLiga, 15º) | fuera vs Hapoel Be'er Sheva (UEFA Europa League) | fuera vs Racing Santander (LaLiga, 12º)",
+          "future_away": "fuera vs Rayo Vallecano (LaLiga, 11º) | fuera vs Rayo Majadahonda (Copa del Rey) | casa vs Real Racing Club de Santander (LaLiga, 12º) | casa vs Real Sociedad (LaLiga, 8º) | fuera vs Bodø/Glimt (UEFA Champions League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -15803,15 +15779,15 @@
               "availability_items": 22,
               "official_items": 7,
               "match_items": 2,
-              "team_items": 39,
-              "season_transition_items": 14,
+              "team_items": 48,
+              "season_transition_items": 23,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (48.3%), pero el público de la quiniela lo sobrevalora aún más (68.0%). Hay valor matemático en buscar la sorpresa o el empate. | local defiende salvacion con 1 pts de colchon | Local: 1 altas/refuerzos confirmados; 2 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad | Visitante: 5 posibles altas u operaciones; 1 cambios de entrenador | Celta Vigo defiende salvacion con 1 pts de colchon en tramo medio (must-win 43/100, no perder 76/100). Victoria abre colchon en salvacion. Derrota puede meterle en descenso o dejarle al borde. Calendario futuro con 1 rivales del top-6. Situación clasificatoria muy delicada, partido de alto voltaje emocional. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (6 vs 7 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (48.3%), pero el público de la quiniela lo sobrevalora aún más (68.0%). Hay valor matemático en buscar la sorpresa o el empate. | local defiende salvacion con 1 pts de colchon | Local: 1 altas/refuerzos confirmados; 3 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad | Visitante: 5 posibles altas u operaciones; 1 cambios de entrenador | Celta Vigo defiende salvacion con 1 pts de colchon en tramo medio (must-win 43/100, no perder 76/100). Victoria abre colchon en salvacion. Derrota puede meterle en descenso o dejarle al borde. Calendario futuro con 1 rivales del top-6. Situación clasificatoria muy delicada, partido de alto voltaje emocional. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (6 vs 7 días).",
           "analysis_ready": true
         },
         {
@@ -15831,9 +15807,9 @@
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 52.58,
-            "X": 26.72,
-            "2": 20.7
+            "1": 67.0,
+            "X": 22.0,
+            "2": 11.0
           },
           "official_percent": {
             "1": 67.0,
@@ -15854,10 +15830,10 @@
           },
           "pressure": {
             "home": {
-              "score": 48.43,
+              "score": 52.93,
               "label": "medium",
               "future_difficulty": 100.0,
-              "hard_window_matches": 1,
+              "hard_window_matches": 2,
               "gap_to_drop_zone": 8
             },
             "away": {
@@ -16074,7 +16050,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -16388,15 +16364,15 @@
           },
           "travel_km": 535.1,
           "weather": {
-            "temperature_c": 7.1,
-            "precipitation_probability": 85,
-            "wind_speed_kmh": 16.0
+            "temperature_c": 8.5,
+            "precipitation_probability": 95,
+            "wind_speed_kmh": 27.0
           },
           "referee": {
             "name": "José María Sánchez",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Real Betis (LaLiga, 4º)",
+          "future_home": "fuera vs Real Betis (LaLiga, 4º) | casa vs Real Sociedad (LaLiga, 8º)",
           "future_away": "fuera vs Málaga (LaLiga, 20º) | casa vs Getafe (LaLiga, 16º) | fuera vs Barcelona (LaLiga, 1º) | casa vs Rayo Vallecano (LaLiga, 11º) | fuera vs Real Betis (LaLiga, 4º)",
           "history_quality": {
             "valid": true,
@@ -16476,9 +16452,9 @@
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 7.1,
-            "X": 12.35,
-            "2": 80.55
+            "1": 4.0,
+            "X": 7.0,
+            "2": 89.0
           },
           "official_percent": {
             "1": 4.0,
@@ -16499,16 +16475,16 @@
           },
           "pressure": {
             "home": {
-              "score": 28.43,
+              "score": 29.5,
               "label": "low",
-              "future_difficulty": 43.5,
+              "future_difficulty": 47.97,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 6
             },
             "away": {
-              "score": 35.61,
-              "label": "medium",
-              "future_difficulty": 40.72,
+              "score": 34.53,
+              "label": "low",
+              "future_difficulty": 36.21,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 27
             }
@@ -16719,7 +16695,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -16976,16 +16952,16 @@
           },
           "travel_km": 508.0,
           "weather": {
-            "temperature_c": 11.3,
-            "precipitation_probability": 28,
-            "wind_speed_kmh": 6.0
+            "temperature_c": 13.2,
+            "precipitation_probability": 63,
+            "wind_speed_kmh": 21.1
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Celta Vigo (LaLiga, 17º)",
-          "future_away": "casa vs Getafe (LaLiga, 16º) | casa vs LASK (UEFA Champions League)",
+          "future_home": "fuera vs Celta Vigo (LaLiga, 17º) | casa vs Rayo Vallecano (LaLiga, 11º)",
+          "future_away": "casa vs Getafe (LaLiga, 16º) | casa vs Levante (LaLiga, 18º) | casa vs LASK (UEFA Champions League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
@@ -17153,16 +17129,16 @@
           },
           "pressure": {
             "home": {
-              "score": 22.4,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 43.28,
+              "label": "medium",
+              "future_difficulty": 87.0,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 14
             },
             "away": {
-              "score": 24.41,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 38.33,
+              "label": "medium",
+              "future_difficulty": 58.0,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 15
             }
@@ -17353,7 +17329,7 @@
               "teams_ranked": 22,
               "expected_teams": 22,
               "median_played": 19.0,
-              "min_played": 18,
+              "min_played": 19,
               "points_spread": 39,
               "reason": "",
               "source": "espn-standings"
@@ -17624,16 +17600,16 @@
           },
           "travel_km": 536.3,
           "weather": {
-            "temperature_c": 3.0,
-            "precipitation_probability": 28,
-            "wind_speed_kmh": 13.0
+            "temperature_c": 5.6,
+            "precipitation_probability": 25,
+            "wind_speed_kmh": 19.1
           },
           "referee": {
             "name": "Saúl Ais",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Real Valladolid (Segunda División, 9º) | fuera vs Tenerife (Segunda División, 14º) | casa vs Sporting Gijón (Segunda División, 10º) | fuera vs RC Celta Fortuna (Segunda División, 20º) | casa vs Leganés (Segunda División, 17º)",
-          "future_away": "casa vs CD Sabadell (Segunda División, 13º) | fuera vs Ceuta (Segunda División, 22º) | fuera vs Las Palmas (Segunda División, 11º) | casa vs Real Oviedo (Segunda División, 12º) | casa vs Real Sociedad II (Segunda División, 19º)",
+          "future_home": "fuera vs Real Valladolid CF (Segunda División, 9º)",
+          "future_away": "casa vs Sabadell FC (Segunda División, 13º)",
           "history_quality": {
             "valid": true,
             "teams": 22,
@@ -17695,7 +17671,7 @@
           "context_updated_at": "2026-12-20T10:35:32.379131+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 90,
+            "score": 100,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -17703,11 +17679,9 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
-            ],
-            "faltan": [
               "calendario próximo"
             ],
+            "faltan": [],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 3,
@@ -17742,9 +17716,9 @@
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 68.04,
-            "X": 19.72,
-            "2": 12.25
+            "1": 76.0,
+            "X": 16.0,
+            "2": 8.0
           },
           "official_percent": {
             "1": 76.0,
@@ -17765,17 +17739,17 @@
           },
           "pressure": {
             "home": {
-              "score": 26.66,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 45.8,
+              "label": "medium",
+              "future_difficulty": 79.75,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 27
             },
             "away": {
-              "score": 25.38,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 53.88,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 16
             }
           },
@@ -17961,7 +17935,7 @@
               "teams_ranked": 22,
               "expected_teams": 22,
               "median_played": 19.0,
-              "min_played": 18,
+              "min_played": 19,
               "points_spread": 39,
               "reason": "",
               "source": "espn-standings"
@@ -18305,16 +18279,16 @@
           },
           "travel_km": 532.8,
           "weather": {
-            "temperature_c": 11.0,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 7.9
+            "temperature_c": 10.0,
+            "precipitation_probability": 15,
+            "wind_speed_kmh": 6.2
           },
           "referee": {
             "name": "Salvador Lax",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Real Oviedo (Segunda División, 12º) | casa vs Cádiz (Segunda División, 21º) | casa vs Leganés (Segunda División, 17º) | fuera vs Sporting Gijón (Segunda División, 10º) | fuera vs Eldense (Segunda División, 16º)",
-          "future_away": "casa vs Almería (Segunda División, 2º) | fuera vs RC Celta Fortuna (Segunda División, 20º) | casa vs Real Sociedad II (Segunda División, 19º) | fuera vs Albacete (Segunda División, 18º) | casa vs CD Sabadell (Segunda División, 13º)",
+          "future_home": "fuera vs Oviedo (Segunda División, 12º)",
+          "future_away": "casa vs Almería (Segunda División, 2º)",
           "history_quality": {
             "valid": true,
             "teams": 22,
@@ -18386,7 +18360,7 @@
           "context_updated_at": "2026-12-21T19:35:36.493023+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 90,
+            "score": 100,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -18394,11 +18368,9 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
-            ],
-            "faltan": [
               "calendario próximo"
             ],
+            "faltan": [],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 4,
@@ -18463,9 +18435,9 @@
               "gap_to_drop_zone": -9
             },
             "away": {
-              "score": 21.43,
+              "score": 24.91,
               "label": "low",
-              "future_difficulty": 0.0,
+              "future_difficulty": 14.5,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 13
             }
@@ -18650,7 +18622,7 @@
               "teams_ranked": 22,
               "expected_teams": 22,
               "median_played": 19.0,
-              "min_played": 18,
+              "min_played": 19,
               "points_spread": 39,
               "reason": "",
               "source": "espn-standings"
@@ -18873,8 +18845,8 @@
             "name": "Daniel Miranda",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Eldense (Segunda División, 16º) | casa vs Girona (Segunda División, 7º) | fuera vs Real Valladolid (Segunda División, 9º) | fuera vs CD Sabadell (Segunda División, 13º) | casa vs Tenerife (Segunda División, 14º)",
-          "future_away": "casa vs Real Sociedad II (Segunda División, 19º) | fuera vs Leganés (Segunda División, 17º) | casa vs RC Celta Fortuna (Segunda División, 20º) | fuera vs Tenerife (Segunda División, 14º) | casa vs Albacete (Segunda División, 18º)",
+          "future_home": "fuera vs Eldense (Segunda División, 15º) | casa vs Girona (Segunda División, 7º) | fuera vs Real Valladolid (Segunda División, 9º) | fuera vs CD Sabadell (Segunda División, 13º) | casa vs Tenerife (Segunda División, 14º)",
+          "future_away": "casa vs Real Sociedad B (Segunda División, 19º)",
           "history_quality": {
             "valid": true,
             "teams": 22,
@@ -18954,7 +18926,7 @@
           "context_updated_at": "2026-12-20T10:35:27.288222+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 90,
+            "score": 100,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -18962,11 +18934,9 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
-            ],
-            "faltan": [
               "calendario próximo"
             ],
+            "faltan": [],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 5,
@@ -19024,16 +18994,16 @@
           },
           "pressure": {
             "home": {
-              "score": 14.66,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 43.16,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 6
             },
             "away": {
-              "score": 19.5,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 35.16,
+              "label": "medium",
+              "future_difficulty": 65.25,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 11
             }
@@ -19220,7 +19190,7 @@
               "teams_ranked": 22,
               "expected_teams": 22,
               "median_played": 19.0,
-              "min_played": 18,
+              "min_played": 19,
               "points_spread": 39,
               "reason": "",
               "source": "espn-standings"
@@ -19582,16 +19552,16 @@
           },
           "travel_km": 2180.5,
           "weather": {
-            "temperature_c": 8.7,
+            "temperature_c": 7.1,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 12.7
+            "wind_speed_kmh": 5.5
           },
           "referee": {
             "name": "Manuel Ángel Pérez",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Girona (Segunda División, 7º) | casa vs Real Valladolid (Segunda División, 9º) | fuera vs Córdoba (Segunda División, 8º) | casa vs Ceuta (Segunda División, 22º) | fuera vs Granada (Segunda División, 6º)",
-          "future_away": "casa vs Tenerife (Segunda División, 14º) | fuera vs Almería (Segunda División, 2º) | casa vs Girona (Segunda División, 7º) | fuera vs Real Sociedad II (Segunda División, 19º) | casa vs Sporting Gijón (Segunda División, 10º)",
+          "future_home": "fuera vs Girona FC (Segunda División, 7º)",
+          "future_away": "casa vs Tenerife (Segunda División, 14º)",
           "history_quality": {
             "valid": true,
             "teams": 22,
@@ -19663,7 +19633,7 @@
           "context_updated_at": "2026-12-19T10:32:34.395105+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 90,
+            "score": 100,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -19671,11 +19641,9 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
-            ],
-            "faltan": [
               "calendario próximo"
             ],
+            "faltan": [],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 4,
@@ -19710,9 +19678,9 @@
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 52.27,
-            "X": 26.94,
-            "2": 20.8
+            "1": 61.0,
+            "X": 26.0,
+            "2": 13.0
           },
           "official_percent": {
             "1": 61.0,
@@ -19733,10 +19701,10 @@
           },
           "pressure": {
             "home": {
-              "score": 16.52,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 45.02,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 9
             },
             "away": {
@@ -19928,7 +19896,7 @@
               "teams_ranked": 22,
               "expected_teams": 22,
               "median_played": 19.0,
-              "min_played": 18,
+              "min_played": 19,
               "points_spread": 39,
               "reason": "",
               "source": "espn-standings"
@@ -20189,15 +20157,15 @@
           },
           "travel_km": 377.4,
           "weather": {
-            "temperature_c": 11.0,
-            "precipitation_probability": 58,
+            "temperature_c": 13.4,
+            "precipitation_probability": 95,
             "wind_speed_kmh": 14.0
           },
           "referee": {
             "name": "Juan Manuel Gordillo",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Mallorca (Segunda División, 5º) | casa vs Córdoba (Segunda División, 8º) | fuera vs Burgos (Segunda División, 3º) | casa vs Castellón (Segunda División, 1º) | fuera vs Las Palmas (Segunda División, 11º)",
+          "future_home": "fuera vs Mallorca (Segunda División, 5º)",
           "future_away": "casa vs RC Celta Fortuna (Segunda División, 20º) | casa vs Eibar (Segunda División, 4º) | fuera vs Castellón (Segunda División, 1º) | casa vs Real Valladolid (Segunda División, 9º) | fuera vs Burgos (Segunda División, 3º)",
           "history_quality": {
             "valid": true,
@@ -20232,7 +20200,7 @@
           "context_updated_at": "2026-12-21T19:35:25.875877+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 87,
+            "score": 97,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -20240,11 +20208,9 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
-            ],
-            "faltan": [
               "calendario próximo"
             ],
+            "faltan": [],
             "cobertura_cualitativa": {
               "roster_status": "sources_checked_no_confirmed_absence",
               "injury_items": 0,
@@ -20279,9 +20245,9 @@
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 41.81,
-            "X": 30.79,
-            "2": 27.4
+            "1": 42.0,
+            "X": 34.0,
+            "2": 24.0
           },
           "official_percent": {
             "1": 42.0,
@@ -20302,17 +20268,17 @@
           },
           "pressure": {
             "home": {
-              "score": 15.62,
-              "label": "low",
-              "future_difficulty": 0.0,
+              "score": 38.24,
+              "label": "medium",
+              "future_difficulty": 94.25,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 7
             },
             "away": {
-              "score": 17.56,
-              "label": "low",
-              "future_difficulty": 0.0,
-              "hard_window_matches": 0,
+              "score": 46.06,
+              "label": "medium",
+              "future_difficulty": 100.0,
+              "hard_window_matches": 1,
               "gap_to_drop_zone": 9
             }
           },
@@ -20498,7 +20464,7 @@
               "teams_ranked": 22,
               "expected_teams": 22,
               "median_played": 19.0,
-              "min_played": 18,
+              "min_played": 19,
               "points_spread": 39,
               "reason": "",
               "source": "espn-standings"
@@ -20917,16 +20883,16 @@
           },
           "travel_km": 1934.5,
           "weather": {
-            "temperature_c": 18.3,
+            "temperature_c": 18.0,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 18.0
+            "wind_speed_kmh": 17.1
           },
           "referee": {
             "name": "Gonzalo Romero",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Las Palmas (Segunda División, 11º) | casa vs Burgos (Segunda División, 3º) | fuera vs FC Andorra (Segunda División, 15º) | casa vs Eibar (Segunda División, 4º) | fuera vs Ceuta (Segunda División, 22º)",
-          "future_away": "casa vs Castellón (Segunda División, 1º) | fuera vs Mallorca (Segunda División, 5º) | casa vs Almería (Segunda División, 2º) | fuera vs Girona (Segunda División, 7º) | casa vs Cádiz (Segunda División, 21º)",
+          "future_home": "fuera vs Las Palmas (Segunda División, 11º)",
+          "future_away": "casa vs CD Castellón (Segunda División, 1º)",
           "history_quality": {
             "valid": true,
             "teams": 22,
@@ -20970,7 +20936,7 @@
           "context_updated_at": "2026-12-21T19:35:15.575298+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 90,
+            "score": 100,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -20978,11 +20944,9 @@
               "liga identificada",
               "clima",
               "viaje",
-              "clasificacion y forma verificadas"
-            ],
-            "faltan": [
               "calendario próximo"
             ],
+            "faltan": [],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
@@ -21010,21 +20974,21 @@
           "kickoff": "2026-12-21T20:00:00Z",
           "bookmaker": "Pinnacle",
           "odds": {
-            "1": 1.92,
-            "X": 3.96,
-            "2": 3.87
+            "1": 1.84,
+            "X": 3.93,
+            "2": 4.35
           },
           "odds_source": "",
           "odds_femenino": false,
           "normalized_percent": {
-            "1": 50.48,
-            "X": 24.48,
-            "2": 25.04
+            "1": 52.88,
+            "X": 24.76,
+            "2": 22.37
           },
           "official_percent": {},
           "home_table": {
-            "position": 8,
-            "points": 24,
+            "position": 6,
+            "points": 27,
             "form": "DLWDD",
             "form_matches": 5
           },
@@ -21043,9 +21007,9 @@
               "gap_to_drop_zone": 11
             },
             "away": {
-              "score": 42.01,
+              "score": 40.42,
               "label": "medium",
-              "future_difficulty": 73.34,
+              "future_difficulty": 66.7,
               "hard_window_matches": 0,
               "gap_to_drop_zone": 18
             }
@@ -21070,9 +21034,9 @@
             "season_context_phase": {
               "key": "middle",
               "label": "tramo medio",
-              "played": 16,
+              "played": 17,
               "total_rounds": 38,
-              "progress": 0.421,
+              "progress": 0.447,
               "source": "played_matches"
             },
             "competitive_stakes_label": "local persigue Conference a 1 pts; visitante defiende Champions con 5 pts de colchon",
@@ -21256,7 +21220,7 @@
               "teams_ranked": 20,
               "expected_teams": 20,
               "median_played": 17.0,
-              "min_played": 16,
+              "min_played": 17,
               "points_spread": 46,
               "reason": "",
               "source": "espn-standings"
@@ -21458,23 +21422,23 @@
           },
           "travel_km": 705.7,
           "weather": {
-            "temperature_c": 10.9,
-            "precipitation_probability": 93,
-            "wind_speed_kmh": 11.1
+            "temperature_c": 10.6,
+            "precipitation_probability": 100,
+            "wind_speed_kmh": 8.9
           },
           "referee": {
             "name": "no confirmado",
             "bias_summary": "sin historico arbitral fiable"
           },
-          "future_home": "fuera vs Racing Santander (LaLiga, 12º) | casa vs Deportivo (Copa del Rey) | casa vs Villarreal (LaLiga, 6º) | fuera vs Getafe (LaLiga, 16º) | casa vs Levante (LaLiga, 18º)",
-          "future_away": "casa vs Alavés (LaLiga, 9º) | casa vs Arsenal (UEFA Champions League)",
+          "future_home": "fuera vs Real Racing Club de Santander (LaLiga, 12º) | casa vs Deportivo (Copa del Rey) | casa vs Villarreal (LaLiga, 7º) | fuera vs Getafe (LaLiga, 16º) | casa vs Levante (LaLiga, 18º)",
+          "future_away": "casa vs Alavés (LaLiga, 9º) | fuera vs Espanyol (LaLiga, 10º) | casa vs Arsenal (UEFA Champions League)",
           "history_quality": {
             "valid": true,
             "teams": 20,
             "median_played": 17.0,
             "minimum_expected": 15,
-            "home_played": 16,
-            "away_played": 16,
+            "home_played": 17,
+            "away_played": 17,
             "reason": "",
             "sample_regime": "normal",
             "positions_usable": true,
@@ -21485,10 +21449,20 @@
           "availability": {
             "home": {
               "team": "Athletic Bilbao",
-              "items": [],
-              "count": 0,
-              "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 4
+              "items": [
+                {
+                  "player_name": "Beñat Prados",
+                  "verificado": true,
+                  "status": "watch",
+                  "headline": "Beñat Prados sufrió una durísima lesión de rodilla en Athletic de Bilbao - Vermouth Deportivo",
+                  "source": "Vermouth Deportivo",
+                  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNR2xLMjdzd2JsUVBob3ZNOU5Yakp1Zm1zYUlfUlVENXZZT01QTnN2c0lVU25rM2ZaSDMzY3JVSk1Zd3Q5QkV5a1JvUGdHLWFXOHQ2bjQ1Tk1Gb20zaHRuRHJTYmZFbW44YmdsX1lFeXo3VnA2UlFncExxZHNZblFMdk9ZRW8xVEtIdUcxdlZXa20zazJKcVVTZ04xblJHQ2dzR3lxeFZ4bFlzUm1IQlNrZw?oc=5",
+                  "published_at": "Mon, 21 Dec 2026 21:55:18 GMT"
+                }
+              ],
+              "count": 1,
+              "verification_status": "confirmed_absences",
+              "source_items_checked": 5
             },
             "away": {
               "team": "Real Betis",
@@ -21532,10 +21506,10 @@
               ],
               "count": 4,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 20
+              "source_items_checked": 18
             }
           },
-          "context_updated_at": "2026-12-21T19:39:51.220532+00:00",
+          "context_updated_at": "2026-12-22T06:18:44.221717+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -21554,19 +21528,19 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 4,
-              "availability_items": 12,
+              "injury_items": 5,
+              "availability_items": 13,
               "official_items": 4,
               "match_items": 0,
               "team_items": 26,
               "season_transition_items": 9,
               "verified_teams": 2,
-              "home_roster_status": "sources_checked_no_confirmed_absence",
+              "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (50.5%). | local persigue Conference a 1 pts; visitante defiende Champions con 5 pts de colchon | Local: sin hechos recientes verificados en las fuentes consultadas; esto no significa que la plantilla no haya cambiado | Visitante: 5 posibles altas u operaciones; 1 señales de pretemporada | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Athletic Bilbao persigue Conference a 1 pts en tramo medio (must-win 69/100, no perder 51/100). Victoria supera linea de conference. Derrota aleja conference. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (8 vs 9 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (52.9%). | local persigue Conference a 1 pts; visitante defiende Champions con 5 pts de colchon | Local: sin hechos recientes verificados en las fuentes consultadas; esto no significa que la plantilla no haya cambiado | Visitante: 5 posibles altas u operaciones; 1 señales de pretemporada | visitante: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Athletic Bilbao persigue Conference a 1 pts en tramo medio (must-win 69/100, no perder 51/100). Victoria supera linea de conference. Derrota aleja conference. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (8 vs 9 días).",
           "analysis_ready": true
         }
       ]
