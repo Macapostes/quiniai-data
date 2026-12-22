@@ -41,6 +41,9 @@ ESPN_SLUG_POR_LIGA = {
     "soccer_france_ligue_one": "fra.1",
     "soccer_portugal_primeira_liga": "por.1",
     "soccer_netherlands_eredivisie": "ned.1",
+    # La escocesa no tenia clasificacion: TheSportsDB la da vacia y la IA leia
+    # "arranque de temporada" en diciembre (J32, 22/12/2026).
+    "soccer_spl": "sco.1",
     "soccer_uefa_nations_league": "uefa.nations",
     "soccer_uefa_champs_league": "uefa.champions",
     "soccer_uefa_europa_league": "uefa.europa",
@@ -50,7 +53,7 @@ ESPN_SLUG_POR_LIGA = {
 SLUGS_FASE_LIGA_UEFA = {"uefa.champions", "uefa.europa", "uefa.europa.conf"}
 ESPN_SLUG_LIGA_F = "esp.w.1"
 # Ligas cuya clasificacion se puede contrastar con la de ESPN.
-SLUGS_CON_CLASIFICACION = {"esp.1", "esp.2", "esp.w.1", "eng.1", "eng.2", "ita.1", "ger.1", "fra.1", "por.1", "ned.1"}
+SLUGS_CON_CLASIFICACION = {"esp.1", "esp.2", "esp.w.1", "eng.1", "eng.2", "ita.1", "ger.1", "fra.1", "por.1", "ned.1", "sco.1"}
 # Un partido de selecciones europeas en una ventana FIFA: se prueba en este orden.
 SLUGS_SELECCIONES = ("uefa.nations", "fifa.worldq.uefa", "uefa.euroq", "fifa.friendly")
 

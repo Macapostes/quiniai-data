@@ -634,6 +634,7 @@ LEAGUE_EXPECTED_TEAMS = {
     "soccer_spain_segunda_division": 22,
     "soccer_epl": 20,
     "soccer_efl_champ": 24,
+    "soccer_spl": 12,
     "soccer_norway_eliteserien": 16,
     "soccer_sweden_allsvenskan": 16,
     "soccer_sweden_superettan": 16,
@@ -12055,7 +12056,20 @@ def _ordered_table_rows(table_snapshot: dict) -> list[dict]:
     )
 
 
-def _league_total_rounds(table_snapshot: dict, expected_teams: int | None = None) -> int | None:
+# Ligas que no se juegan a ida y vuelta. La escocesa son tres vueltas (33) y,
+# tras partirse en dos grupos de seis, cinco jornadas mas: 38. Con la cuenta
+# de ida y vuelta salian 22, y en diciembre se leia "final de temporada".
+LEAGUE_TOTAL_ROUNDS = {
+    "soccer_spl": 38,
+}
+
+
+def _league_total_rounds(
+    table_snapshot: dict, expected_teams: int | None = None, league_key: str = ""
+) -> int | None:
+    configurado = LEAGUE_TOTAL_ROUNDS.get(_canonical_league_key(league_key)) if league_key else None
+    if configurado:
+        return int(configurado)
     teams = int(expected_teams or 0) or len(table_snapshot or {})
     if teams < 2:
         return None
@@ -12173,9 +12187,10 @@ def _season_context_phase(
     table_snapshot: dict,
     team_row: dict,
     expected_teams: int | None = None,
+    league_key: str = "",
 ) -> dict:
     played = _safe_int(team_row.get("played"), None) if team_row else None
-    total_rounds = _league_total_rounds(table_snapshot, expected_teams)
+    total_rounds = _league_total_rounds(table_snapshot, expected_teams, league_key)
     progress = None
     source = ""
     if played is not None and total_rounds:
@@ -12440,14 +12455,14 @@ def _team_objective_context(
     if not reliability.get("objectives_usable"):
         return {
             "season_context_phase": _season_context_phase(
-                kickoff_dt, table_snapshot, team_row, reliability.get("expected_teams")
+                kickoff_dt, table_snapshot, team_row, reliability.get("expected_teams"), league_key
             ),
             "objective_candidates": [],
             "table_reliability": reliability,
         }
     ordered_rows = _ordered_table_rows(table_snapshot)
     phase = _season_context_phase(
-        kickoff_dt, table_snapshot, team_row, reliability.get("expected_teams")
+        kickoff_dt, table_snapshot, team_row, reliability.get("expected_teams"), league_key
     )
     phase_key = phase.get("key", "")
     competitive_lines = _competitive_lines_for_league(league_key, table_snapshot)
@@ -13374,6 +13389,7 @@ def _season_competitive_context(
             table_snapshot,
             home_row or away_row,
             expected,
+            league_key,
         )
         preview = _season_preview_context(
             league_key,
@@ -16483,6 +16499,7 @@ def _recalcular_regimen_con_espn(match: dict, tabla: dict, liga: str) -> list[st
         tabla,
         fila_local,
         _expected_league_teams(liga, tabla),
+        liga,
     )
     preview = competicion.get("season_preview")
     if isinstance(preview, dict) and preview:
@@ -16561,7 +16578,34 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
         [f"tabla ESPN: {p}" for p in parcheados]
         + [f"tabla desfasada ({d})" for d in desfasados]
         + regimen
+        + _descartar_jornada_imposible(match, mediana)
     )
+
+
+def _descartar_jornada_imposible(match: dict, mediana) -> list[str]:
+    """Quita la jornada del proveedor cuando la tabla dice que es imposible.
+
+    TheSportsDB daba "round 1" a los partidos de la liga escocesa de la J32
+    (diciembre, con 18-19 jornadas jugadas). No se pone otra en su lugar: la
+    de verdad no se sabe con certeza (hay aplazados) y es mejor ninguna que
+    una falsa. La del proveedor queda en round_provider.
+    """
+    if mediana is None or float(mediana) < 4:
+        return []
+    cambios = []
+    for ev in (
+        (match.get("structured_context") or {}).get("event_context"),
+        match.get("event_context"),
+    ):
+        if not isinstance(ev, dict):
+            continue
+        ronda = _safe_int(ev.get("round"), None)
+        if ronda is None or ronda >= float(mediana) / 2:
+            continue
+        ev["round_provider"] = ev.get("round", "")
+        ev["round"] = ""
+        cambios.append(f"jornada {ronda} del proveedor descartada: la liga lleva {mediana} jugadas")
+    return cambios[:1]
 
 
 # Estados de ESPN en los que la hora del partido es la prevista.
