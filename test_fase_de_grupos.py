@@ -132,7 +132,10 @@ class NationsLeagueTests(_ConEspn):
     def test_muestra_contada_en_el_grupo(self):
         fiab = self.partido()["competition_context"]["table_reliability"]
         self.assertEqual((fiab["teams_ranked"], fiab["expected_teams"], fiab["min_played"], fiab["median_played"]), (4, 4, 2, 2.0))
-        self.assertEqual(fiab["regime"], "preseason", "el regimen no se toca")
+        # El regimen era el de la tabla de 54 y decia "arranque de temporada" con
+        # la calidad del grupo ya valida; ahora los dos salen del mismo grupo.
+        self.assertEqual(fiab["regime"], "early_sample")
+        self.assertFalse(fiab["objectives_usable"])
 
     def test_fuera_los_objetivos_de_la_tabla_de_54(self):
         cc = self.partido()["competition_context"]
