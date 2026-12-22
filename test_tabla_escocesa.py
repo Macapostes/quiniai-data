@@ -96,5 +96,74 @@ class TablaEscocesa(unittest.TestCase):
         self.assertEqual(w._league_total_rounds({}, 12), 22)
 
 
+def _pasada_espn(partido: dict, tabla: dict = TABLA) -> dict:
+    """La pasada completa de ESPN, sin red, dias antes del partido."""
+    m = copy.deepcopy(partido)
+    competicion = m.setdefault("competition_context", {})
+    competicion["competitive_stakes_label"] = (
+        "sin clasificacion util: tabla incompleta o inexistente. "
+        "No hay ni lider, ni descenso, ni puestos europeos que perseguir"
+    )
+    competicion["season_preview"] = {"active": True, "guidance": "Sin clasificacion util. Apoyate en cuotas"}
+    competicion["season_transition"] = {"active": True}
+    m["focus_ai_briefing"] = w._focus_match_ai_briefing(m)
+    ahora = w._parse_iso_datetime(m["kickoff"]) - w.timedelta(days=4)
+    with mock.patch.object(w, "_espn_clasificacion", return_value=tabla), \
+            mock.patch.object(w, "_espn_eventos_del_dia", return_value=[]), \
+            mock.patch.object(w, "_refrescar_forma_con_espn", return_value=False), \
+            mock.patch.object(w, "_rellenar_proximos_con_espn", return_value=[]):
+        w._aplicar_fuentes_espn(m, ahora)
+    return m
+
+
+class ObjetivosConLaTablaDeEspn(unittest.TestCase):
+    """La tabla llegaba bien y al lado seguia "sin clasificacion util"."""
+
+    def _partido(self, local: str) -> dict:
+        return _pasada_espn(next(p for p in DATOS["partidos"] if p["local"] == local))
+
+    def test_nada_en_el_partido_niega_la_tabla(self):
+        for partido in DATOS["partidos"]:
+            with self.subTest(partido=partido["local"]):
+                m = _pasada_espn(partido)
+                self.assertNotIn("clasificacion util", json.dumps(m, ensure_ascii=False).lower())
+                self.assertFalse(m["competition_context"]["season_preview"]["active"])
+                self.assertFalse(m["competition_context"]["season_transition"]["active"])
+
+    def test_el_celtic_persigue_el_titulo_tambien_en_senales_y_briefing(self):
+        m = self._partido("CELTIC")
+        objetivo = m["competition_context"]["home_objective"]
+        self.assertEqual(objetivo["objective_key"], "title")
+        self.assertEqual(objetivo["gap_points"], 2)
+        self.assertEqual(m["match_signals"]["home_must_win_index"], objetivo["must_win_index"])
+        self.assertEqual(m["analytics_context"]["home_must_win_index"], objetivo["must_win_index"])
+        self.assertGreater(objetivo["must_win_index"], 0)
+        self.assertEqual(m["focus_ai_briefing"]["contexto_deportivo"]["objetivo_local"], objetivo["summary"])
+
+    def test_cuarto_contra_quinto_no_es_un_duelo_por_la_salvacion(self):
+        m = self._partido("FALKIRK")
+        for lado in ("home", "away"):
+            self.assertEqual(m["competition_context"][f"{lado}_objective"]["objective_key"], "top_six")
+        self.assertNotIn("salvacion", m["competition_context"]["competitive_stakes_label"])
+
+    def test_el_undecimo_si_pelea_la_salvacion(self):
+        m = self._partido("ST.JOHNSTONE")
+        self.assertEqual(m["competition_context"]["away_objective"]["objective_key"], "survival")
+
+    def test_con_muestra_corta_la_etiqueta_cuenta_las_jornadas_de_espn(self):
+        tabla = {k: {**v, "played": 6} for k, v in TABLA.items()}
+        m = _pasada_espn(DATOS["partidos"][0], tabla)
+        competicion = m["competition_context"]
+        self.assertTrue(competicion["competitive_stakes_label"].startswith("muestra corta (6 jornadas)"))
+        self.assertEqual(competicion["home_objective"], {})
+
+    def test_si_falta_un_equipo_en_la_tabla_no_se_inventan_objetivos(self):
+        partido = copy.deepcopy(DATOS["partidos"][0])
+        m = {**partido, "competition_context": {"competitive_stakes_label": "lo de antes"}}
+        w._recalcular_regimen_con_espn(m, TABLA, "soccer_spl", {"home": "Celtic"})
+        self.assertNotIn("home_objective", m["competition_context"])
+        self.assertEqual(m["competition_context"]["competitive_stakes_label"], "lo de antes")
+
+
 if __name__ == "__main__":
     unittest.main()

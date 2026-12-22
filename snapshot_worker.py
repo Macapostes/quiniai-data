@@ -600,6 +600,16 @@ LEAGUE_COMPETITIVE_LINES = {
         {"key": "playoff", "label": "play-off", "line_position": 6, "direction": "top"},
         {"key": "survival", "label": "salvacion", "line_position": 21, "direction": "survival"},
     ],
+    # 2026-27: campeon a Champions, 2o y 3o a Conference (la copa da la Europa
+    # League); tras 33 jornadas se parte en dos grupos de seis; el 11o juega la
+    # promocion y el 12o baja. Con las lineas genericas, un 4o contra un 5o a
+    # 9 puntos del descenso salia como "duelo directo por salvacion".
+    "soccer_spl": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "europe", "label": "puestos europeos", "line_position": 3, "direction": "top"},
+        {"key": "top_six", "label": "top 6", "line_position": 6, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 10, "direction": "survival"},
+    ],
 }
 
 LEAGUE_RFEF_PDF_PREFIX = {
@@ -13363,6 +13373,22 @@ def _build_match_season_transition(
     }
 
 
+def _etiqueta_sin_objetivos(reliability: dict) -> str:
+    """Texto de contexto competitivo cuando la tabla no da para objetivos."""
+    if reliability.get("regime") == "early_sample":
+        matchdays = float(reliability.get("median_played") or 0)
+        return (
+            f"muestra corta ({_matchday_count_label(matchdays)}): la posicion es "
+            "un hecho, las distancias en puntos todavia no son senal; "
+            "no hay objetivo competitivo que perseguir"
+        )
+    return (
+        "sin clasificacion util: "
+        f"{reliability.get('reason') or 'sin muestra'}. "
+        "No hay ni lider, ni descenso, ni puestos europeos que perseguir"
+    )
+
+
 def _season_competitive_context(
     league_key: str,
     table_snapshot: dict,
@@ -13398,19 +13424,7 @@ def _season_competitive_context(
             kickoff_dt,
             reliability,
         )
-        matchdays = float(reliability.get("median_played") or 0)
-        if reliability.get("regime") == "early_sample":
-            label = (
-                f"muestra corta ({_matchday_count_label(matchdays)}): la posicion es "
-                "un hecho, las distancias en puntos todavia no son senal; "
-                "no hay objetivo competitivo que perseguir"
-            )
-        else:
-            label = (
-                "sin clasificacion util: "
-                f"{reliability.get('reason') or 'sin muestra'}. "
-                "No hay ni lider, ni descenso, ni puestos europeos que perseguir"
-            )
+        label = _etiqueta_sin_objetivos(reliability)
         return {
             "season_context_phase": phase,
             "home_objective": {},
@@ -16477,7 +16491,66 @@ def _descanso_con_espn(match: dict, evento: dict) -> list[str]:
     return cambios
 
 
-def _recalcular_regimen_con_espn(match: dict, tabla: dict, liga: str) -> list[str]:
+def _rehacer_objetivos_con_espn(
+    match: dict, tabla: dict, liga: str, fiabilidad: dict, nombres_espn: dict | None
+) -> None:
+    """Objetivos, duelo directo y etiqueta, con la misma tabla que el regimen.
+
+    J32: los cinco partidos escoceses llevaban la tabla de ESPN (12 equipos,
+    regimen normal) y al lado "sin clasificacion util ... No hay ni lider, ni
+    descenso": el texto se escribia antes de que llegara la tabla y nadie lo
+    rehacia. `nombres_espn` son los nombres de los dos equipos en `tabla`; sin
+    los dos no se calculan objetivos (un equipo de otra liga en la Copa).
+    """
+    competicion = match["competition_context"]
+    if not fiabilidad.get("objectives_usable"):
+        competicion["home_objective"] = {}
+        competicion["away_objective"] = {}
+        competicion["direct_rivalry"] = {"is_direct_rivalry": False, "direct_rivalry_index": 0}
+        competicion["competitive_stakes_label"] = _etiqueta_sin_objetivos(fiabilidad)
+    elif nombres_espn and nombres_espn.get("home") and nombres_espn.get("away"):
+        nuevo = _season_competitive_context(
+            liga,
+            tabla,
+            nombres_espn["home"],
+            nombres_espn["away"],
+            _parse_iso_datetime(match.get("kickoff", "")),
+            fiabilidad.get("expected_teams"),
+        )
+        for clave in ("home_objective", "away_objective", "direct_rivalry", "competitive_stakes_label"):
+            competicion[clave] = nuevo[clave]
+        # Con tabla util ya no toca apoyarse en la temporada pasada.
+        previa = competicion.get("season_preview")
+        if isinstance(previa, dict) and previa.get("active"):
+            competicion["season_preview"] = {
+                "active": False,
+                "regime": fiabilidad.get("regime", ""),
+                "reason": "",
+                "matchdays_played": fiabilidad.get("median_played", 0),
+            }
+        transicion = competicion.get("season_transition")
+        if isinstance(transicion, dict) and transicion.get("active"):
+            transicion["active"] = False
+    else:
+        return
+
+    analitica = match.setdefault("analytics_context", {})
+    senales = match.setdefault("match_signals", {})
+    for lado in ("home", "away"):
+        objetivo = competicion[f"{lado}_objective"] or {}
+        for clave in ("must_win_index", "must_not_lose_index"):
+            analitica[f"{lado}_{clave}"] = senales[f"{lado}_{clave}"] = objetivo.get(clave, 0)
+        for clave in ("objective_swing_if_win", "objective_swing_if_lose"):
+            analitica[f"{lado}_{clave}"] = objetivo.get(clave, 0)
+    indice = (competicion["direct_rivalry"] or {}).get("direct_rivalry_index", 0)
+    analitica["direct_rivalry_index"] = senales["direct_rivalry_index"] = indice
+    senales["season_context_phase"] = (competicion.get("season_context_phase") or {}).get("key", "")
+    senales["competitive_stakes_label"] = competicion["competitive_stakes_label"]
+
+
+def _recalcular_regimen_con_espn(
+    match: dict, tabla: dict, liga: str, nombres_espn: dict | None = None
+) -> list[str]:
     """Si ESPN lleva mas jornadas que la tabla con la que se decidio el regimen,
     el regimen se recalcula con la de ESPN.
 
@@ -16506,6 +16579,7 @@ def _recalcular_regimen_con_espn(match: dict, tabla: dict, liga: str) -> list[st
         preview["regime"] = nueva.get("regime", preview.get("regime"))
         preview["reason"] = nueva.get("reason", "")
         preview["matchdays_played"] = nueva.get("median_played", 0)
+    _rehacer_objetivos_con_espn(match, tabla, liga, nueva, nombres_espn)
     return [
         f"regimen de tabla {anterior.get('regime') or '-'} ({anterior.get('median_played', '-')} jornadas) -> "
         f"{nueva.get('regime')} ({nueva.get('median_played')} jornadas, ESPN)"
@@ -16570,7 +16644,7 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
         "stale_sides": desfasados,
     }
     try:
-        regimen = _recalcular_regimen_con_espn(match, tabla, liga)
+        regimen = _recalcular_regimen_con_espn(match, tabla, liga, nombres_espn)
     except Exception as exc:
         regimen = []
         print(f"[espn] regimen {match.get('local','')} - {match.get('visitante','')}: {exc}")
@@ -17488,6 +17562,13 @@ def _aplicar_fuentes_espn(match: dict, ahora: datetime | None = None) -> list[st
             cambios.extend(_rellenar_proximos_con_espn(match, slugs[0]))
         except Exception as exc:  # el calendario de contraste tampoco
             print(f"[espn] proximos {match.get('local','')} - {match.get('visitante','')}: {exc}")
+    if any(str(c).startswith("regimen de tabla") for c in cambios) and match.get("focus_ai_briefing"):
+        # El briefing se redacto antes de tener esta tabla: decia "sin
+        # clasificacion util" y "sin datos de forma reciente" con ambas puestas.
+        try:
+            match["focus_ai_briefing"] = _focus_match_ai_briefing(match)
+        except Exception as exc:  # contraste: nunca tumba el partido
+            print(f"[espn] briefing {match.get('local','')} - {match.get('visitante','')}: {exc}")
     if cambios:
         match["espn_checked"] = {"at": _now_iso(), "changes": cambios}
     return cambios
