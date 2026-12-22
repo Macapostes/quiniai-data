@@ -35,6 +35,7 @@ import noticias_actualidad
 from sportsdb_cliente import ClienteSportsDB, SportsDBCircuitoAbierto, SportsDBError
 from selecciones_uefa import SELECCIONES_UEFA
 import calidad_europea as _ce
+import primera_rfef as _rfef
 from fuentes_espn import (
     SLUGS_FASE_LIGA_UEFA,
     ESPN_BASE,
@@ -46,7 +47,12 @@ from fuentes_espn import (
     metricas_de_forma as _espn_metricas_de_forma,
     SLUGS_CON_CLASIFICACION,
     filas_de_calendario as _espn_filas_de_calendario,
-    clasificacion as _espn_parse_clasificacion,
+    clasificacion_de_slug as _espn_parse_clasificacion,
+    tabla_del_equipo as _espn_tabla_del_equipo,
+    ESPN_SLUG_CHAMPIONS_F,
+    SLUGS_TORNEOS as _ESPN_SLUGS_TORNEOS_M,
+    SLUGS_TORNEOS_F as _ESPN_SLUGS_TORNEOS_F,
+    SLUG_POR_COMPETICION_DE_GRUPOS,
     clasificacion_por_grupos as _espn_parse_grupos,
     elegir_partido as _espn_elegir_partido,
     eventos_del_marcador as _espn_parse_eventos,
@@ -399,6 +405,15 @@ LEAGUE_COUNTRY_HINTS = {
     "soccer_sweden_allsvenskan": "SE",
     "soccer_sweden_superettan": "SE",
     "soccer_finland_veikkausliiga": "FI",
+    # Sin pista de pais, "Atlanta United" o "New York City" se situaban en
+    # Inglaterra por el apellido.
+    "soccer_belgium_first_div": "BE",
+    "soccer_italy_serie_b": "IT",
+    "soccer_denmark_superliga": "DK",
+    "soccer_usa_mls": "US",
+    "soccer_brazil_campeonato": "BR",
+    "soccer_league_of_ireland": "IE",
+    "soccer_spain_primera_rfef": "ES",
     "soccer_fifa_world_cup": "",
     "soccer_uefa_nations_league": "",
     "soccer_uefa_european_championship": "",
@@ -416,6 +431,17 @@ LEAGUE_KEY_ALIASES = {
     "sportsdb_4636": "soccer_finland_veikkausliiga",
     "sportsdb_4354": "soccer_ukraine_premier_league",
     "sportsdb_4339": "soccer_turkey_super_league",
+    # Ligas de la quiniela que no se piden a The Odds API: llegan con el id de
+    # TheSportsDB. Con la clave propia tienen tabla de ESPN, nombre y categoria.
+    "sportsdb_4330": "soccer_spl",
+    "sportsdb_4395": "soccer_scotland_championship",
+    "sportsdb_4338": "soccer_belgium_first_div",
+    "sportsdb_4394": "soccer_italy_serie_b",
+    "sportsdb_4340": "soccer_denmark_superliga",
+    "sportsdb_4346": "soccer_usa_mls",
+    "sportsdb_4351": "soccer_brazil_campeonato",
+    "sportsdb_4643": "soccer_league_of_ireland",
+    "sportsdb_4429": "soccer_fifa_world_cup",
 }
 
 
@@ -462,10 +488,26 @@ LEAGUE_DISPLAY_NAMES = {
     "soccer_sweden_allsvenskan": "Swedish Allsvenskan",
     "soccer_sweden_superettan": "Swedish Superettan",
     "soccer_finland_veikkausliiga": "Finnish Veikkausliiga",
+    "soccer_spl": "Scottish Premiership",
+    "soccer_scotland_championship": "Scottish Championship",
+    "soccer_belgium_first_div": "Belgian Pro League",
+    "soccer_italy_serie_b": "Serie B",
+    "soccer_denmark_superliga": "Danish Superliga",
+    "soccer_usa_mls": "Major League Soccer",
+    "soccer_brazil_campeonato": "Brazilian Serie A",
+    "soccer_league_of_ireland": "Irish Premier Division",
+    "soccer_spain_primera_rfef": "Primera RFEF",
+    "soccer_spain_copa_del_rey": "Copa del Rey",
     "soccer_uefa_champs_league": "UEFA Champions League",
     "soccer_uefa_europa_league": "UEFA Europa League",
     "soccer_uefa_europa_conference_league": "UEFA Conference League",
+    "soccer_uefa_womens_champions_league": "UEFA Women's Champions League",
     "soccer_fifa_world_cup": "FIFA World Cup",
+    "soccer_fifa_womens_world_cup": "Mundial femenino",
+    "soccer_uefa_womens_euro": "Eurocopa femenina",
+    "soccer_fifa_womens_olympics": "Juegos Olímpicos femeninos",
+    "soccer_uefa_womens_nations_league": "Nations League femenina",
+    "soccer_fifa_olympics": "Juegos Olímpicos",
     # El Inglaterra-España del Pleno de la jornada 9 llegaba del feed de cuotas
     # como Nations League y salía rotulado "FIFA World Cup": sin nombre propio
     # para esta clave, se quedaba el del evento que encontraba TheSportsDB, que
@@ -521,6 +563,14 @@ LEAGUE_THESPORTSDB_IDS = {
     "soccer_norway_eliteserien": "4358",
     "soccer_sweden_allsvenskan": "4347",
     "soccer_finland_veikkausliiga": "4636",
+    "soccer_spl": "4330",
+    "soccer_scotland_championship": "4395",
+    "soccer_belgium_first_div": "4338",
+    "soccer_italy_serie_b": "4394",
+    "soccer_denmark_superliga": "4340",
+    "soccer_usa_mls": "4346",
+    "soccer_brazil_campeonato": "4351",
+    "soccer_league_of_ireland": "4643",
     "sportsdb_4358": "4358",
     "sportsdb_4347": "4347",
     "sportsdb_4334": "4334",
@@ -539,6 +589,12 @@ NON_DOMESTIC_LEAGUE_KEYS = {
     "soccer_uefa_nations_league",
     "soccer_conmebol_copa_america",
     "soccer_international_friendlies",
+    "soccer_uefa_womens_champions_league",
+    "soccer_fifa_womens_world_cup",
+    "soccer_uefa_womens_euro",
+    "soccer_uefa_womens_nations_league",
+    "soccer_fifa_olympics",
+    "soccer_fifa_womens_olympics",
 }
 
 NON_DOMESTIC_SPORTSDB_IDS = {
@@ -580,6 +636,15 @@ LEAGUE_RELEGATION_START = {
     "sportsdb_4358": 15,
     "soccer_sweden_allsvenskan": 15,
     "sportsdb_4347": 15,
+    "soccer_spl": 12,
+    "soccer_scotland_championship": 10,
+    "soccer_belgium_first_div": 17,
+    "soccer_italy_serie_b": 18,
+    "soccer_denmark_superliga": 11,
+    "soccer_brazil_campeonato": 17,
+    "soccer_finland_veikkausliiga": 12,
+    "soccer_league_of_ireland": 10,
+    "soccer_spain_primera_rfef": 16,
 }
 
 LEAGUE_COMPETITIVE_LINES = {
@@ -609,6 +674,73 @@ LEAGUE_COMPETITIVE_LINES = {
         {"key": "europe", "label": "puestos europeos", "line_position": 3, "direction": "top"},
         {"key": "top_six", "label": "top 6", "line_position": 6, "direction": "top"},
         {"key": "survival", "label": "salvacion", "line_position": 10, "direction": "survival"},
+    ],
+    # Puestos de las paginas de cada temporada (2026-27, o 2026 en las ligas de
+    # ano natural). La salvacion es el ultimo puesto sin descenso NI promocion.
+    # Sube el 1o; del 2o al 4o, play-off; el 9o juega la promocion y baja el 10o.
+    "soccer_scotland_championship": [
+        {"key": "direct_promotion", "label": "ascenso directo", "line_position": 1, "direction": "top"},
+        {"key": "playoff", "label": "play-off", "line_position": 4, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 8, "direction": "survival"},
+    ],
+    # Desde 2026-27, 18 equipos a ida y vuelta sin play-offs; bajan dos.
+    "soccer_belgium_first_div": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "champions", "label": "Champions", "line_position": 2, "direction": "top"},
+        {"key": "europe", "label": "puestos europeos", "line_position": 4, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 16, "direction": "survival"},
+    ],
+    # Play-off hasta el 8o; 16o y 17o juegan el play-out y bajan tres.
+    "soccer_italy_serie_b": [
+        {"key": "direct_promotion", "label": "ascenso directo", "line_position": 2, "direction": "top"},
+        {"key": "playoff", "label": "play-off", "line_position": 8, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 15, "direction": "survival"},
+    ],
+    # En Suecia y Noruega bajan dos y el 14o juega la promocion: la linea sigue
+    # en el 14, la que ya se usaba (el descenso directo empieza en el 15).
+    "soccer_sweden_allsvenskan": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "europe", "label": "puestos europeos", "line_position": 3, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 14, "direction": "survival"},
+    ],
+    "soccer_norway_eliteserien": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "champions", "label": "Champions", "line_position": 2, "direction": "top"},
+        {"key": "europe", "label": "puestos europeos", "line_position": 4, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 14, "direction": "survival"},
+    ],
+    "soccer_denmark_superliga": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "europe", "label": "puestos europeos", "line_position": 3, "direction": "top"},
+        {"key": "top_six", "label": "top 6", "line_position": 6, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 10, "direction": "survival"},
+    ],
+    "soccer_finland_veikkausliiga": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "europe", "label": "puestos europeos", "line_position": 3, "direction": "top"},
+        {"key": "top_six", "label": "top 6", "line_position": 6, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 10, "direction": "survival"},
+    ],
+    "soccer_league_of_ireland": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "europe", "label": "puestos europeos", "line_position": 3, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 8, "direction": "survival"},
+    ],
+    "soccer_brazil_campeonato": [
+        {"key": "title", "label": "titulo", "line_position": 1, "direction": "top"},
+        {"key": "libertadores", "label": "Libertadores", "line_position": 5, "direction": "top"},
+        {"key": "sudamericana", "label": "Sudamericana", "line_position": 13, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 16, "direction": "survival"},
+    ],
+    # Por conferencia y sin descenso: solo se pelea por entrar en el play-off.
+    "soccer_usa_mls": [
+        {"key": "playoff", "label": "play-off", "line_position": 8, "direction": "top"},
+    ],
+    # Por grupo: sube el 1o, play-off del 2o al 5o y bajan cinco.
+    "soccer_spain_primera_rfef": [
+        {"key": "direct_promotion", "label": "ascenso directo", "line_position": 1, "direction": "top"},
+        {"key": "playoff", "label": "play-off", "line_position": 5, "direction": "top"},
+        {"key": "survival", "label": "salvacion", "line_position": 15, "direction": "survival"},
     ],
 }
 
@@ -650,6 +782,30 @@ LEAGUE_EXPECTED_TEAMS = {
     "soccer_sweden_superettan": 16,
     "sportsdb_4358": 16,
     "sportsdb_4347": 16,
+    "soccer_scotland_championship": 10,
+    "soccer_belgium_first_div": 18,
+    "soccer_italy_serie_b": 20,
+    "soccer_denmark_superliga": 12,
+    "soccer_brazil_campeonato": 20,
+    "soccer_finland_veikkausliiga": 12,
+    "soccer_league_of_ireland": 10,
+    # Los de cada conferencia, que es la tabla que cuenta.
+    "soccer_usa_mls": 15,
+    "soccer_spain_primera_rfef": 20,
+    "soccer_uefa_champs_league": 36,
+    "soccer_uefa_europa_league": 36,
+    "soccer_uefa_europa_conference_league": 36,
+    "soccer_uefa_womens_champions_league": 18,
+}
+
+# En una fase liga de 6 u 8 jornadas, con tres jugadas el puesto ya es un hecho
+# (es la mitad del torneo). Con el minimo general, a mitad de fase la IA leia
+# "arranque de temporada". Los objetivos siguen sin emitirse: no llegan a 10.
+LEAGUE_MIN_PLAYED_FOR_POSITIONS = {
+    "soccer_uefa_champs_league": 3,
+    "soccer_uefa_europa_league": 3,
+    "soccer_uefa_europa_conference_league": 3,
+    "soccer_uefa_womens_champions_league": 3,
 }
 
 # Divisiones hermanas, para resolver si un equipo que no estaba en la tabla de
@@ -8857,6 +9013,14 @@ def _infer_league_key_from_sportsdb(*payloads: dict) -> str:
         "4358": "soccer_norway_eliteserien",
         "4347": "soccer_sweden_allsvenskan",
         "4636": "soccer_finland_veikkausliiga",
+        "4330": "soccer_spl",
+        "4395": "soccer_scotland_championship",
+        "4338": "soccer_belgium_first_div",
+        "4394": "soccer_italy_serie_b",
+        "4340": "soccer_denmark_superliga",
+        "4346": "soccer_usa_mls",
+        "4351": "soccer_brazil_campeonato",
+        "4643": "soccer_league_of_ireland",
     }
     league_name_aliases = {
         "spanish laliga": "soccer_spain_la_liga",
@@ -8895,6 +9059,16 @@ def _infer_league_key_from_sportsdb(*payloads: dict) -> str:
         "allsvenskan": "soccer_sweden_allsvenskan",
         "finnish veikkausliiga": "soccer_finland_veikkausliiga",
         "veikkausliiga": "soccer_finland_veikkausliiga",
+        "scottish premier league": "soccer_spl",
+        "scottish premiership": "soccer_spl",
+        "scottish championship": "soccer_scotland_championship",
+        "belgian pro league": "soccer_belgium_first_div",
+        "italian serie b": "soccer_italy_serie_b",
+        "danish superliga": "soccer_denmark_superliga",
+        "american major league soccer": "soccer_usa_mls",
+        "major league soccer": "soccer_usa_mls",
+        "brazilian serie a": "soccer_brazil_campeonato",
+        "irish premier division": "soccer_league_of_ireland",
     }
     for payload in payloads:
         league_id = str((payload or {}).get("idLeague", "")).strip()
@@ -9672,6 +9846,11 @@ CALENDAR_YEAR_LEAGUES = {
     "soccer_sweden_allsvenskan",
     "soccer_sweden_superettan",
     "soccer_finland_veikkausliiga",
+    "soccer_league_of_ireland",
+    "soccer_brazil_campeonato",
+    # Hasta 2027; la MLS pasa a otono-primavera en julio de ese ano, y en la
+    # quiniela solo sale en verano, cuando las dos cuentas dan lo mismo.
+    "soccer_usa_mls",
     "sportsdb_4358",
     "sportsdb_4347",
 }
@@ -10972,6 +11151,14 @@ def _table_quality_snapshot(
     away_team: str,
     league_key: str = "",
 ) -> dict:
+    """Si la tabla vale para comparar a estos dos equipos.
+
+    `table` es la tabla en la que compiten: la de la liga o, en una competicion
+    por grupos, solo las filas de su grupo (scope "group"), que son tres o
+    cuatro. Exigir ocho equipos dejaba fuera todos los de Nations League.
+    """
+    de_grupo = bool(table) and all(row.get("scope") == "group" for row in table.values())
+    minimo_equipos = 3 if de_grupo else 8
     played_values = sorted(
         int(row.get("played", 0) or 0)
         for row in table.values()
@@ -10990,15 +11177,28 @@ def _table_quality_snapshot(
         median_played = float(played_values[middle])
     else:
         median_played = (played_values[middle - 1] + played_values[middle]) / 2.0
-    home_played = int((table.get(home_team) or {}).get("played", 0) or 0)
-    away_played = int((table.get(away_team) or {}).get("played", 0) or 0)
+
+
+    def _jugados(equipo: str) -> int:
+        # El nombre del partido y el de la tabla vienen de fuentes distintas:
+        # "Borussia Dortmund" / "Dortmund", "PSG" / "Paris Saint-Germain". Con
+        # el nombre exacto salian 0 jugados con el puesto a la vista (J24).
+        fila = table.get(equipo) or (
+            _espn_fila_de(table, [equipo, _canonical_team_name(equipo)], _similitud_espn) if equipo else {}
+        )
+        return int(fila.get("played", 0) or 0)
+
+    home_played = _jugados(home_team)
+    away_played = _jugados(away_team)
     minimum_expected = max(1, int(median_played) - 2)
     valid = bool(
-        len(table) >= 8
+        len(table) >= minimo_equipos
         and home_played >= minimum_expected
         and away_played >= minimum_expected
     )
-    reliability = _table_reliability(table, league_key=league_key)
+    reliability = (
+        _fiabilidad_de_grupo(table) if de_grupo else _table_reliability(table, league_key=league_key)
+    )
     return {
         "valid": valid,
         "teams": len(table),
@@ -12038,6 +12238,10 @@ def _relegation_context(league_key: str, table_snapshot: dict, team_name: str) -
             "reason": reliability.get("reason", ""),
         }
     start_position = LEAGUE_RELEGATION_START.get(league_key)
+    if not start_position:
+        # Sin saber donde empieza el descenso, la distancia salia 0 y todos los
+        # equipos de la liga quedaban con urgencia "high" (la MLS ni desciende).
+        return {"available": False, "reason": "linea de descenso no configurada para esta liga"}
     ordered = sorted(table_snapshot.values(), key=lambda item: item.get("position", 999))
     drop_row = next((row for row in ordered if row.get("position") == start_position), {})
     safe_row = next((row for row in ordered if row.get("position") == max(1, (start_position or 1) - 1)), {})
@@ -12071,6 +12275,20 @@ def _ordered_table_rows(table_snapshot: dict) -> list[dict]:
 # de ida y vuelta salian 22, y en diciembre se leia "final de temporada".
 LEAGUE_TOTAL_ROUNDS = {
     "soccer_spl": 38,
+    # Diez equipos a cuatro vueltas.
+    "soccer_scotland_championship": 36,
+    "soccer_league_of_ireland": 36,
+    # 22 de fase regular y 10 mas partidas en dos grupos de seis.
+    "soccer_denmark_superliga": 32,
+    # 22 y luego 10 (grupo de arriba) o 5 (grupo de abajo).
+    "soccer_finland_veikkausliiga": 32,
+    # Conferencias de 15, pero tambien se juega contra la otra.
+    "soccer_usa_mls": 34,
+    # Fase liga: cada equipo juega contra seis u ocho rivales, no contra todos.
+    "soccer_uefa_champs_league": 8,
+    "soccer_uefa_europa_league": 8,
+    "soccer_uefa_europa_conference_league": 6,
+    "soccer_uefa_womens_champions_league": 6,
 }
 
 
@@ -12100,6 +12318,35 @@ def _expected_league_teams(league_key: str, table_snapshot: dict | None = None) 
 
 def _matchday_count_label(count: float) -> str:
     return f"{count:g} jornada" + ("s" if count != 1 else "")
+
+
+def _fiabilidad_de_grupo(filas: dict) -> dict:
+    """Regimen de muestra de un grupo de tres o cuatro selecciones.
+
+    Los minimos de una liga (4 y 10 jornadas) no se alcanzan nunca en un grupo
+    de tres a seis partidos. Con dos jugados el puesto es un hecho; objetivos de
+    tabla unica no hay en ningun caso: lo que se juega cada uno lo dice
+    `group_phase`.
+    """
+    jugados = sorted(int(_safe_int(f.get("played"), 0) or 0) for f in (filas or {}).values())
+    puntos = [int(_safe_int(f.get("points"), 0) or 0) for f in (filas or {}).values()]
+    mediana = float(jugados[len(jugados) // 2]) if jugados else 0.0
+    utiles = mediana >= 2
+    return {
+        "regime": "early_sample" if utiles else "preseason",
+        "positions_usable": utiles,
+        "objectives_usable": False,
+        "teams_ranked": len(jugados),
+        "expected_teams": len(jugados),
+        "median_played": mediana,
+        "min_played": jugados[0] if jugados else 0,
+        "points_spread": (max(puntos) - min(puntos)) if puntos else 0,
+        "reason": (
+            "fase de grupos: el puesto es el del grupo"
+            if utiles
+            else f"arranque de la fase de grupos: {_matchday_count_label(mediana)}"
+        ),
+    }
 
 
 def _table_reliability(
@@ -12156,7 +12403,13 @@ def _table_reliability(
             f"jornada partida: solo {len(rows)} de {expected} equipos figuran en la tabla"
         )
         return base
-    if median_played < TABLE_MIN_PLAYED_FOR_POSITIONS:
+    minimo_para_puestos = min(
+        TABLE_MIN_PLAYED_FOR_POSITIONS,
+        LEAGUE_MIN_PLAYED_FOR_POSITIONS.get(
+            _canonical_league_key(league_key), TABLE_MIN_PLAYED_FOR_POSITIONS
+        ),
+    )
+    if median_played < minimo_para_puestos:
         base["reason"] = (
             f"arranque de temporada: {_matchday_count_label(median_played)} disputada"
             + ("s" if median_played != 1 else "")
@@ -13946,10 +14199,20 @@ def _fixture_competition_label(fixture: dict) -> str:
 
 # Competiciones que se juegan por grupos: el puesto que vale es el del grupo, y
 # sale de la clasificacion de ESPN.
-COMPETICIONES_POR_GRUPOS = {
-    "soccer_uefa_nations_league": "uefa.nations",
-    "soccer_fifa_world_cup_qualifiers_europe": "fifa.worldq.uefa",
-    "soccer_uefa_euro_qualification": "uefa.euroq",
+COMPETICIONES_POR_GRUPOS = dict(SLUG_POR_COMPETICION_DE_GRUPOS)
+_ESPN_SLUGS_TORNEOS = _ESPN_SLUGS_TORNEOS_M + _ESPN_SLUGS_TORNEOS_F
+_COMPETICION_POR_SLUG_DE_GRUPOS = {slug: clave for clave, slug in COMPETICIONES_POR_GRUPOS.items()}
+# Torneos de verano: grupos a una vuelta. Jugados los tres partidos, el grupo se
+# acabo y lo que viene es eliminatoria. Tambien descarta la tabla de la edicion
+# anterior, que ESPN sigue sirviendo hasta que empieza la nueva.
+COMPETICIONES_DE_GRUPOS_A_UNA_VUELTA = {
+    "soccer_fifa_world_cup",
+    "soccer_conmebol_copa_america",
+    "soccer_uefa_european_championship",
+    "soccer_fifa_olympics",
+    "soccer_fifa_womens_world_cup",
+    "soccer_uefa_womens_euro",
+    "soccer_fifa_womens_olympics",
 }
 
 # Nombre de competicion tal como lo escriben las fuentes -> clave del worker.
@@ -13995,6 +14258,14 @@ _NOMBRE_CORTO_COMPETICION = {
     "soccer_spain_copa_del_rey": "Copa del Rey",
     "soccer_spain_copa_de_la_reina": "Copa de la Reina",
     "soccer_uefa_womens_champions_league": "Champions femenina",
+    "soccer_fifa_world_cup": "Mundial",
+    "soccer_conmebol_copa_america": "Copa América",
+    "soccer_uefa_european_championship": "Eurocopa",
+    "soccer_fifa_olympics": "Juegos Olímpicos",
+    "soccer_fifa_womens_world_cup": "Mundial femenino",
+    "soccer_uefa_womens_euro": "Eurocopa femenina",
+    "soccer_fifa_womens_olympics": "Juegos Olímpicos femeninos",
+    "soccer_uefa_womens_nations_league": "Nations League femenina",
 }
 
 # De donde vienen los partidos sin campo de liga: solo de las filas de la
@@ -14108,6 +14379,10 @@ def _fila_de_grupo(grupos: dict, nombres: list[str]) -> dict:
         alias = _ALIAS_SELECCION_ESPN.get(_normalize_team_name(n), "")
         if alias and alias not in ampliados:
             ampliados.append(alias)
+    if any(str(n).endswith(" U23") for n in grupos or {}):
+        # Los Juegos masculinos son sub-23 y ESPN lo escribe en el nombre; el
+        # comparador toma "U23" por un filial y no los emparejaba.
+        ampliados += [f"{n} U23" for n in list(ampliados)]
     return _espn_fila_de(grupos, ampliados, _similitud_espn) if grupos and ampliados else {}
 
 
@@ -14404,6 +14679,11 @@ def _tabla_de_grupo_del_partido(match: dict, liga: str, grupos_por_slug: dict | 
         if fila:
             filas[clave_lado] = fila
     mismo_grupo = len(filas) == 2 and filas["home"].get("group") == filas["away"].get("group")
+    if mismo_grupo and liga in COMPETICIONES_DE_GRUPOS_A_UNA_VUELTA:
+        jugados_por = [int(_safe_int(f.get("played"), 0) or 0) for f in filas.values()]
+        tamano = int(_safe_int(filas["home"].get("group_size"), 0) or 0)
+        if max(jugados_por) >= tamano - 1 or max(jugados_por) == 0:
+            mismo_grupo = False
     nombre = _NOMBRE_CORTO_COMPETICION.get(liga) or _league_display_name(liga)
     _fase_de_grupos_del_partido(match, liga, grupos if mismo_grupo else {}, filas if mismo_grupo else {})
     for clave_lado in ("home", "away"):
@@ -14442,20 +14722,17 @@ def _tabla_de_grupo_del_partido(match: dict, liga: str, grupos_por_slug: dict | 
         f"puestos del grupo {g.get('group')} de la {nombre} "
         f"({g.get('group_size')} selecciones, clasificacion de ESPN), no de una tabla unica"
     )
-    calidad = historia.get("table_quality") if isinstance(historia.get("table_quality"), dict) else {}
-    calidad = dict(calidad)
-    jugados = sorted(int(f.get("played") or 0) for f in grupos.values() if f.get("group") == g.get("group"))
-    calidad.update(
-        {
-            "teams": g.get("group_size"),
-            "scope": "group",
-            "group": g.get("group"),
-            "median_played": float(jugados[len(jugados) // 2]) if jugados else calidad.get("median_played"),
-            "home_played": filas["home"].get("played"),
-            "away_played": filas["away"].get("played"),
-            "source": "espn-standings",
-        }
+    del_grupo = {n: f for n, f in grupos.items() if f.get("group") == g.get("group")}
+    jugados = sorted(int(f.get("played") or 0) for f in del_grupo.values())
+    # Entera, no a trozos: se cambiaban las cuentas y se quedaba el "valid:
+    # false, muestra de tabla incompleta" de la tabla unica de 54 selecciones.
+    calidad = _table_quality_snapshot(
+        del_grupo, str(filas["home"].get("team") or ""), str(filas["away"].get("team") or ""), liga
     )
+    calidad.update({"scope": "group", "group": g.get("group"), "source": "espn-standings"})
+    if jugados and jugados[-1] > 0:
+        calidad["teams"] = g.get("group_size")
+        calidad["median_played"] = float(jugados[len(jugados) // 2])
     historia["table_quality"] = calidad
     competicion = match.get("competition_context")
     fiabilidad = competicion.get("table_reliability") if isinstance(competicion, dict) else None
@@ -14463,15 +14740,15 @@ def _tabla_de_grupo_del_partido(match: dict, liga: str, grupos_por_slug: dict | 
         # Las cuentas de muestra, del grupo: con las 54 juntas, la Liga D (4
         # partidos) hacia saltar "hay equipos con un partido menos".
         fiabilidad.update(
-            {
-                "scope": "group",
-                "group": g.get("group"),
-                "teams_ranked": len(jugados),
-                "expected_teams": g.get("group_size"),
-                "median_played": float(jugados[len(jugados) // 2]),
-                "min_played": jugados[0],
-            }
+            {**_fiabilidad_de_grupo(del_grupo), "scope": "group", "group": g.get("group"), "source": "espn-standings"}
         )
+        previa = competicion.get("season_preview")
+        if isinstance(previa, dict) and previa.get("guidance") and fiabilidad.get("positions_usable"):
+            # Decia "Sin clasificacion util" con el puesto del grupo al lado.
+            competicion["season_preview"] = {
+                **previa,
+                "guidance": "Fase de grupos: el puesto y los puntos son los del grupo, con pocos partidos jugados.",
+            }
     return f"grupo {g.get('group')}"
 
 
@@ -16111,7 +16388,8 @@ def _quitar_tablas_de_otra_liga(match: dict) -> int:
     bien.
     """
     liga = _canonical_league_key(match.get("league") or "")
-    if not liga or liga in NON_DOMESTIC_LEAGUE_KEYS:
+    if not liga or liga in NON_DOMESTIC_LEAGUE_KEYS or liga == "soccer_spain_copa_del_rey":
+        # En la Copa cada equipo trae la tabla de su liga, y esta bien.
         return 0
     historia = match.get("history_context") or {}
     quitadas = 0
@@ -16144,6 +16422,39 @@ _PAIS_ESPN_A_CODIGO = {
     **{nombre.lower(): codigo for nombre, codigo, *_ in SELECCIONES_UEFA},
     "spain": "ES", "czechia": "CZ", "turkiye": "TR", "türkiye": "TR",
     "united kingdom": "GB", "northern ireland": "GB", "ireland": "IE",
+}
+
+
+# Clubes que ESPN escribe de una forma que no se parece a la del boleto: en
+# espanol, con siglas o con letras (ø) que se pierden al normalizar.
+_ALIAS_CLUB_ESPN = {
+    # J8 y J9: "Andorra CF" (como lo resuelve TheSportsDB) no encontraba al FC
+    # Andorra. "andorra" a secas no se toca: puede ser la seleccion.
+    "andorra cf": "FC Andorra",
+    "copenhague": "F.C. København",
+    "copenhagen": "F.C. København",
+    "fc copenhagen": "F.C. København",
+    "brondby": "Brøndby IF",
+    "brondby if": "Brøndby IF",
+    "aarhus": "AGF",
+    "aarhus gf": "AGF",
+    "agf aarhus": "AGF",
+    "nordsjaelland": "FC Nordsjælland",
+    "fc nordsjaelland": "FC Nordsjælland",
+    "sonderjyske": "Sønderjyske Fodbold",
+    "amberes": "Antwerp",
+    "malinas": "KV Mechelen",
+    "cercle brujas": "Cercle Brugge KSV",
+    "cercle brugge": "Cercle Brugge KSV",
+    "st lieja": "Standard Liege",
+    "atl mineiro": "Atlético-MG",
+    "atletico mineiro": "Atlético-MG",
+    "ny red bulls": "Red Bull New York",
+    "new york red bulls": "Red Bull New York",
+    "los angeles fc": "LAFC",
+    "austria wien": "Austria Vienna",
+    "austria viena": "Austria Vienna",
+    "fk austria wien": "Austria Vienna",
 }
 
 
@@ -16184,7 +16495,7 @@ def _espn_clasificacion(slug: str) -> dict:
     except Exception as exc:
         print(f"[espn] clasificacion {slug}: {exc}")
         return dict(_cache_get(EXTERNAL_FEEDS_CACHE, clave) or {})
-    tabla = _espn_parse_clasificacion(data if isinstance(data, dict) else {})
+    tabla = _espn_parse_clasificacion(data if isinstance(data, dict) else {}, slug)
     if tabla:
         _cache_set(EXTERNAL_FEEDS_CACHE, clave, tabla)
     return tabla
@@ -16304,7 +16615,12 @@ def _nombres_del_lado(match: dict, lado: str) -> list[str]:
         match.get(lado) or "",
         bloque.get("resolved_name") or "",
     ]
-    return [n for n in dict.fromkeys(str(n).strip() for n in nombres) if n]
+    nombres = [n for n in dict.fromkeys(str(n).strip() for n in nombres) if n]
+    for n in list(nombres):
+        alias = _ALIAS_CLUB_ESPN.get(_normalize_team_name(_strip_gender_suffix(n)), "")
+        if alias and alias not in nombres:
+            nombres.append(alias)
+    return nombres
 
 
 # Sedes cuya ciudad viene mal en ESPN. El Nuevo Mirandilla (JP Financial
@@ -16368,6 +16684,16 @@ def _aplicar_evento_espn(
         match["league_name"] = evento.get("league_name") or "UEFA Nations League"
         match["league_source"] = "espn-fixture"
         cambios.append("competicion tomada del calendario: UEFA Nations League")
+    elif selecciones and evento.get("slug") in _ESPN_SLUGS_TORNEOS:
+        # Un torneo de verano llega de TheSportsDB como "World Cup" (la ficha de
+        # cualquier seleccion) o sin liga: manda el calendario donde esta.
+        clave = _COMPETICION_POR_SLUG_DE_GRUPOS[evento["slug"]]
+        if liga != clave:
+            match["league_feed_original"] = match.get("league", "")
+            match["league"] = clave
+            match["league_name"] = _league_display_name(clave)
+            match["league_source"] = "espn-fixture"
+            cambios.append(f"competicion tomada del calendario: {match['league_name']}")
     # Meteo en la ciudad de la sede. Si no se puede, la que hubiera se queda,
     # marcada como aproximada si era la de la capital de una seleccion.
     ciudad_nueva = str(evento.get("city") or "").strip()
@@ -16492,7 +16818,12 @@ def _descanso_con_espn(match: dict, evento: dict) -> list[str]:
 
 
 def _rehacer_objetivos_con_espn(
-    match: dict, tabla: dict, liga: str, fiabilidad: dict, nombres_espn: dict | None
+    match: dict,
+    tabla: dict,
+    liga: str,
+    fiabilidad: dict,
+    nombres_espn: dict | None,
+    tabla_visitante: dict | None = None,
 ) -> None:
     """Objetivos, duelo directo y etiqueta, con la misma tabla que el regimen.
 
@@ -16517,6 +16848,20 @@ def _rehacer_objetivos_con_espn(
             _parse_iso_datetime(match.get("kickoff", "")),
             fiabilidad.get("expected_teams"),
         )
+        if tabla_visitante is not None:
+            # MLS, Este contra Oeste: cada uno pelea en su tabla, asi que no hay
+            # duelo directo ni una linea comun.
+            nuevo["away_objective"] = _team_objective_context(
+                liga,
+                tabla_visitante,
+                nombres_espn["away"],
+                _parse_iso_datetime(match.get("kickoff", "")),
+                fiabilidad.get("expected_teams"),
+            )
+            nuevo["direct_rivalry"] = {"is_direct_rivalry": False, "direct_rivalry_index": 0}
+            nuevo["competitive_stakes_label"] = _competitive_stakes_label(
+                nuevo["home_objective"], nuevo["away_objective"], nuevo["direct_rivalry"]
+            )
         for clave in ("home_objective", "away_objective", "direct_rivalry", "competitive_stakes_label"):
             competicion[clave] = nuevo[clave]
         # Con tabla util ya no toca apoyarse en la temporada pasada.
@@ -16549,7 +16894,14 @@ def _rehacer_objetivos_con_espn(
 
 
 def _recalcular_regimen_con_espn(
-    match: dict, tabla: dict, liga: str, nombres_espn: dict | None = None
+    match: dict,
+    tabla: dict,
+    liga: str,
+    nombres_espn: dict | None = None,
+    *,
+    tabla_visitante: dict | None = None,
+    siempre: bool = False,
+    fuente: str = "espn-standings",
 ) -> list[str]:
     """Si ESPN lleva mas jornadas que la tabla con la que se decidio el regimen,
     el regimen se recalcula con la de ESPN.
@@ -16557,13 +16909,20 @@ def _recalcular_regimen_con_espn(
     Liga F, J11: TheSportsDB decia 2 jornadas y ESPN 5. El contexto ocultaba
     posiciones y decia "arranque, 2 jornadas disputadas" mientras la forma del
     mismo partido decia "ultimos 5: 15 pts".
+
+    Con `siempre` manda la nueva aunque no lleve mas jornadas: en las copas UEFA
+    la tabla propia mezcla las previas y cuenta partidos que no son de la fase
+    liga (J24: 80 equipos en la Champions).
     """
     competicion = match.setdefault("competition_context", {})
     anterior = competicion.get("table_reliability") if isinstance(competicion.get("table_reliability"), dict) else {}
     nueva = _table_reliability(tabla, liga)
-    if float(nueva.get("median_played") or 0) <= float(anterior.get("median_played") or 0):
+    if siempre:
+        if anterior.get("source") == fuente and anterior.get("median_played") == nueva.get("median_played"):
+            return []
+    elif float(nueva.get("median_played") or 0) <= float(anterior.get("median_played") or 0):
         return []
-    nueva["source"] = "espn-standings"
+    nueva["source"] = fuente
     competicion["table_reliability"] = nueva
     historia = match.get("history_context") or {}
     fila_local = ((historia.get("home") or {}).get("table") or {}) if isinstance(historia, dict) else {}
@@ -16579,10 +16938,17 @@ def _recalcular_regimen_con_espn(
         preview["regime"] = nueva.get("regime", preview.get("regime"))
         preview["reason"] = nueva.get("reason", "")
         preview["matchdays_played"] = nueva.get("median_played", 0)
-    _rehacer_objetivos_con_espn(match, tabla, liga, nueva, nombres_espn)
+        if nueva.get("positions_usable") and preview.get("guidance"):
+            # Decia "Sin clasificacion util" con la clasificacion al lado.
+            preview["guidance"] = (
+                "Muestra corta: el puesto es un hecho, las distancias en puntos todavia no. "
+                "Apoyate tambien en cuotas, forma, bajas y factor campo."
+            )
+    _rehacer_objetivos_con_espn(match, tabla, liga, nueva, nombres_espn, tabla_visitante)
     return [
         f"regimen de tabla {anterior.get('regime') or '-'} ({anterior.get('median_played', '-')} jornadas) -> "
-        f"{nueva.get('regime')} ({nueva.get('median_played')} jornadas, ESPN)"
+        f"{nueva.get('regime')} ({nueva.get('median_played')} jornadas, "
+        f"{'ESPN' if fuente == 'espn-standings' else fuente})"
     ]
 
 
@@ -16600,7 +16966,7 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
         return []
     liga = _canonical_league_key(match.get("league") or "")
     mediana = _espn_mediana_jugados(tabla)
-    parcheados, desfasados, nombres_espn = [], [], {}
+    parcheados, desfasados, nombres_espn, filas_espn = [], [], {}, {}
     for lado, clave in (("local", "home"), ("visitante", "away")):
         bloque = historia.get(clave)
         if not isinstance(bloque, dict):
@@ -16613,6 +16979,7 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
                 desfasados.append(clave)
             continue
         nombres_espn[clave] = fila["team"]
+        filas_espn[clave] = fila
         if jugados is not None and fila["played"] < jugados:
             continue
         nueva = dict(fila)
@@ -16630,10 +16997,17 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
         bloque["table"] = nueva
         if _refrescar_forma_con_espn(bloque, nueva, slug, _parse_iso_datetime(match.get("kickoff", ""))):
             parcheados.append(f"{clave} racha rehecha con {bloque['recent_all'].get('matches')} partidos")
+    # En la MLS cada equipo compite en su conferencia; en el resto son la misma.
+    tabla_local = _espn_tabla_del_equipo(tabla, filas_espn.get("home") or filas_espn.get("away") or {})
+    tabla_visitante = _espn_tabla_del_equipo(tabla, filas_espn.get("away") or filas_espn.get("home") or {})
     if len(nombres_espn) == 2:
-        calidad = _table_quality_snapshot(tabla, nombres_espn["home"], nombres_espn["away"], liga)
+        calidad = _table_quality_snapshot(
+            {**tabla_local, **tabla_visitante}, nombres_espn["home"], nombres_espn["away"], liga
+        )
         if isinstance(calidad, dict) and calidad:
             calidad["source"] = "espn-standings"
+            if "teams" in calidad:
+                calidad["teams"] = len(tabla_local)
             historia["table_quality"] = calidad
     historia["table_freshness"] = {
         "source": "espn-standings",
@@ -16644,7 +17018,13 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
         "stale_sides": desfasados,
     }
     try:
-        regimen = _recalcular_regimen_con_espn(match, tabla, liga, nombres_espn)
+        regimen = _recalcular_regimen_con_espn(
+            match,
+            tabla_local,
+            liga,
+            nombres_espn,
+            tabla_visitante=tabla_visitante if tabla_visitante.keys() != tabla_local.keys() else None,
+        )
     except Exception as exc:
         regimen = []
         print(f"[espn] regimen {match.get('local','')} - {match.get('visitante','')}: {exc}")
@@ -17260,14 +17640,6 @@ def _fase_liga_uefa_con_espn(match: dict, slug: str, ahora: datetime | None = No
     cambios = [f"fase liga: jornada {bloque['matchday']} ({bloque['matchdays_played']} disputadas)"]
     competicion = match.setdefault("competition_context", {})
     competicion["european_matchday"] = bloque
-    fase = competicion.get("season_context_phase") if isinstance(competicion.get("season_context_phase"), dict) else {}
-    competicion["season_context_phase"] = {
-        **fase,
-        "played": bloque["matchdays_played"],
-        "total_rounds": _ce.jornadas_fase_liga(liga),
-        "progress": round(bloque["matchdays_played"] / _ce.jornadas_fase_liga(liga), 3),
-        "source": "espn-standings",
-    }
     ev = match.setdefault("structured_context", {}).setdefault("event_context", {})
     if str(ev.get("round") or "") != str(bloque["matchday"]):
         ev["round_provider"] = ev.get("round", "")
@@ -17296,10 +17668,25 @@ def _fase_liga_uefa_con_espn(match: dict, slug: str, ahora: datetime | None = No
             bloque_lado["streak"] = {**(bloque_lado.get("streak") or {}), "sequence": forma.get("form", "")}
             bloque_lado["form_source"] = "espn-schedule-all"
             cambios.append(f"forma {clave}: {forma.get('form', '')} ({forma.get('points')} pts)")
+    # La calidad se calculo con la tabla propia, que cuenta las previas (80
+    # equipos en la Champions) y busca por el nombre de otra fuente: salia
+    # "muestra de tabla incompleta" con los dos puestos delante (J13, J19, J24).
+    calidad = _table_quality_snapshot(tabla, str(fila_l.get("team") or ""), str(fila_v.get("team") or ""), liga)
+    calidad["source"] = "espn-standings"
+    calidad["scope"] = "uefa_league_phase"
+    historia["table_quality"] = calidad
     try:
-        cambios.extend(_recalcular_regimen_con_espn(match, tabla, liga))
+        cambios.extend(_recalcular_regimen_con_espn(match, tabla, liga, siempre=True))
     except Exception as exc:
         print(f"[espn] regimen {match.get('local','')} - {match.get('visitante','')}: {exc}")
+    fase = competicion.get("season_context_phase") if isinstance(competicion.get("season_context_phase"), dict) else {}
+    competicion["season_context_phase"] = {
+        **fase,
+        "played": bloque["matchdays_played"],
+        "total_rounds": _ce.jornadas_fase_liga(liga),
+        "progress": round(bloque["matchdays_played"] / _ce.jornadas_fase_liga(liga), 3),
+        "source": "espn-standings",
+    }
     return cambios
 
 
@@ -17443,6 +17830,307 @@ def _sanear_partido(match: dict) -> list[str]:
     return cambios
 
 
+def _corregir_competicion_femenina(match: dict) -> str:
+    """Pone la Champions femenina en un cruce que iba con la etiqueta de Liga F.
+
+    J22 (18-19/11/2026): los ocho cruces de Champions femenina (Real Madrid -
+    Inter, Barcelona - Servette, Chelsea - PSG...) llegaron como Liga F, con el
+    Madrid 4o y el Barcelona 1o de la liga. Todo cruce femenino sin liga caia
+    ahi porque se suponia que en la quiniela no entraba otra competicion.
+
+    Manda el calendario de ESPN. Si el cruce no aparece, vale la tabla: los dos
+    equipos en la fase liga y no los dos en la Liga F.
+    """
+    if not ESPN_ENABLED or _categoria_del_partido(match) != "female" or _es_partido_de_selecciones(match):
+        return ""
+    liga = _canonical_league_key(match.get("league") or "")
+    if liga and liga != "league_unresolved" and not liga.startswith("sportsdb_"):
+        return ""
+    kickoff = _parse_iso_datetime(match.get("kickoff", ""))
+    if kickoff is None:
+        return ""
+    # Solo los nombres del boleto: el resuelto puede ser ya el de otro club.
+    nombres = {}
+    for lado in ("local", "visitante"):
+        base = [_nombre_para_el_proveedor(match, lado), match.get(f"{lado}_lae"), match.get(lado)]
+        nombres[lado] = _nombres_del_lado({lado: next((b for b in base if b), "")}, lado)
+        for extra in base:
+            for n in (str(extra or "").strip(), _sin_marca_femenina(str(extra or ""))):
+                if n and n not in nombres[lado]:
+                    nombres[lado].append(n)
+    es_champions = False
+    for dia in _espn_fechas(kickoff):
+        eventos = _espn_eventos_del_dia(ESPN_SLUG_CHAMPIONS_F, dia)
+        if any(
+            _espn_elegir_partido(eventos, l, v, kickoff, _similitud_espn)
+            for l in nombres["local"]
+            for v in nombres["visitante"]
+        ):
+            es_champions = True
+            break
+    if not es_champions:
+        def _los_dos(slug: str) -> bool:
+            tabla = _espn_clasificacion(slug)
+            return all(_espn_fila_de(tabla, nombres[lado], _similitud_espn) for lado in ("local", "visitante"))
+
+        es_champions = _los_dos(ESPN_SLUG_CHAMPIONS_F) and not _los_dos(ESPN_SLUG_LIGA_F)
+    if not es_champions:
+        return ""
+    match["league_feed_original"] = match.get("league", "")
+    match["league"] = "soccer_uefa_womens_champions_league"
+    match["league_name"] = _league_display_name(match["league"])
+    match["league_id"] = ""
+    match["league_source"] = "espn-fixture"
+    match["dynamic_league"] = False
+    historia = match.get("history_context")
+    if isinstance(historia, dict):
+        historia["league"] = match["league_name"]
+        # Los puestos que hubiera eran los de la Liga F.
+        for clave in ("home", "away"):
+            if isinstance(historia.get(clave), dict):
+                historia[clave]["table"] = {}
+    competicion = match.get("competition_context")
+    if isinstance(competicion, dict):
+        # Y tambien los objetivos ("defiende el titulo").
+        for clave in ("home_objective", "away_objective"):
+            competicion[clave] = {}
+        for clave in ("home_relegation", "away_relegation"):
+            competicion[clave] = {"available": False, "reason": "competicion europea"}
+        competicion["direct_rivalry"] = {"is_direct_rivalry": False, "direct_rivalry_index": 0}
+        competicion["table_reliability"] = {}
+    return "competicion: Champions femenina, no Liga F"
+
+
+PRIMERA_RFEF_TTL_SECONDS = 6 * 3600
+# Si la Wikipedia no responde, vale la copia de hasta una semana.
+PRIMERA_RFEF_TTL_MAXIMA = 7 * 86400
+
+
+def _primera_rfef_grupos(ahora: datetime) -> dict:
+    dia = ahora.date()
+    clave = f"primera-rfef:v1:{_rfef.titulo(dia)}"
+    cached = _cache_get(EXTERNAL_FEEDS_CACHE, clave, PRIMERA_RFEF_TTL_SECONDS)
+    if cached is not None:
+        return dict(cached)
+    try:
+        data = _request_json(_rfef.API_URL, params=_rfef.parametros(dia), timeout=20)
+        grupos, descartes = _rfef.grupos(_rfef.texto_de_respuesta(data), dia)
+    except Exception as exc:
+        print(f"[primera-rfef] {exc}")
+        grupos, descartes = {}, []
+    for motivo in descartes:
+        print(f"[primera-rfef] tabla descartada, {motivo}")
+    vieja = dict(_cache_get(EXTERNAL_FEEDS_CACHE, clave, PRIMERA_RFEF_TTL_MAXIMA) or {})
+    # Un grupo que hoy no cuadra (a medio editar) no borra el bueno de ayer.
+    grupos = {**vieja, **grupos}
+    if grupos:
+        _cache_set(EXTERNAL_FEEDS_CACHE, clave, grupos)
+    return grupos
+
+
+# Como los abrevia Loterias. "R.UNION" se parecia mas a Unionistas.
+_ALIAS_PRIMERA_RFEF = {
+    "r ferrol": "Racing Ferrol",
+    "racing de ferrol": "Racing Ferrol",
+    "r union": "Real Unión",
+    "at madrileno": "Atlético Madrileño",
+    "ath bilbao b": "Bilbao Athletic",
+}
+
+
+def _fila_primera_rfef(grupos: dict, profesionales: dict, match: dict, lado: str) -> dict:
+    """La fila del equipo del boleto en Primera RFEF, o {}.
+
+    "RAYO" se parece al Rayo Majadahonda y "ATH.CLUB" al Bilbao Athletic: solo
+    vale si no encaja igual o mejor con un equipo de Primera o Segunda.
+    """
+    # El nombre resuelto no: puede ser el de otro club (el Sant Andreu salia 12o
+    # de LaLiga).
+    crudos = [match.get(f"{lado}_lae"), match.get(lado)]
+    nombres = [n for n in dict.fromkeys(str(x or "").strip() for x in crudos) if n]
+    nombres += [c for c in (_canonical_team_name(n) for n in nombres) if c and c not in nombres]
+    if not nombres:
+        return {}
+    for n in list(nombres):
+        alias = _ALIAS_PRIMERA_RFEF.get(_normalize_team_name(n), "")
+        if alias and alias not in nombres:
+            nombres.append(alias)
+
+    def _parecido(*candidatos: str) -> float:
+        return max((_similitud_espn(n, c) for n in nombres for c in candidatos if c), default=0.0)
+
+    notas = sorted(
+        ((_parecido(f["team"], f.get("full_name", "")), f) for filas in grupos.values() for f in filas.values()),
+        key=lambda par: -par[0],
+    )
+    if len(notas) < 2 or notas[0][0] < 0.85 or notas[0][0] - notas[1][0] < 0.05:
+        return {}
+    if max((_parecido(n) for n in profesionales), default=0.0) >= notas[0][0]:
+        return {}
+    return dict(notas[0][1])
+
+
+def _aplicar_primera_rfef(match: dict, ahora: datetime | None = None) -> list[str]:
+    """Clasificacion de los equipos de Primera RFEF.
+
+    - Los dos del mismo grupo: es un partido de esa liga (parones de
+      selecciones) y lleva su tabla como cualquier otra.
+    - Uno solo, contra uno de Primera o Segunda: es la Copa. Los puestos son de
+      ligas distintas y no se comparan; van escritos con su categoria.
+    """
+    if not isinstance(match, dict) or not ESPN_ENABLED:
+        return []
+    ahora = ahora or datetime.now(timezone.utc)
+    kickoff = _parse_iso_datetime(match.get("kickoff", ""))
+    if kickoff is None or not (ahora - timedelta(hours=3) <= kickoff <= ahora + timedelta(days=12)):
+        return []
+    if _categoria_del_partido(match) == "female" or _es_partido_de_selecciones(match):
+        return []
+    liga = _canonical_league_key(match.get("league") or "")
+    if liga and liga not in {
+        "league_unresolved", _rfef.LIGA, "soccer_spain_copa_del_rey",
+        "soccer_spain_la_liga", "soccer_spain_segunda_division",
+    } and not liga.startswith("sportsdb_"):
+        return []
+    primera, segunda = _espn_clasificacion("esp.1"), _espn_clasificacion("esp.2")
+    if not primera or not segunda:
+        return []  # sin ellas no se puede descartar que sea un equipo de Primera
+    if liga in {"soccer_spain_la_liga", "soccer_spain_segunda_division"} and all(
+        _espn_fila_de({**primera, **segunda}, _nombres_del_lado({lado: match.get(lado)}, lado), _similitud_espn)
+        for lado in ("local", "visitante")
+    ):
+        return []
+    grupos = _primera_rfef_grupos(ahora)
+    if not grupos:
+        return []
+    profesionales = {**primera, **segunda}
+    filas = {
+        clave: _fila_primera_rfef(grupos, profesionales, match, lado)
+        for lado, clave in (("local", "home"), ("visitante", "away"))
+    }
+    if filas["home"] and filas["away"] and filas["home"]["group"] == filas["away"]["group"]:
+        return _partido_de_primera_rfef(match, grupos[filas["home"]["group"]], filas)
+    if bool(filas["home"]) != bool(filas["away"]):
+        return _copa_con_primera_rfef(match, filas, primera, segunda)
+    return []
+
+
+def _partido_de_primera_rfef(match: dict, tabla: dict, filas: dict) -> list[str]:
+    match["league"] = _rfef.LIGA
+    match["league_name"] = _rfef.NOMBRE
+    match["league_source"] = _rfef.FUENTE
+    match["dynamic_league"] = False
+    historia = match.setdefault("history_context", {})
+    historia["league"] = _rfef.NOMBRE
+    historia["gender"] = historia.get("gender") or "male"
+    for lado, clave in (("local", "home"), ("visitante", "away")):
+        bloque = historia.get(clave) if isinstance(historia.get(clave), dict) else {}
+        fila = filas[clave]
+        bloque["table"] = {
+            **fila,
+            "team": match.get(lado) or fila["team"],
+            "position_label": f"{_rfef.NOMBRE}, {fila['position']}º grupo {fila['group']}",
+        }
+        bloque["league_key"] = _rfef.LIGA
+        historia[clave] = bloque
+    calidad = _table_quality_snapshot(tabla, filas["home"]["team"], filas["away"]["team"], _rfef.LIGA)
+    calidad.update({"source": _rfef.FUENTE, "group": filas["home"]["group"]})
+    historia["table_quality"] = calidad
+    historia["table_freshness"] = {
+        "source": _rfef.FUENTE,
+        "checked_at": _now_iso(),
+        "updated": filas["home"].get("updated", ""),
+        "league_median_played": _espn_mediana_jugados(tabla),
+        "refreshed": [],
+        "stale_sides": [],
+    }
+    regimen = _recalcular_regimen_con_espn(
+        match,
+        tabla,
+        _rfef.LIGA,
+        {"home": filas["home"]["team"], "away": filas["away"]["team"]},
+        siempre=True,
+        fuente=_rfef.FUENTE,
+    )
+    if match.get("focus_ai_briefing"):
+        match["focus_ai_briefing"] = _focus_match_ai_briefing(match)
+    return [
+        f"tabla de Primera RFEF, grupo {filas['home']['group']}: "
+        f"{filas['home']['position']}o - {filas['away']['position']}o"
+    ] + regimen
+
+
+def _copa_con_primera_rfef(match: dict, filas: dict, primera: dict, segunda: dict) -> list[str]:
+    clave_rfef = "home" if filas["home"] else "away"
+    clave_otro = "away" if clave_rfef == "home" else "home"
+    lado_rfef, lado_otro = (
+        ("local", "visitante") if clave_rfef == "home" else ("visitante", "local")
+    )
+    fila = filas[clave_rfef]
+    fila_otro, division = {}, ""
+    for tabla, nombre in ((primera, "Primera División"), (segunda, "Segunda División")):
+        fila_otro = _espn_fila_de(tabla, _nombres_del_lado({lado_otro: match.get(lado_otro)}, lado_otro), _similitud_espn)
+        if fila_otro:
+            division = nombre
+            break
+    if not fila_otro:
+        return []
+    anterior = match.get("league", "")
+    match["league_feed_original"] = anterior
+    match["league"] = "soccer_spain_copa_del_rey"
+    match["league_name"] = "Copa del Rey"
+    match["league_id"] = ""
+    match["league_source"] = "equipos-de-categorias-distintas"
+    match["dynamic_league"] = False
+    texto = (
+        f"Copa del Rey, eliminatoria entre categorias distintas: {match.get(lado_rfef) or fila['team']} es "
+        f"{fila['position']}º del grupo {fila['group']} de Primera RFEF ({fila['points']} pts en {fila['played']} "
+        f"partidos) y {match.get(lado_otro) or fila_otro['team']} es {fila_otro['position']}º de {division} "
+        f"({fila_otro['points']} pts en {fila_otro['played']}). Los puestos no se comparan entre si"
+    )
+    historia = match.setdefault("history_context", {})
+    historia["league"] = "Copa del Rey"
+    historia["gender"] = historia.get("gender") or "male"
+    bloque = historia.get(clave_rfef) if isinstance(historia.get(clave_rfef), dict) else {}
+    if (bloque.get("table") or {}).get("position") or _canonical_league_key(bloque.get("league_key")) in {
+        "soccer_spain_la_liga", "soccer_spain_segunda_division",
+    }:
+        # Era la ficha de otro club de LaLiga que se le parecia por el nombre.
+        bloque = {"resolved_name": match.get(lado_rfef) or fila["team"]}
+    # Aparte y no en "table": ahi se leeria como un puesto de la misma tabla.
+    bloque["table"] = {}
+    bloque["own_league_table"] = fila
+    historia[clave_rfef] = bloque
+    historia["table_caveat"] = texto
+    historia["table_quality"] = {
+        "valid": False,
+        "reason": "eliminatoria de Copa: cada equipo es de una liga distinta",
+        "sample_regime": "normal",
+        "positions_usable": False,
+        "objectives_usable": False,
+    }
+    competicion = match.setdefault("competition_context", {})
+    for clave in ("home_objective", "away_objective"):
+        competicion[clave] = {}
+    for clave in ("home_relegation", "away_relegation"):
+        competicion[clave] = {"available": False, "reason": "eliminatoria de Copa"}
+    competicion["direct_rivalry"] = {"is_direct_rivalry": False, "direct_rivalry_index": 0}
+    competicion["competitive_stakes_label"] = texto
+    if isinstance(competicion.get("season_preview"), dict):
+        competicion["season_preview"]["active"] = False
+    senales = match.setdefault("match_signals", {})
+    analitica = match.setdefault("analytics_context", {})
+    for clave in (
+        "home_must_win_index", "away_must_win_index", "home_must_not_lose_index",
+        "away_must_not_lose_index", "direct_rivalry_index",
+    ):
+        senales[clave] = analitica[clave] = 0
+    senales["competitive_stakes_label"] = texto
+    if match.get("focus_ai_briefing"):
+        match["focus_ai_briefing"] = _focus_match_ai_briefing(match)
+    return [f"Copa del Rey (antes {anterior or '-'}): {fila['team']}, {fila['position']}o de Primera RFEF"]
+
+
 def _aplicar_fuentes_espn(match: dict, ahora: datetime | None = None) -> list[str]:
     """Contrasta un partido que aun no se ha jugado con el calendario y la tabla de ESPN."""
     if not isinstance(match, dict):
@@ -17460,10 +18148,21 @@ def _aplicar_fuentes_espn(match: dict, ahora: datetime | None = None) -> list[st
     liga = _canonical_league_key(match.get("league") or "")
     selecciones = _es_partido_de_selecciones(match)
     femenino = _categoria_del_partido(match) == "female"
-    slugs = _espn_slugs_para_partido(liga, femenino=femenino, selecciones=selecciones)
+    cambios: list[str] = []
+    if femenino and not selecciones:
+        try:
+            corregida = _corregir_competicion_femenina(match)
+        except Exception as exc:  # contraste: nunca tumba el partido
+            corregida = ""
+            print(f"[espn] competicion {match.get('local','')} - {match.get('visitante','')}: {exc}")
+        if corregida:
+            cambios.append(corregida)
+            liga = _canonical_league_key(match.get("league") or "")
+    slugs = _espn_slugs_para_partido(
+        liga, femenino=femenino, selecciones=selecciones, mes=kickoff_dt.month
+    )
     if not slugs:
         return []
-    cambios: list[str] = []
     evento = {}
     for slug in slugs:
         local = _nombres_del_lado(match, "local")
@@ -19015,6 +19714,12 @@ def _bootstrap_quiniela_placeholder(
             match["league_name"] = "Liga no resuelta"
             match["dynamic_league"] = True
             match["league_source"] = "quiniela-placeholder"
+    if categoria == "female":
+        try:
+            if _corregir_competicion_femenina(match):
+                league_key = match["league"]
+        except Exception as exc:  # contraste: nunca tumba el partido
+            print(f"[espn] competicion {home_team} - {away_team}: {exc}")
     if league_key not in histories:
         histories[league_key] = fetch_league_history(league_key)
     league_history = histories.get(league_key, [])
@@ -20018,6 +20723,13 @@ def build_snapshot(raw_matches: list) -> dict:
             except Exception as exc:  # un filtro de titulares no tumba el ciclo
                 print(f"[mercado] {match.get('local','')} - {match.get('visitante','')}: {exc}")
             if ESPN_ENABLED:
+                try:
+                    cambios_rfef = _aplicar_primera_rfef(match)
+                except Exception as exc:  # una liga menos no tumba el ciclo
+                    cambios_rfef = []
+                    print(f"[primera-rfef] {match.get('local','')} - {match.get('visitante','')}: {exc}")
+                if cambios_rfef:
+                    print(f"[primera-rfef] {match.get('local','')} - {match.get('visitante','')}: " + "; ".join(cambios_rfef))
                 try:
                     cambios_espn = _aplicar_fuentes_espn(match)
                 except Exception as exc:  # una fuente de contraste no puede tumbar el ciclo

@@ -44,29 +44,87 @@ ESPN_SLUG_POR_LIGA = {
     # La escocesa no tenia clasificacion: TheSportsDB la da vacia y la IA leia
     # "arranque de temporada" en diciembre (J32, 22/12/2026).
     "soccer_spl": "sco.1",
+    # El resto de ligas que han salido en la quiniela desde 2019 y se quedaban
+    # igual que la escocesa: sin tabla (o con la vacia de TheSportsDB).
+    "soccer_scotland_championship": "sco.2",
+    "soccer_belgium_first_div": "bel.1",
+    "soccer_italy_serie_b": "ita.2",
+    "soccer_sweden_allsvenskan": "swe.1",
+    "soccer_norway_eliteserien": "nor.1",
+    "soccer_denmark_superliga": "den.1",
+    "soccer_usa_mls": "usa.1",
+    "soccer_brazil_campeonato": "bra.1",
+    # ESPN las tiene dadas de alta, pero vacias mientras no hay temporada.
+    "soccer_finland_veikkausliiga": "fin.1",
+    "soccer_league_of_ireland": "irl.1",
+    # Copa: el calendario (sede, hora, descanso); no tiene clasificacion.
+    "soccer_spain_copa_del_rey": "esp.copa_del_rey",
     "soccer_uefa_nations_league": "uefa.nations",
     "soccer_uefa_champs_league": "uefa.champions",
     "soccer_uefa_europa_league": "uefa.europa",
     "soccer_uefa_europa_conference_league": "uefa.europa.conf",
+    "soccer_uefa_womens_champions_league": "uefa.wchampions",
 }
-# Fase liga de las copas UEFA de clubes: tabla unica de 36 en ESPN.
-SLUGS_FASE_LIGA_UEFA = {"uefa.champions", "uefa.europa", "uefa.europa.conf"}
+# Fase liga de las copas UEFA de clubes: tabla unica en ESPN (36 equipos; 18 en
+# la Champions femenina).
+SLUGS_FASE_LIGA_UEFA = {"uefa.champions", "uefa.europa", "uefa.europa.conf", "uefa.wchampions"}
 ESPN_SLUG_LIGA_F = "esp.w.1"
+ESPN_SLUG_CHAMPIONS_F = "uefa.wchampions"
 # Ligas cuya clasificacion se puede contrastar con la de ESPN.
-SLUGS_CON_CLASIFICACION = {"esp.1", "esp.2", "esp.w.1", "eng.1", "eng.2", "ita.1", "ger.1", "fra.1", "por.1", "ned.1", "sco.1"}
+SLUGS_CON_CLASIFICACION = {
+    "esp.1", "esp.2", "esp.w.1", "eng.1", "eng.2", "ita.1", "ger.1", "fra.1", "por.1", "ned.1", "sco.1",
+    "sco.2", "bel.1", "ita.2", "swe.1", "nor.1", "den.1", "usa.1", "bra.1", "fin.1", "irl.1",
+}
+# Dos tablas de verdad (Este y Oeste): el puesto es el de la conferencia.
+SLUGS_CON_CONFERENCIAS = {"usa.1"}
+# Tras la fase regular se parten en grupo de arriba y de abajo; el puesto es
+# correlativo (el 1o del grupo de abajo es 7o).
+SLUGS_QUE_SE_PARTEN = {"den.1", "fin.1"}
 # Un partido de selecciones europeas en una ventana FIFA: se prueba en este orden.
 SLUGS_SELECCIONES = ("uefa.nations", "fifa.worldq.uefa", "uefa.euroq", "fifa.friendly")
+SLUGS_SELECCIONES_F = ("uefa.w.nations", "fifa.wworldq.uefa", "fifa.friendly.w")
+# Torneos de verano. Solo se preguntan de junio a agosto (cada slug son hasta
+# quince consultas de calendario) o si el partido ya viene con esa liga.
+SLUGS_TORNEOS = ("fifa.world", "conmebol.america", "uefa.euro", "fifa.olympics")
+SLUGS_TORNEOS_F = ("fifa.wwc", "uefa.weuro", "fifa.w.olympics")
+MESES_DE_TORNEO = {6, 7, 8}
+# Clave de liga del worker -> competicion de selecciones que se juega por grupos.
+SLUG_POR_COMPETICION_DE_GRUPOS = {
+    "soccer_uefa_nations_league": "uefa.nations",
+    "soccer_fifa_world_cup_qualifiers_europe": "fifa.worldq.uefa",
+    "soccer_uefa_euro_qualification": "uefa.euroq",
+    "soccer_fifa_world_cup": "fifa.world",
+    "soccer_conmebol_copa_america": "conmebol.america",
+    "soccer_uefa_european_championship": "uefa.euro",
+    "soccer_fifa_olympics": "fifa.olympics",
+    "soccer_fifa_womens_world_cup": "fifa.wwc",
+    "soccer_uefa_womens_euro": "uefa.weuro",
+    "soccer_fifa_womens_olympics": "fifa.w.olympics",
+    "soccer_uefa_womens_nations_league": "uefa.w.nations",
+}
 
 Similitud = Callable[[str, str], float]
 
 
-def slugs_para_partido(league_key: str, *, femenino: bool, selecciones: bool) -> list[str]:
+def slugs_para_partido(
+    league_key: str, *, femenino: bool, selecciones: bool, mes: int | None = None
+) -> list[str]:
     if selecciones:
-        propia = ESPN_SLUG_POR_LIGA.get(league_key or "")
-        orden = [propia] if propia in SLUGS_SELECCIONES else []
-        return orden + [s for s in SLUGS_SELECCIONES if s not in orden]
+        # Las selecciones femeninas tienen sus competiciones: con las de los
+        # hombres se elegia el partido masculino entre los mismos paises.
+        de_siempre, torneos = (
+            (SLUGS_SELECCIONES_F, SLUGS_TORNEOS_F) if femenino else (SLUGS_SELECCIONES, SLUGS_TORNEOS)
+        )
+        propia = SLUG_POR_COMPETICION_DE_GRUPOS.get(league_key or "")
+        orden = [propia] if propia in de_siempre + torneos else []
+        if mes in MESES_DE_TORNEO:
+            orden += [s for s in torneos if s not in orden]
+        return orden + [s for s in de_siempre if s not in orden]
     if femenino:
-        # Solo Liga F: en la quiniela no entra otra liga femenina.
+        # Liga F, salvo que el partido ya este identificado como de Champions
+        # (J22: ocho cruces de Champions femenina iban con la tabla de Liga F).
+        if ESPN_SLUG_POR_LIGA.get(league_key or "") == ESPN_SLUG_CHAMPIONS_F:
+            return [ESPN_SLUG_CHAMPIONS_F]
         return [ESPN_SLUG_LIGA_F]
     slug = ESPN_SLUG_POR_LIGA.get(league_key or "")
     return [slug] if slug else []
@@ -309,6 +367,50 @@ def clasificacion_por_grupos(payload: dict) -> dict:
             fila["group_size"] = len(filas)
             tabla[nombre] = fila
     return tabla
+
+
+def clasificacion_de_slug(payload: dict, slug: str) -> dict:
+    """La clasificacion de una liga, tambien si ESPN la da en dos bloques.
+
+    - MLS: cada fila lleva su conferencia y el puesto es el de la conferencia.
+    - Ligas que se parten (Dinamarca): se unen, con el puesto correlativo.
+    - El resto, tabla unica; con varios grupos no se adivina nada.
+    """
+    grupos = (payload or {}).get("children") or [] if isinstance(payload, dict) else []
+    if len(grupos) < 2 or slug not in SLUGS_CON_CONFERENCIAS | SLUGS_QUE_SE_PARTEN:
+        return clasificacion(payload)
+    tabla = clasificacion_por_grupos(payload)
+    if not tabla:
+        return {}
+    for fila in tabla.values():
+        fila["scope"] = "domestic"
+        grupo, tamano = fila.pop("group"), fila.pop("group_size")
+        fila.pop("group_name", None)
+        fila["_bloque"] = grupo
+        if slug in SLUGS_CON_CONFERENCIAS:
+            fila["conference"], fila["conference_size"] = grupo, tamano
+    if slug in SLUGS_QUE_SE_PARTEN:
+        # El grupo de arriba es el que tiene al lider de la liga.
+        lider: dict[str, int] = {}
+        for fila in tabla.values():
+            lider[fila["_bloque"]] = max(lider.get(fila["_bloque"], 0), fila["points"])
+        desplazamiento = 0
+        for bloque in sorted(lider, key=lambda b: -lider[b]):
+            filas = [f for f in tabla.values() if f["_bloque"] == bloque]
+            for fila in filas:
+                fila["position"] += desplazamiento
+            desplazamiento += len(filas)
+    for fila in tabla.values():
+        fila.pop("_bloque", None)
+    return tabla
+
+
+def tabla_del_equipo(tabla: dict, fila: dict) -> dict:
+    """La parte de la tabla en la que compite ese equipo: su conferencia, o toda."""
+    conferencia = (fila or {}).get("conference")
+    if not conferencia:
+        return tabla
+    return {n: f for n, f in tabla.items() if f.get("conference") == conferencia}
 
 
 def fila_de(tabla: dict, nombres: Iterable[str], similitud: Similitud, *, umbral: float = 0.85) -> dict:

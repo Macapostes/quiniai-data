@@ -366,7 +366,7 @@ class SlugsTests(unittest.TestCase):
         self.assertEqual(fe.slugs_para_partido("soccer_spain_segunda_division", femenino=False, selecciones=False), ["esp.2"])
         self.assertEqual(fe.slugs_para_partido("sportsdb_5106", femenino=True, selecciones=False), ["esp.w.1"])
         self.assertEqual(fe.slugs_para_partido("", femenino=False, selecciones=True)[0], "uefa.nations")
-        self.assertEqual(fe.slugs_para_partido("soccer_norway_eliteserien", femenino=False, selecciones=False), [])
+        self.assertEqual(fe.slugs_para_partido("soccer_ukraine_premier_league", femenino=False, selecciones=False), [])
 
 
 if __name__ == "__main__":

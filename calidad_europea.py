@@ -24,19 +24,26 @@ COPAS_UEFA_CLUBES = (
     "soccer_uefa_champs_league",
     "soccer_uefa_europa_league",
     "soccer_uefa_europa_conference_league",
+    "soccer_uefa_womens_champions_league",
 )
 NOMBRE_COPA_UEFA = {
     "soccer_uefa_champs_league": "UEFA Champions League",
     "soccer_uefa_europa_league": "UEFA Europa League",
     "soccer_uefa_europa_conference_league": "UEFA Conference League",
+    "soccer_uefa_womens_champions_league": "UEFA Women's Champions League",
 }
 # Fase liga 2024+: 36 equipos. Champions y Europa League 8 jornadas; la
-# Conference League solo 6 (UEFA, formato 2024-27).
+# Conference League solo 6 (UEFA, formato 2024-27). La Champions femenina, desde
+# 2025-26: 18 equipos y 6 jornadas.
 JORNADAS_FASE_LIGA = 8
-JORNADAS_POR_COPA = {"soccer_uefa_europa_conference_league": 6}
+JORNADAS_POR_COPA = {
+    "soccer_uefa_europa_conference_league": 6,
+    "soccer_uefa_womens_champions_league": 6,
+}
 FORMATO_FASE_LIGA = "36 equipos, 8 jornadas: 1-8 octavos, 9-24 play-off, 25-36 eliminados"
 FORMATO_POR_COPA = {
     "soccer_uefa_europa_conference_league": "36 equipos, 6 jornadas: 1-8 octavos, 9-24 play-off, 25-36 eliminados",
+    "soccer_uefa_womens_champions_league": "18 equipos, 6 jornadas: 1-4 cuartos, 5-12 play-off, 13-18 eliminados",
 }
 
 
