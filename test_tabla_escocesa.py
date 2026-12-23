@@ -96,6 +96,63 @@ class TablaEscocesa(unittest.TestCase):
         self.assertEqual(w._league_total_rounds({}, 12), 22)
 
 
+class TablaDeDosTemporadas(unittest.TestCase):
+    """J32, ciclo del 23/12 a las 06:29 UTC: el Dundee, 14o con 37 jugados.
+
+    La tabla de respaldo sale de los resultados del ultimo ano. Como llevaba mas
+    partidos que ESPN se daba por mas reciente y no se cambiaba nunca.
+    """
+
+    MEZCLADA = {
+        "team": "Dundee FC", "played": 37, "points": 41, "goals_for": 57,
+        "goals_against": 73, "goal_diff": -16, "position": 14,
+    }
+
+    def _dundee(self, **cambios) -> dict:
+        partido = copy.deepcopy(next(p for p in DATOS["partidos"] if p["local"] == "DUNDEE"))
+        partido["history_context"]["home"]["table"] = {**self.MEZCLADA, **cambios}
+        return partido
+
+    def test_37_jugados_con_la_liga_en_19_deja_paso_a_espn(self):
+        m, _ = _refrescar(self._dundee())
+        fila = m["history_context"]["home"]["table"]
+        self.assertEqual((fila["position"], fila["played"], fila["points"]), (9, 19, 20))
+        self.assertEqual((fila["source"], fila["espn_team"]), ("espn-standings", "Dundee"))
+
+    def test_el_dundee_united_sigue_siendo_el_dundee_united(self):
+        partido = copy.deepcopy(next(p for p in DATOS["partidos"] if p["local"] == "FALKIRK"))
+        partido["history_context"]["away"]["table"] = {**self.MEZCLADA, "team": "Dundee United"}
+        m, _ = _refrescar(partido)
+        fila = m["history_context"]["away"]["table"]
+        self.assertEqual((fila["espn_team"], fila["position"]), ("Dundee United", 5))
+
+    def test_un_puesto_mayor_que_la_liga_no_vale_aunque_cuadren_los_jugados(self):
+        m, _ = _refrescar(self._dundee(played=20))
+        self.assertEqual(m["history_context"]["home"]["table"]["position"], 9)
+
+    def test_sin_fila_de_espn_se_quita_el_puesto_imposible(self):
+        with mock.patch.object(w, "_espn_fila_de", return_value={}):
+            m, _ = _refrescar(self._dundee())
+        self.assertIsNone(m["history_context"]["home"]["table"]["position"])
+        self.assertIn("home", m["history_context"]["table_freshness"]["stale_sides"])
+
+    def test_una_tabla_propia_con_un_partido_mas_se_respeta(self):
+        """ESPN puede ir una jornada por detras: para eso esta la guarda."""
+        m, _ = _refrescar(self._dundee(played=20, points=23, position=6))
+        fila = m["history_context"]["home"]["table"]
+        self.assertEqual((fila["played"], fila["points"], fila["position"]), (20, 23, 6))
+
+    def test_los_objetivos_se_rehacen_aunque_la_liga_no_haya_avanzado(self):
+        """El Dundee salia sin objetivo: el regimen ya estaba en 18.5 jornadas."""
+        partido = self._dundee()
+        partido["competition_context"] = {
+            "table_reliability": w._table_reliability(TABLA, "soccer_spl"),
+            "home_objective": {}, "away_objective": {}, "competitive_stakes_label": "",
+        }
+        m, _ = _refrescar(partido)
+        self.assertTrue(m["competition_context"]["home_objective"].get("objective_key"))
+
+
 def _pasada_espn(partido: dict, tabla: dict = TABLA) -> dict:
     """La pasada completa de ESPN, sin red, dias antes del partido."""
     m = copy.deepcopy(partido)
