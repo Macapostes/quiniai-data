@@ -16952,11 +16952,26 @@ def _recalcular_regimen_con_espn(
     ]
 
 
+def _fila_imposible_esta_temporada(actual: dict, equipos: int, mediana: int | None) -> bool:
+    """La fila propia no puede ser de la clasificacion de esta temporada.
+
+    J32 (23/12/2026), Dundee: la tabla de respaldo sale de los resultados del
+    ultimo ano y mezclaba dos temporadas: 14o de una liga de 12, con 37 jugados
+    cuando la liga llevaba 19. Dos partidos sobre la mediana es el margen de los
+    aplazados.
+    """
+    puesto = _safe_int(actual.get("position"), None)
+    if puesto is not None and equipos and puesto > equipos:
+        return True
+    jugados = _safe_int(actual.get("played"), None)
+    return jugados is not None and mediana is not None and jugados > mediana + 2
+
+
 def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
     """Pone al dia la clasificacion de los dos equipos con la de ESPN.
 
     Solo sube: si ESPN lleva menos partidos que la tabla propia, se queda la
-    propia. Si un equipo no se encuentra en ESPN y la liga va claramente por
+    propia, salvo que sea imposible en esta temporada. Si un equipo no se encuentra en ESPN y la liga va claramente por
     delante de su fila, se marca como desfasado para que nadie lo lea como
     dato fresco.
     """
@@ -16967,6 +16982,7 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
     liga = _canonical_league_key(match.get("league") or "")
     mediana = _espn_mediana_jugados(tabla)
     parcheados, desfasados, nombres_espn, filas_espn = [], [], {}, {}
+    imposibles = []
     for lado, clave in (("local", "home"), ("visitante", "away")):
         bloque = historia.get(clave)
         if not isinstance(bloque, dict):
@@ -16974,13 +16990,24 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
         actual = bloque.get("table") if isinstance(bloque.get("table"), dict) else {}
         fila = _espn_fila_de(tabla, _nombres_del_lado(match, lado), _similitud_espn)
         jugados = _safe_int(actual.get("played"), None)
+        imposible = _fila_imposible_esta_temporada(
+            actual, len(_espn_tabla_del_equipo(tabla, fila)), mediana
+        )
+        if imposible:
+            imposibles.append(clave)
         if not fila:
-            if jugados is not None and mediana is not None and jugados < mediana - 1:
+            if imposible:
+                # Sin fila de ESPN que poner, mejor sin puesto que con ese.
+                bloque["table"] = {
+                    **actual, "position": None, "position_omitted": "tabla de respaldo de mas de una temporada",
+                }
+                desfasados.append(clave)
+            elif jugados is not None and mediana is not None and jugados < mediana - 1:
                 desfasados.append(clave)
             continue
         nombres_espn[clave] = fila["team"]
         filas_espn[clave] = fila
-        if jugados is not None and fila["played"] < jugados:
+        if jugados is not None and fila["played"] < jugados and not imposible:
             continue
         nueva = dict(fila)
         nueva["espn_team"] = fila["team"]
@@ -17024,6 +17051,9 @@ def _refrescar_tabla_con_espn(match: dict, slug: str) -> list[str]:
             liga,
             nombres_espn,
             tabla_visitante=tabla_visitante if tabla_visitante.keys() != tabla_local.keys() else None,
+            # Los objetivos salieron de esa fila (o vacios), aunque la liga no
+            # haya jugado nada desde entonces.
+            siempre=bool(imposibles),
         )
     except Exception as exc:
         regimen = []
