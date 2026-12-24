@@ -34,6 +34,7 @@ import filtros_feed
 import noticias_actualidad
 from sportsdb_cliente import ClienteSportsDB, SportsDBCircuitoAbierto, SportsDBError
 from selecciones_uefa import SELECCIONES_UEFA
+from clubes_estadios import CLUBES, PAISES as PAISES_DE_CLUBES
 import calidad_europea as _ce
 import primera_rfef as _rfef
 from fuentes_espn import (
@@ -419,6 +420,24 @@ LEAGUE_COUNTRY_HINTS = {
     "soccer_uefa_european_championship": "",
     "soccer_conmebol_copa_america": "",
     "soccer_international_friendlies": "",
+}
+
+# Pais de cada liga SOLO para situar a sus equipos en el mapa. No se junta con
+# LEAGUE_COUNTRY_HINTS porque aquella filtra tambien las fichas de TheSportsDB,
+# y alli los clubes escoceses figuran como "Scotland", no "England".
+PAIS_DE_LA_LIGA = {
+    **{liga: pais for liga, pais in LEAGUE_COUNTRY_HINTS.items() if pais},
+    "soccer_spl": "GB",
+    "soccer_scotland_championship": "GB",
+    "soccer_spain_copa_del_rey": "ES",
+    "sportsdb_5106": "ES",
+    "soccer_france_ligue_one": "FR",
+    "soccer_italy_serie_a": "IT",
+    "soccer_germany_bundesliga": "DE",
+    "soccer_netherlands_eredivisie": "NL",
+    "soccer_portugal_primeira_liga": "PT",
+    "soccer_ukraine_premier_league": "UA",
+    "soccer_turkey_super_league": "TR",
 }
 
 LEAGUE_KEY_ALIASES = {
@@ -6693,7 +6712,7 @@ COUNTRY_BOUNDING_BOXES = {
 # Distancia maxima creible dentro de un pais, para un partido de liga
 # domestica. Generosa a proposito: solo tiene que cazar lo imposible.
 COUNTRY_MAX_DOMESTIC_TRIP_KM = {
-    "ES": 2200,   # peninsula <-> Canarias ronda los 1.800 km
+    "ES": 2400,   # Girona <-> Las Palmas son 2.250 km
     "PT": 1600,   # continente <-> Azores
     "GB": 1100,
     "IE": 600,
@@ -6712,8 +6731,36 @@ COUNTRY_MAX_DOMESTIC_TRIP_KM = {
     "CZ": 600,
     "GR": 1200,
     "TR": 1800,
+    "US": 4900,   # MLS: Miami <-> Vancouver son 4.500 km
+    "BR": 4000,
 }
 DEFAULT_MAX_DOMESTIC_TRIP_KM = 3000
+
+# Dentro de un pais grande una liga puede ser mucho mas pequena: Celtic -
+# Motherwell a 531 km cabe en el Reino Unido, pero no en Escocia.
+LEAGUE_MAX_TRIP_KM = {
+    "soccer_spl": 350,                    # Dingwall <-> Ayr ronda los 260 km
+    "soccer_scotland_championship": 350,
+    "soccer_epl": 650,
+    "soccer_efl_champ": 650,              # Plymouth <-> Sunderland son 560 km
+}
+# Sin nadie de las islas, el tope es el de la peninsula. Baleares cabe en el:
+# Palma <-> A Coruna son 1.000 km.
+MAINLAND_MAX_TRIP_KM = {"ES": 1150, "PT": 600}
+ISLAS_LEJANAS_AL_OESTE_DE = {"ES": -13.0, "PT": -14.0}
+
+
+def _tope_de_viaje(league_key: str, country: str, *perfiles: dict) -> float:
+    """Kilometros maximos creibles entre dos equipos de la misma liga nacional."""
+    liga = _canonical_league_key(league_key)
+    if liga in LEAGUE_MAX_TRIP_KM:
+        return LEAGUE_MAX_TRIP_KM[liga]
+    if country in MAINLAND_MAX_TRIP_KM:
+        frontera = ISLAS_LEJANAS_AL_OESTE_DE[country]
+        longitudes = [_safe_float((p or {}).get("longitude")) for p in perfiles]
+        if all(lon is not None and lon > frontera for lon in longitudes):
+            return MAINLAND_MAX_TRIP_KM[country]
+    return COUNTRY_MAX_DOMESTIC_TRIP_KM.get(country, DEFAULT_MAX_DOMESTIC_TRIP_KM)
 
 
 def _coordinates_match_country(latitude, longitude, country_code) -> bool | None:
@@ -6961,6 +7008,30 @@ def _strip_gender_suffix(team_name: str) -> str:
     ).strip()
 
 
+_SIGLAS_DE_CLUB_RE = re.compile(r"^(?:fc|cf|cd|ud|sd|ad|as|kaa|ce) | (?:fc|f c|cf|c f|cd|ud|sd|ad|bc|sc)$")
+# "Andorra" puede ser la seleccion y "Paris FC" no es el PSG.
+_NOMBRES_SIN_SIGLAS_AMBIGUOS = {"andorra", "paris", "sporting", "racing", "union", "real", "inter", "nacional"}
+
+# Los clubes de clubes_estadios.py mandan sobre el proveedor, el callejero y la
+# cache, igual que las selecciones. Si un nombre ya es de una seleccion no se toca.
+for _liga, _filas in CLUBES.items():
+    for _nombre, _codigo, _ciudad, _huso, _lat, _lon, _alias in _filas:
+        _sitio = {
+            "query": _ciudad,
+            "city": _ciudad,
+            "country": PAISES_DE_CLUBES[_codigo],
+            "country_code": _codigo,
+            "timezone": _huso,
+            "latitude": _lat,
+            "longitude": _lon,
+            "force": True,
+        }
+        for _a in (_nombre, *_alias):
+            for _clave in {_normalize_team_name(_a), _normalize_team_name(_canonical_team_name(_a))}:
+                if _clave and not TEAM_LOCATION_OVERRIDES.get(_clave, {}).get("force"):
+                    TEAM_LOCATION_OVERRIDES[_clave] = _sitio
+
+
 def _team_location_override(team_name: str) -> dict:
     raw = str(team_name or "").strip()
     without_gender = _strip_gender_suffix(raw)
@@ -6974,6 +7045,16 @@ def _team_location_override(team_name: str) -> dict:
         ):
             if key and key not in keys:
                 keys.append(key)
+            de_espn = _normalize_team_name(_ALIAS_CLUB_ESPN.get(key, ""))
+            if de_espn and de_espn not in keys:
+                keys.append(de_espn)
+            # "Girona FC", "Burgos CF", "Falkirk F.C.": las siglas del club no
+            # cambian donde juega. Solo se quitan del final o del principio, y
+            # nunca si lo que queda es un nombre que comparten varios.
+            sin_siglas = _SIGLAS_DE_CLUB_RE.sub("", key).strip()
+            if sin_siglas and sin_siglas != key and sin_siglas not in _NOMBRES_SIN_SIGLAS_AMBIGUOS:
+                if sin_siglas not in keys:
+                    keys.append(sin_siglas)
     for key in keys:
         if key in TEAM_LOCATION_OVERRIDES:
             return TEAM_LOCATION_OVERRIDES.get(key, {})
@@ -13870,16 +13951,28 @@ def _build_travel_context(
     )
     home_code = str(home_profile.get("country_code") or "").strip().upper()
     away_code = str(away_profile.get("country_code") or "").strip().upper()
-    international = bool(home_code and away_code and home_code != away_code)
+    # En una liga nacional no hay viajes internacionales. Si los paises no
+    # coinciden es que uno de los dos esta mal situado: antes eso quitaba el
+    # tope justo cuando mas falta hacia (Rangers "en Austria", 1.549 km).
+    league_country = str(PAIS_DE_LA_LIGA.get(_canonical_league_key(league_key)) or "").upper()
+    international = bool(
+        home_code and away_code and home_code != away_code and not league_country
+    )
 
     rejected_reason = ""
-    if distance_km is not None and not international:
-        country = (
-            home_code
-            or away_code
-            or str(LEAGUE_COUNTRY_HINTS.get(_canonical_league_key(league_key)) or "").upper()
+    descolocado = next(
+        (codigo for codigo in (home_code, away_code) if league_country and codigo and codigo != league_country),
+        "",
+    )
+    if distance_km is not None and descolocado:
+        rejected_reason = (
+            f"un equipo de una liga de {league_country} situado en {descolocado}: "
+            "coordenadas no fiables"
         )
-        ceiling = COUNTRY_MAX_DOMESTIC_TRIP_KM.get(country, DEFAULT_MAX_DOMESTIC_TRIP_KM)
+        distance_km = None
+    elif distance_km is not None and not international:
+        country = league_country or home_code or away_code
+        ceiling = _tope_de_viaje(league_key, country, home_profile, away_profile)
         if distance_km > ceiling:
             rejected_reason = (
                 f"{distance_km:g} km es imposible dentro de {country or 'el pais'} "
@@ -13887,11 +13980,18 @@ def _build_travel_context(
             )
             distance_km = None
 
+    pais_de_la_liga = PAISES_DE_CLUBES.get(league_country, "") or league_country_label
+
+    def _pais(perfil: dict, codigo: str) -> str:
+        if league_country and codigo and codigo != league_country:
+            return pais_de_la_liga
+        return perfil.get("country", "") or league_country_label
+
     context = {
         "distance_km": distance_km,
         "distance_bucket": _distance_bucket(distance_km),
-        "home_country": home_profile.get("country", "") or league_country_label,
-        "away_country": away_profile.get("country", "") or league_country_label,
+        "home_country": _pais(home_profile, home_code),
+        "away_country": _pais(away_profile, away_code),
         "international_trip": international,
     }
     if rejected_reason:
@@ -15229,10 +15329,13 @@ def _enrich_quiniela_match(match: dict) -> None:
     else:
         _apply_dynamic_league_metadata(match, sportsdb_event, home_team_api, away_team_api)
 
+    pais_para_situar = league_country_hint or PAIS_DE_LA_LIGA.get(
+        _canonical_league_key(match.get("league", ""))
+    )
     home_profile = _repair_profile_location(
         match["local"],
         (match.get("home_team_context") or {}).get("profile", {}),
-        league_country_hint,
+        pais_para_situar,
         sportsdb_event.get("strCity", ""),
         home_team_api.get("strLocation", ""),
         home_team_api.get("strStadiumLocation", ""),
@@ -15241,7 +15344,7 @@ def _enrich_quiniela_match(match: dict) -> None:
     away_profile = _repair_profile_location(
         match["visitante"],
         (match.get("away_team_context") or {}).get("profile", {}),
-        league_country_hint,
+        pais_para_situar,
         away_team_api.get("strLocation", ""),
         away_team_api.get("strStadiumLocation", ""),
         away_team_api.get("strStadium", ""),
@@ -15249,7 +15352,7 @@ def _enrich_quiniela_match(match: dict) -> None:
     venue_profile = _repair_profile_location(
         match["local"],
         dict(home_profile),
-        league_country_hint,
+        pais_para_situar,
         sportsdb_event.get("strCity", ""),
         sportsdb_event.get("strVenue", ""),
         home_team_api.get("strStadiumLocation", ""),
@@ -17821,6 +17924,28 @@ def _quitar_noticias_de_otro_club(match: dict) -> int:
     return total
 
 
+def _fatiga_sin_viaje(match: dict) -> None:
+    """Quita del indice de fatiga del visitante los kilometros que se han retirado."""
+    calendario = (match.get("schedule_context") or {}).get("away")
+    analitica = match.get("analytics_context")
+    if not isinstance(calendario, dict) or not isinstance(analitica, dict):
+        return
+    if not analitica.get("away_fatigue_index"):
+        return
+    indice = _fatigue_index(
+        _safe_int(calendario.get("days_since_last_match"), None),
+        _safe_int(calendario.get("matches_last_14_days"), 0) or 0,
+        None,
+    )
+    analitica["away_fatigue_index"] = indice
+    if "fatigue_index" in calendario:
+        calendario["fatigue_index"] = indice
+    senales = match.get("match_signals")
+    if isinstance(senales, dict) and "away_fatigue_index" in senales:
+        senales["away_fatigue_index"] = indice.get("score")
+        senales["travel_burden_away"] = "unknown"
+
+
 def _sanear_partido(match: dict) -> list[str]:
     """Ultimas barreras de calidad (arbitro, viaje y meteo) sobre lo ya guardado."""
     cambios: list[str] = []
@@ -17847,6 +17972,7 @@ def _sanear_partido(match: dict) -> list[str]:
             viaje["distance_rejected_reason"] = motivo
             if match.get("travel_km") is not None:
                 match["travel_km"] = None
+            _fatiga_sin_viaje(match)
             cambios.append(f"viaje retirado: {motivo}")
     meteo = match.get("weather_context")
     kickoff_dt = _parse_iso_datetime(match.get("kickoff", ""))
@@ -19610,12 +19736,12 @@ def _bootstrap_quiniela_placeholder(
     home_profile = _repair_profile_location(
         home_team,
         (home_context or {}).get("profile", {}),
-        _guess_country_hint(home_team, league_country_hint),
+        _guess_country_hint(home_team, league_country_hint or PAIS_DE_LA_LIGA.get(_canonical_league_key(match.get("league", "")))),
     )
     away_profile = _repair_profile_location(
         away_team,
         (away_context or {}).get("profile", {}),
-        _guess_country_hint(away_team, league_country_hint),
+        _guess_country_hint(away_team, league_country_hint or PAIS_DE_LA_LIGA.get(_canonical_league_key(match.get("league", "")))),
     )
     match.setdefault("home_team_context", {})["profile"] = home_profile
     match.setdefault("away_team_context", {})["profile"] = away_profile
