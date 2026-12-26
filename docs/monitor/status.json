@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T19:47:52.675924+00:00",
-  "snapshot_generated_at": "2026-12-25T19:47:48.136560+00:00",
+  "generated_at": "2026-12-26T06:26:56.975202+00:00",
+  "snapshot_generated_at": "2026-12-26T06:26:52.438200+00:00",
   "ok": true,
   "last_error": "",
   "poll_seconds": 7200,
@@ -11,27 +11,27 @@
     "quiniela_jornadas": 4,
     "quiniela_current_jornada": 32,
     "quiniela_latest_available_jornada": 34,
-    "weather_matches": 142,
+    "weather_matches": 143,
     "travel_matches": 142,
     "history_matches": 143,
     "sources_total": 20,
-    "sources_ok": 20,
-    "fresh_headlines": 27,
+    "sources_ok": 14,
+    "fresh_headlines": 8,
     "structured_focus_matches": 60,
     "structured_referees": 10,
     "focus_valid_tables": 15,
-    "focus_rosters_checked": 10,
-    "focus_rosters_checked_partial": 2,
+    "focus_rosters_checked": 9,
+    "focus_rosters_checked_partial": 3,
     "focus_referees_confirmed": 0,
     "focus_season_transition_covered": 13,
-    "focus_season_transition_evidence": 133,
+    "focus_season_transition_evidence": 131,
     "focus_resolved_leagues": 15
   },
   "structured_db_summary": {
     "teams": 130,
-    "matches": 120,
+    "matches": 119,
     "referees": 10,
-    "last_pruned_at": "2026-12-25T19:47:48.126852+00:00"
+    "last_pruned_at": "2026-12-26T06:26:52.428677+00:00"
   },
   "quiniela_integrity": {
     "ok": true,
@@ -39,15 +39,6 @@
     "mismatch_count": 0
   },
   "last_runs": [
-    {
-      "started_at": "2026-12-22T19:09:49.990859+00:00",
-      "finished_at": "2026-12-22T19:39:25.212710+00:00",
-      "ok": true,
-      "duration_seconds": 1775.22,
-      "monitored_matches": 114,
-      "tracked_matches": 60,
-      "current_jornada": 32
-    },
     {
       "started_at": "2026-12-22T19:39:40.049498+00:00",
       "finished_at": "2026-12-22T19:51:47.960772+00:00",
@@ -143,6 +134,15 @@
       "finished_at": "2026-12-25T19:47:52.675042+00:00",
       "ok": true,
       "duration_seconds": 1671.12,
+      "monitored_matches": 143,
+      "tracked_matches": 60,
+      "current_jornada": 32
+    },
+    {
+      "started_at": "2026-12-26T06:00:06.068850+00:00",
+      "finished_at": "2026-12-26T06:26:56.974309+00:00",
+      "ok": true,
+      "duration_seconds": 1610.91,
       "monitored_matches": 143,
       "tracked_matches": 60,
       "current_jornada": 32
@@ -540,7 +540,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 6,
+                "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones; 1 bajas/disponibilidad; 1 señales de ascenso/descenso"
               },
               "away": {
@@ -598,7 +598,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 5,
+                "stale_rumours_dropped": 0,
                 "summary": "2 bajas/disponibilidad"
               },
               "evidence_count": 10,
@@ -613,8 +613,8 @@
           "travel_km": 160.9,
           "weather": {
             "temperature_c": 11.5,
-            "precipitation_probability": 16,
-            "wind_speed_kmh": 27.0
+            "precipitation_probability": 8,
+            "wind_speed_kmh": 28.1
           },
           "referee": {
             "name": "no confirmado",
@@ -661,7 +661,7 @@
               ],
               "count": 2,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 14
+              "source_items_checked": 15
             },
             "away": {
               "team": "Leeds United",
@@ -699,7 +699,7 @@
               "source_items_checked": 6
             }
           },
-          "context_updated_at": "2026-12-25T19:42:28.488786+00:00",
+          "context_updated_at": "2026-12-26T06:22:06.244404+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -721,8 +721,8 @@
               "availability_items": 11,
               "official_items": 0,
               "match_items": 5,
-              "team_items": 27,
-              "season_transition_items": 21,
+              "team_items": 17,
+              "season_transition_items": 10,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
@@ -930,7 +930,7 @@
             "direct_rivalry_index": 84,
             "home_rotation_context": {
               "risk": "low",
-              "score": 8,
+              "score": 0,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -1110,7 +1110,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 4,
+                "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones"
               },
               "away": {
@@ -1187,7 +1187,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 10,
+                "stale_rumours_dropped": 0,
                 "summary": "2 altas/refuerzos confirmados; 1 bajas/disponibilidad"
               },
               "evidence_count": 13,
@@ -1201,9 +1201,9 @@
           },
           "travel_km": 195.4,
           "weather": {
-            "temperature_c": 7.5,
+            "temperature_c": 7.3,
             "precipitation_probability": 100,
-            "wind_speed_kmh": 19.4
+            "wind_speed_kmh": 20.2
           },
           "referee": {
             "name": "no confirmado",
@@ -1230,8 +1230,8 @@
               "team": "Everton",
               "items": [],
               "count": 0,
-              "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 4
+              "verification_status": "not_verified",
+              "source_items_checked": 2
             },
             "away": {
               "team": "Sunderland",
@@ -1248,13 +1248,13 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 5
+              "source_items_checked": 4
             }
           },
-          "context_updated_at": "2026-12-25T19:42:28.537564+00:00",
+          "context_updated_at": "2026-12-26T06:22:06.751760+00:00",
           "data_confidence": {
             "nivel": "alta",
-            "score": 95,
+            "score": 89,
             "resumen": "Confianza alta: análisis apoyado en datos fuertes.",
             "fortalezas": [
               "cuotas reales",
@@ -1265,18 +1265,19 @@
               "calendario próximo"
             ],
             "faltan": [
+              "bajas/convocatorias del otro equipo",
               "arbitro confirmado"
             ],
             "cobertura_cualitativa": {
-              "roster_status": "confirmed_absences",
+              "roster_status": "partial_verification",
               "injury_items": 1,
-              "availability_items": 5,
+              "availability_items": 4,
               "official_items": 0,
-              "match_items": 2,
-              "team_items": 32,
-              "season_transition_items": 27,
-              "verified_teams": 2,
-              "home_roster_status": "sources_checked_no_confirmed_absence",
+              "match_items": 1,
+              "team_items": 17,
+              "season_transition_items": 13,
+              "verified_teams": 1,
+              "home_roster_status": "not_verified",
               "away_roster_status": "confirmed_absences",
               "referee_confirmed": false
             }
@@ -1662,7 +1663,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 7,
+                "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones; 1 posibles salidas; 1 cambios de entrenador"
               },
               "away": {
@@ -1716,9 +1717,9 @@
           },
           "travel_km": 69.4,
           "weather": {
-            "temperature_c": 12.4,
-            "precipitation_probability": 20,
-            "wind_speed_kmh": 24.5
+            "temperature_c": 12.3,
+            "precipitation_probability": 24,
+            "wind_speed_kmh": 28.4
           },
           "referee": {
             "name": "no confirmado",
@@ -1756,7 +1757,7 @@
               "source_items_checked": 3
             }
           },
-          "context_updated_at": "2026-12-25T19:42:28.562378+00:00",
+          "context_updated_at": "2026-12-26T06:22:06.772706+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 92,
@@ -1778,8 +1779,8 @@
               "availability_items": 2,
               "official_items": 0,
               "match_items": 2,
-              "team_items": 18,
-              "season_transition_items": 15,
+              "team_items": 11,
+              "season_transition_items": 8,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -2173,7 +2174,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "2 posibles altas u operaciones; 5 cambios de entrenador; 1 bajas/disponibilidad"
               },
               "away": {
@@ -2193,7 +2194,7 @@
                 "squad_news": [],
                 "morale": [],
                 "all_evidence": [],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "sin contexto de plantilla disponible; no suponer nada",
                 "context_omitted": true
               },
@@ -2208,9 +2209,9 @@
           },
           "travel_km": 119.7,
           "weather": {
-            "temperature_c": 12.1,
+            "temperature_c": 12.5,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 30.2
+            "wind_speed_kmh": 28.8
           },
           "referee": {
             "name": "no confirmado",
@@ -2238,7 +2239,7 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 11
+              "source_items_checked": 10
             },
             "away": {
               "team": "Brentford",
@@ -2255,10 +2256,10 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 6
+              "source_items_checked": 5
             }
           },
-          "context_updated_at": "2026-12-25T19:42:28.622901+00:00",
+          "context_updated_at": "2026-12-26T06:22:06.831190+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -2277,11 +2278,11 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
-              "availability_items": 6,
+              "availability_items": 5,
               "official_items": 0,
-              "match_items": 3,
-              "team_items": 20,
-              "season_transition_items": 10,
+              "match_items": 2,
+              "team_items": 18,
+              "season_transition_items": 8,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "confirmed_absences",
@@ -2625,7 +2626,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 9,
+                "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones"
               },
               "away": {
@@ -2702,7 +2703,7 @@
                     "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 7,
+                "stale_rumours_dropped": 0,
                 "summary": "2 posibles altas u operaciones; 1 señales de vestuario"
               },
               "evidence_count": 8,
@@ -2716,9 +2717,9 @@
           },
           "travel_km": 160.2,
           "weather": {
-            "temperature_c": 12.4,
-            "precipitation_probability": 20,
-            "wind_speed_kmh": 24.5
+            "temperature_c": 12.3,
+            "precipitation_probability": 24,
+            "wind_speed_kmh": 28.4
           },
           "referee": {
             "name": "no confirmado",
@@ -2781,10 +2782,10 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 5
+              "source_items_checked": 4
             }
           },
-          "context_updated_at": "2026-12-25T19:42:28.688081+00:00",
+          "context_updated_at": "2026-12-26T06:22:06.886341+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -2803,11 +2804,11 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 3,
-              "availability_items": 5,
+              "availability_items": 4,
               "official_items": 0,
-              "match_items": 2,
-              "team_items": 31,
-              "season_transition_items": 24,
+              "match_items": 1,
+              "team_items": 16,
+              "season_transition_items": 8,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -3164,7 +3165,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 1,
+                "stale_rumours_dropped": 0,
                 "summary": "3 posibles altas u operaciones; 1 bajas/disponibilidad; 1 noticias de plantilla"
               },
               "away": {
@@ -3218,9 +3219,9 @@
           },
           "travel_km": 179.1,
           "weather": {
-            "temperature_c": 6.9,
+            "temperature_c": 6.8,
             "precipitation_probability": 100,
-            "wind_speed_kmh": 17.6
+            "wind_speed_kmh": 22.7
           },
           "referee": {
             "name": "no confirmado",
@@ -3328,10 +3329,10 @@
               ],
               "count": 8,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 16
+              "source_items_checked": 15
             }
           },
-          "context_updated_at": "2026-12-25T19:42:28.889432+00:00",
+          "context_updated_at": "2026-12-26T06:22:07.085567+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -3350,11 +3351,11 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 8,
-              "availability_items": 17,
+              "availability_items": 16,
               "official_items": 0,
               "match_items": 3,
-              "team_items": 26,
-              "season_transition_items": 7,
+              "team_items": 25,
+              "season_transition_items": 6,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "confirmed_absences",
@@ -3650,7 +3651,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 12,
+                "stale_rumours_dropped": 0,
                 "summary": "2 altas/refuerzos confirmados"
               },
               "away": {
@@ -3835,7 +3836,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 5,
+                "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones; 4 bajas/disponibilidad"
               },
               "evidence_count": 11,
@@ -3850,8 +3851,8 @@
           "travel_km": 174.9,
           "weather": {
             "temperature_c": 5.6,
-            "precipitation_probability": 2,
-            "wind_speed_kmh": 23.0
+            "precipitation_probability": 0,
+            "wind_speed_kmh": 20.9
           },
           "referee": {
             "name": "no confirmado",
@@ -3889,7 +3890,7 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 4
+              "source_items_checked": 5
             },
             "away": {
               "team": "Manchester City",
@@ -3969,10 +3970,10 @@
               ],
               "count": 8,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 21
+              "source_items_checked": 22
             }
           },
-          "context_updated_at": "2026-12-25T19:42:29.071282+00:00",
+          "context_updated_at": "2026-12-26T06:22:07.248701+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -3991,11 +3992,11 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 9,
-              "availability_items": 23,
+              "availability_items": 22,
               "official_items": 0,
-              "match_items": 3,
-              "team_items": 44,
-              "season_transition_items": 28,
+              "match_items": 4,
+              "team_items": 27,
+              "season_transition_items": 11,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
@@ -4206,7 +4207,7 @@
             },
             "away_rotation_context": {
               "risk": "low",
-              "score": 34,
+              "score": 26,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
@@ -4439,7 +4440,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 5,
+                "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones; 3 posibles salidas"
               },
               "evidence_count": 10,
@@ -4453,9 +4454,9 @@
           },
           "travel_km": 137.0,
           "weather": {
-            "temperature_c": 7.5,
+            "temperature_c": 7.9,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 14.0
+            "wind_speed_kmh": 14.4
           },
           "referee": {
             "name": "no confirmado",
@@ -4489,15 +4490,6 @@
               "team": "Chelsea",
               "items": [
                 {
-                  "player_name": "Dário Essugo",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Dário Essugo tiene previsto regresar anticipadamente a Chelsea desde Strasbourg tras una lesión de rodilla - Fútbol Centroamérica",
-                  "source": "Fútbol Centroamérica",
-                  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMVcwRlZWX1prUzlDWmltNDI5YTRQY1Z4N2V3VFY2VDUtNGZMc0FCeEJwU3VLYms0ZUFtb05Ed2drTzRHNXY5TElYUXVoU2RfWWdpMkpTUkZYMWxTRGQtUFA2T2YtRWsyajZoZUZYSnYzN0t5MHM5M0JxQkkzVndxb1pvSTRUTlNOeHdRbUxndG9GbF9IZVpsekRzSFplWG5FOXZURkVhODJjVDhweFVsQVlKVGVzTVdnWm43ZlcyeEE5UjlQY0dHSk81dUw4NXlvV0lFYzR2UV9XdVk?oc=5",
-                  "published_at": "Mon, 21 Dec 2026 23:51:11 GMT"
-                },
-                {
                   "player_name": "Siguen",
                   "verificado": false,
                   "status": "watch",
@@ -4505,6 +4497,15 @@
                   "source": "Récord",
                   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT1EtczFWSHNYSkVUc1J5dVNIV0dSUnVucDd0QjZnaWtObWFJRVdiVTNHZzZmNmlGdDBmWm1sejcxcUNMeVNfUF9SVXljXy04OGIzVU1oVVN2OFQ4RFo5eXNPUm5ObHBiSmJEWUNrdFZGLV9KVTE1Ym5YSk5fOXRYUGJNRDI4WVJyRzQ1OFlsNTBtN2ZraXFSZ1pNaGZ6YzB0VmJTdV84SXA?oc=5",
                   "published_at": "Sun, 20 Dec 2026 21:03:00 GMT"
+                },
+                {
+                  "player_name": "Dário Essugo",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Dário Essugo tiene previsto regresar anticipadamente a Chelsea desde Strasbourg tras una lesión de rodilla - Fútbol Centroamérica",
+                  "source": "Fútbol Centroamérica",
+                  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMVcwRlZWX1prUzlDWmltNDI5YTRQY1Z4N2V3VFY2VDUtNGZMc0FCeEJwU3VLYms0ZUFtb05Ed2drTzRHNXY5TElYUXVoU2RfWWdpMkpTUkZYMWxTRGQtUFA2T2YtRWsyajZoZUZYSnYzN0t5MHM5M0JxQkkzVndxb1pvSTRUTlNOeHdRbUxndG9GbF9IZVpsekRzSFplWG5FOXZURkVhODJjVDhweFVsQVlKVGVzTVdnWm43ZlcyeEE5UjlQY0dHSk81dUw4NXlvV0lFYzR2UV9XdVk?oc=5",
+                  "published_at": "Mon, 21 Dec 2026 23:51:11 GMT"
                 },
                 {
                   "player_name": "Marco Palestra",
@@ -4554,10 +4555,10 @@
               ],
               "count": 7,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 18
+              "source_items_checked": 17
             }
           },
-          "context_updated_at": "2026-12-25T19:42:29.293082+00:00",
+          "context_updated_at": "2026-12-26T06:22:08.158178+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 84,
@@ -4578,11 +4579,11 @@
             "cobertura_cualitativa": {
               "roster_status": "partial_verification",
               "injury_items": 7,
-              "availability_items": 6,
+              "availability_items": 7,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 29,
-              "season_transition_items": 15,
+              "team_items": 24,
+              "season_transition_items": 10,
               "verified_teams": 1,
               "home_roster_status": "not_verified",
               "away_roster_status": "confirmed_absences",
@@ -5093,7 +5094,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 4,
+                "stale_rumours_dropped": 0,
                 "summary": "2 posibles altas u operaciones; 1 posibles salidas"
               },
               "evidence_count": 17,
@@ -5107,9 +5108,9 @@
           },
           "travel_km": 97.0,
           "weather": {
-            "temperature_c": 9.6,
-            "precipitation_probability": 64,
-            "wind_speed_kmh": 19.8
+            "temperature_c": 9.5,
+            "precipitation_probability": 82,
+            "wind_speed_kmh": 16.6
           },
           "referee": {
             "name": "no confirmado",
@@ -5147,17 +5148,17 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 22
+              "source_items_checked": 21
             },
             "away": {
               "team": "Nottingham Forest",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 7
+              "source_items_checked": 6
             }
           },
-          "context_updated_at": "2026-12-25T19:42:29.346390+00:00",
+          "context_updated_at": "2026-12-26T06:22:08.208885+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 95,
@@ -5178,9 +5179,9 @@
               "injury_items": 1,
               "availability_items": 6,
               "official_items": 0,
-              "match_items": 4,
-              "team_items": 38,
-              "season_transition_items": 21,
+              "match_items": 3,
+              "team_items": 34,
+              "season_transition_items": 17,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -5574,9 +5575,9 @@
           },
           "travel_km": 531.2,
           "weather": {
-            "temperature_c": 6.1,
-            "precipitation_probability": 100,
-            "wind_speed_kmh": 16.6
+            "temperature_c": 5.6,
+            "precipitation_probability": 98,
+            "wind_speed_kmh": 24.8
           },
           "referee": {
             "name": "no confirmado",
@@ -5614,7 +5615,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-25T19:41:43.549498+00:00",
+          "context_updated_at": "2026-12-26T06:20:27.493313+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 88,
@@ -5954,8 +5955,8 @@
           },
           "travel_km": 113.4,
           "weather": {
-            "temperature_c": 5.1,
-            "precipitation_probability": 39,
+            "temperature_c": 4.9,
+            "precipitation_probability": 22,
             "wind_speed_kmh": 25.6
           },
           "referee": {
@@ -5994,7 +5995,7 @@
               "source_items_checked": 4
             }
           },
-          "context_updated_at": "2026-12-25T19:42:30.480741+00:00",
+          "context_updated_at": "2026-12-26T06:22:09.188179+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 89,
@@ -6302,32 +6303,13 @@
                 "previous_season": {},
                 "coverage": "partial",
                 "lookback_days": 120,
-                "evidence_count": 3,
+                "evidence_count": 1,
                 "signings": [],
                 "transfer_reports": [],
                 "departures": [],
                 "departure_reports": [],
                 "coach_changes": [],
-                "availability": [
-                  {
-                    "title": "Dundee United vs Kilmarnock: hora, canal de TV, forma, cara a cara y lesiones | Liga de Escocia | All Football - 懂球帝",
-                    "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xdXFycmlqNW9SSnRUX2xyT3c4cFI5YWZHR2lfaGFqS0doQzRiWnNhMmgtYmVfVVhjTFZqX3hKamZwSjFMdGV3T19YSDQ0T0pGQ0hNbklsaw?oc=5",
-                    "published_at": "Mon, 14 Dec 2026 02:50:54 GMT",
-                    "source": "懂球帝",
-                    "category": "availability",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "Alineaciones de Dundee United contra Kilmarnock: once probable, bajas y lesionados - 懂球帝",
-                    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBxSnJoeklORDZUQjRpSzJmeWd1YWxzVmNYVVc2ZkNPWUM2RWNERXRwLWJJMGJiQWZZNzNTeF9UYmVaejkzQ0x4RHhUSlRTVUdiM3RlT3ZR?oc=5",
-                    "published_at": "Sun, 13 Dec 2026 22:24:29 GMT",
-                    "source": "懂球帝",
-                    "category": "availability",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  }
-                ],
+                "availability": [],
                 "preseason": [],
                 "promotion_history": [],
                 "squad_news": [],
@@ -6344,24 +6326,6 @@
                 ],
                 "all_evidence": [
                   {
-                    "title": "Dundee United vs Kilmarnock: hora, canal de TV, forma, cara a cara y lesiones | Liga de Escocia | All Football - 懂球帝",
-                    "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xdXFycmlqNW9SSnRUX2xyT3c4cFI5YWZHR2lfaGFqS0doQzRiWnNhMmgtYmVfVVhjTFZqX3hKamZwSjFMdGV3T19YSDQ0T0pGQ0hNbklsaw?oc=5",
-                    "published_at": "Mon, 14 Dec 2026 02:50:54 GMT",
-                    "source": "懂球帝",
-                    "category": "availability",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "Alineaciones de Dundee United contra Kilmarnock: once probable, bajas y lesionados - 懂球帝",
-                    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBxSnJoeklORDZUQjRpSzJmeWd1YWxzVmNYVVc2ZkNPWUM2RWNERXRwLWJJMGJiQWZZNzNTeF9UYmVaejkzQ0x4RHhUSlRTVUdiM3RlT3ZR?oc=5",
-                    "published_at": "Sun, 13 Dec 2026 22:24:29 GMT",
-                    "source": "懂球帝",
-                    "category": "availability",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "Camilo Durán sigue en racha: Anota en empate de Celtic ante Dundee - AS Colombia",
                     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOV3pQZFFLdEFPcGtVMU9vaWFENjRMYjdaenNxTlJYaXdaTzBPb1BNX1c4ZFVLRkp1d2xkT0tXV0RWUnVRaXhfTUhDZGZCeElNSWpFZ3NIVVo2NW9GWkxRbHV3MDlyNW5OT181dGNCRC1pdk00akhWcmNOaFJvVDZpeVF2aUxyNU5kZmhFc09oUEdNQjJ5VkVqYjNDbnN3dzl5emdzQS1JaVVIcmtjbWVCWXlNblR1UkxrN2lsczhaRDRrZ2VsdmFLX1RqRjPSAeABQVVfeXFMTmxEMEUycHdzeF8xbDQwaHZCZ0pEaHNrLVJ3Q2JjTHIzZlFRbmZpdnoxRlN5cU1KTTI2aC1JTGZ3cXp0eXVwUXhna3Rud3h3Q3BzNnhVUUJ6elVzSGdESnY1eDRMelctNGptVHRRampoUW0xb1YtZ2RyZGZUX29GWU5MdUNYZEFhcmpkdzRGVGJVZ0dibFF1OUFJLVpEQmR2Uk4xVVRlakU2VW5jWS1uTVF6NUloakYzeUl3RzdwTU9mc2NROWluTWstRFBpMEd4S0otN1ZidXg5M2k1MVdVdGk?oc=5",
                     "published_at": "Wed, 28 Oct 2026 07:00:00 GMT",
@@ -6372,9 +6336,9 @@
                   }
                 ],
                 "stale_rumours_dropped": 0,
-                "summary": "2 bajas/disponibilidad; 1 señales de vestuario"
+                "summary": "1 señales de vestuario"
               },
-              "evidence_count": 3,
+              "evidence_count": 1,
               "analysis_priorities": [
                 "Usar la temporada anterior como base cuando la tabla actual no tenga muestra.",
                 "Valorar altas, salidas, entrenador, bajas y pretemporada por titular, fuente y fecha.",
@@ -6385,9 +6349,9 @@
           },
           "travel_km": 72.1,
           "weather": {
-            "temperature_c": 6.1,
-            "precipitation_probability": 94,
-            "wind_speed_kmh": 20.5
+            "temperature_c": 5.8,
+            "precipitation_probability": 80,
+            "wind_speed_kmh": 17.6
           },
           "referee": {
             "name": "no confirmado",
@@ -6425,7 +6389,7 @@
               "source_items_checked": 0
             }
           },
-          "context_updated_at": "2026-12-25T19:42:04.246980+00:00",
+          "context_updated_at": "2026-12-26T06:20:58.642393+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 88,
@@ -6445,18 +6409,18 @@
             "cobertura_cualitativa": {
               "roster_status": "not_verified",
               "injury_items": 0,
-              "availability_items": 2,
+              "availability_items": 0,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 3,
-              "season_transition_items": 3,
+              "team_items": 1,
+              "season_transition_items": 1,
               "verified_teams": 0,
               "home_roster_status": "not_verified",
               "away_roster_status": "not_verified",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (38.2%), pero el publico de Loterias lo infravalora (30.0%). El favorito podría estar infravalorado en la quiniela. | duelo directo por top 6: equipos separados por 1 pts y 1 puestos. | Local: sin hechos recientes verificados en las fuentes consultadas; esto no significa que la plantilla no haya cambiado | Visitante: 2 bajas/disponibilidad; 1 señales de vestuario | Falkirk F.C. defiende top 6 con 6 pts de colchon en tramo medio (must-win 18/100, no perder 6/100). Victoria abre colchon en top 6. Calendario futuro con 3 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (7 vs 7 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (38.2%), pero el publico de Loterias lo infravalora (30.0%). El favorito podría estar infravalorado en la quiniela. | duelo directo por top 6: equipos separados por 1 pts y 1 puestos. | Local: sin hechos recientes verificados en las fuentes consultadas; esto no significa que la plantilla no haya cambiado | Visitante: 1 señales de vestuario | Falkirk F.C. defiende top 6 con 6 pts de colchon en tramo medio (must-win 18/100, no perder 6/100). Victoria abre colchon en top 6. Calendario futuro con 3 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (7 vs 7 días).",
           "analysis_ready": true
         },
         {
@@ -6755,9 +6719,9 @@
           },
           "travel_km": 117.7,
           "weather": {
-            "temperature_c": 3.9,
-            "precipitation_probability": 41,
-            "wind_speed_kmh": 19.1
+            "temperature_c": 4.9,
+            "precipitation_probability": 24,
+            "wind_speed_kmh": 13.0
           },
           "referee": {
             "name": "no confirmado",
@@ -6795,7 +6759,7 @@
               "source_items_checked": 1
             }
           },
-          "context_updated_at": "2026-12-25T19:41:33.023244+00:00",
+          "context_updated_at": "2026-12-26T06:20:17.760792+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 92,
@@ -7321,9 +7285,9 @@
           },
           "travel_km": 1548.9,
           "weather": {
-            "temperature_c": 5.4,
-            "precipitation_probability": 98,
-            "wind_speed_kmh": 26.3
+            "temperature_c": 4.8,
+            "precipitation_probability": 96,
+            "wind_speed_kmh": 18.7
           },
           "referee": {
             "name": "no confirmado",
@@ -7361,7 +7325,7 @@
               "source_items_checked": 6
             }
           },
-          "context_updated_at": "2026-12-25T19:42:14.858150+00:00",
+          "context_updated_at": "2026-12-26T06:21:54.721183+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 88,
@@ -7384,7 +7348,7 @@
               "availability_items": 1,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 15,
+              "team_items": 14,
               "season_transition_items": 10,
               "verified_teams": 0,
               "home_roster_status": "not_verified",
@@ -7813,7 +7777,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 3,
+                "stale_rumours_dropped": 0,
                 "summary": "3 posibles altas u operaciones; 5 cambios de entrenador"
               },
               "away": {
@@ -8069,9 +8033,9 @@
           },
           "travel_km": 15.2,
           "weather": {
-            "temperature_c": 10.1,
+            "temperature_c": 10.2,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 17.2
+            "wind_speed_kmh": 15.5
           },
           "referee": {
             "name": "no confirmado",
@@ -8099,17 +8063,17 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 11
+              "source_items_checked": 9
             },
             "away": {
               "team": "Arsenal",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 23
+              "source_items_checked": 21
             }
           },
-          "context_updated_at": "2026-12-25T19:42:37.234950+00:00",
+          "context_updated_at": "2026-12-26T06:22:09.231316+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 82,
@@ -8129,11 +8093,11 @@
             "cobertura_cualitativa": {
               "roster_status": "sources_checked_no_confirmed_absence",
               "injury_items": 0,
-              "availability_items": 13,
+              "availability_items": 11,
               "official_items": 0,
-              "match_items": 7,
-              "team_items": 47,
-              "season_transition_items": 28,
+              "match_items": 5,
+              "team_items": 44,
+              "season_transition_items": 25,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -8575,7 +8539,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 7,
+                "stale_rumours_dropped": 0,
                 "summary": "1 altas/refuerzos confirmados; 4 posibles altas u operaciones; 1 bajas/disponibilidad; 1 señales de pretemporada"
               },
               "away": {
@@ -8747,9 +8711,9 @@
           },
           "travel_km": 27.2,
           "weather": {
-            "temperature_c": 4.1,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 5.2
+            "temperature_c": 7.1,
+            "precipitation_probability": 8,
+            "wind_speed_kmh": 14.4
           },
           "referee": {
             "name": "no confirmado",
@@ -8783,21 +8747,21 @@
               "team": "Atlético Madrid",
               "items": [
                 {
-                  "player_name": "Morten Hjulmand",
+                  "player_name": "Hjulmand",
                   "verificado": true,
                   "status": "watch",
-                  "headline": "Morten Hjulmand sufre una lesión muscular en el Atlético de Madrid - RPC TV",
-                  "source": "RPC TV",
-                  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVG9QbnpCWGM0MS1IUG10czI0LVdYUWJzVjQta21wYS0wLVVsSDNtWENTdlJnS3Q3SkI1VFJjVGNxZlo2Q2lmcmtick93V2xObnNKZWMxSHE4ak5aMmNFSzcxRG1GSGltZmNYZFNIU2lEWGNpTzRMNHNPZjhvd2Z4SnI1YnhLVTNRWXdtYW5UZmhMX25SWHfSAZsBQVVfeXFMTVh4S0hTZUxDQkdIVVFmOVdMQW80Q0sxNlNJQmM5cEhZYjZZQ0l1SlpXM2pnYUJmY2NuOW1SZjZsSm5ya0Fta3FEQkRKMXh3eFR2RDBieVdfY2JtSHNBYW13Q2UtZmluMklFV3pUTWlUM2V0ajZudlpFdmJNZmw5SC1vUTc1eGJsYmxETC1TRGpodkRtQmM3c1ByZGc?oc=5",
-                  "published_at": "Thu, 17 Dec 2026 19:49:00 GMT"
+                  "headline": "El Atlético pierde también a Hjulmand por otra lesión muscular - COPE",
+                  "source": "COPE",
+                  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeWlKUXEtaGNrNkJXYUR4ak9tb0dwRGZyY0NUajg0MlJ1aXladjYzOWs2SjNaVTFObm1FaWJ5UjA1UFV0SFYyNDhsdkhGaklGY2RzTVFNUFNjNXowR1drazRUbHM5UHRaT1lXT29Gcjc1YzJldkhWNG1vSjV2YlVWQVZXZzQ1bnNfTUstM3VoZUVkdkw5QUk3MkpLTmt1RXU5U2RGaGUwY1N4blRUTzdURlNjM0daRXJ60gG-AUFVX3lxTE1LLUZobW1lVHNMYjR5TlRLbDl0SEwwdXBSbFpzc3d6UDluLUJ5NjVCWTdUX0lWLTB5VS1BQUlKMllrN2NqdzdGX3JSTlFMTkFkbi05dVgxQl9uWUh4WTUwU3N0M3hkakdndXBiWXRVSGRvUkROblo2dzg0Nkc3dmVraFB5WnpVelNBaGxxc3NPV0RFVDFlVXdFUUJKODhYdDFwSVhPTVN6MnpTdDBpTWdPclRLMDlXemlfd0VsMEE?oc=5",
+                  "published_at": "Thu, 17 Dec 2026 21:06:30 GMT"
                 }
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 13
+              "source_items_checked": 14
             }
           },
-          "context_updated_at": "2026-12-25T19:35:08.718891+00:00",
+          "context_updated_at": "2026-12-26T06:13:31.952989+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -8817,11 +8781,11 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
-              "availability_items": 7,
+              "availability_items": 6,
               "official_items": 4,
               "match_items": 0,
-              "team_items": 36,
-              "season_transition_items": 22,
+              "team_items": 29,
+              "season_transition_items": 15,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "confirmed_absences",
@@ -9257,7 +9221,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 7,
+                "stale_rumours_dropped": 0,
                 "summary": "3 posibles altas u operaciones; 1 posibles salidas; 1 cambios de entrenador; 2 bajas/disponibilidad"
               },
               "away": {
@@ -9493,9 +9457,9 @@
           },
           "travel_km": 0.0,
           "weather": {
-            "temperature_c": 8.2,
+            "temperature_c": 12.2,
             "precipitation_probability": 0,
-            "wind_speed_kmh": 6.2
+            "wind_speed_kmh": 24.9
           },
           "referee": {
             "name": "no confirmado",
@@ -9523,17 +9487,17 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 16
+              "source_items_checked": 14
             },
             "away": {
               "team": "Valencia",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 18
+              "source_items_checked": 17
             }
           },
-          "context_updated_at": "2026-12-25T19:35:29.222794+00:00",
+          "context_updated_at": "2026-12-26T06:13:42.165954+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 82,
@@ -9553,11 +9517,11 @@
             "cobertura_cualitativa": {
               "roster_status": "sources_checked_no_confirmed_absence",
               "injury_items": 0,
-              "availability_items": 18,
+              "availability_items": 17,
               "official_items": 6,
               "match_items": 6,
-              "team_items": 43,
-              "season_transition_items": 28,
+              "team_items": 33,
+              "season_transition_items": 21,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -9849,6 +9813,15 @@
                 "signings": [],
                 "transfer_reports": [
                   {
+                    "title": "La Real Sociedad se mete en una guerra por un fichaje de 10 millones: nueve clubes quieren a Yuri Alberto - TODOmercadoWEB.es",
+                    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZnE2blNhTVFzY0tHUVRUWmFwQWJ5aHJNMG9hUDhuX2xWaE11N2NDamszYjlZUVl6ck9la3ZRU0pxaENkRE9lUGFTa2ZHTWZjMGZFTFYtbWJpWldicDMwa1lYaTc1RUNjQ0pvYzlsM2d0aDUweHBiVDdxTnlhQnhtUW5wZFJQaHk2Z1RNRl8wX1JPTVlHZktrWVNtV216THVVeDRnS1BXcTdoRUxYc1FLSF9keTRmQjJ4eG4yS1lScFY?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 06:01:38 GMT",
+                    "source": "TODOmercadoWEB.es",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "La Real Sociedad tiene nuevo objetivo para la delantera - Fichajes.net",
                     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPT3VJeEpMTEdISU5xSHRBWFd1V0Ytdkt1N1E5Rl9zRDYxU3hFRUltQTZ3UFR3Wmhyb3U4aDV4M0gtTGhqaVRtNUVUODB3R0hYZWlmNGc4MjEzZEhxMEluZTJxTnRONzlmZzBqaGJHUzE1ajEyYlAxc1ZkcGxFbjdVa1QyeW9GUTdoTERUS25EVQ?oc=5",
                     "published_at": "Thu, 24 Dec 2026 19:00:00 GMT",
@@ -9883,15 +9856,6 @@
                     "category": "signing",
                     "fact_status": "reported",
                     "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "La Real Sociedad se mueve para fichar a Bo Hegland - La Razón",
-                    "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZ2Iyci1CODl2TmZiWlFHQmZoT1lZaUZrNXV1Z1JjSFVmX2VfLTlRenRMTEtOYnJEbnQwM2wwWVczSThXbzRKNE85REQ4cU8yXzk2QU5pal9tSGctbGxhMmM0OTJ3bGdoSWdDRXlzRTgzMnNiMDRxRTN1VDdnYUxqbVhNQzNzZXh5cElwZHdLWXgzSE1lV2R4LTlWVDk5X0l6eWRPaWtOM0toUV9ZaTFCMFRhdGtuRF94QWUyalA2Y0ZTTXFSdGtHR1R2Q0t5SkRKdzFNSzdMakVibUXSAe8BQVVfeXFMTkZmRDFVU0UzOTVLV0xMajRKTHdxM3lTQnh1eGY2cUd3MlhQNVJlYU03a3hZeVlEX1N3V0stUEp2MWt3MWpIMmlwYnhfbzJRSXBBMkpfOVBKOTFMcGV3NHlBMUp4Z2ZnMEx5U05DNUpqRWJQM3V4ZTlreHZwMXRiZ1d3U3JZSlA2T0hXa0VyYmd0Mm1tVWNXMW1JYkdGc2xNRGVCZkFSaDkzbUxwS2xlQndQeDU3SXB5aHBqZ3ZudHZQSDlaVWwzdEVHRDloVFV2SnQxNXhXcGNZb2MtbzZVeV9raTR6LWpBZm40RjNUYTA?oc=5",
-                    "published_at": "Sat, 05 Dec 2026 08:00:00 GMT",
-                    "source": "La Razón",
-                    "category": "signing",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
                   }
                 ],
                 "departures": [],
@@ -9903,15 +9867,6 @@
                     "source": "Mundo Deportivo",
                     "category": "departure",
                     "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "Artem Dovbyk negocia su salida del Bolonia ante el interés de la Real Sociedad - MUNDIARIO",
-                    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcFp6MmRhaDE1bGROaU04S3ZmLUh2WjR6TzRFaUdKNFQ1N2R4TjljTVRpOFl2MVVOOHhSekZ5YzNXcXFKb05kSUJDVTM5dDhrZDV6TkUyZmxBSXNBX3c1MGg1UDJZbkJhazZwMGQzdzRDLXZ2d1lDZkFGakNRVzNySkthdmhHR1Y2MmstTzU2Q2NERWhKTkFWbkNXeURDYjBqdkFkTmctY29lVDBwQ1lHZzlQMDhZNHhKWl9Za2dB0gHDAUFVX3lxTE03YllJRHJZWVUxaXIzVEg0WW9LT3VtZUhUYXZjT2hJaDAxUEFHcHVaM3RCWWJtblhaWEhVUUI4VG9RRDdfbHFqRGhiSUdfQndUc0luMEtycGdsV0JmRW9Ob1NPeHpOeWNIby1CU0l0NVB5aXh4dlFYSk1kR0dWd29keG5pWUdxYm5mdzN0Z1NGenZabXV5SlB0WkFZd0hoRGZaVmlpNmJNeEVqNTYyYkFUMUFKSmJ5ZVNxUlBCQWZkSnJrSQ?oc=5",
-                    "published_at": "Wed, 16 Dec 2026 11:10:18 GMT",
-                    "source": "MUNDIARIO",
-                    "category": "departure",
-                    "fact_status": "rumour",
                     "evidence_quality": "medium"
                   },
                   {
@@ -9962,6 +9917,15 @@
                 "morale": [],
                 "all_evidence": [
                   {
+                    "title": "La Real Sociedad se mete en una guerra por un fichaje de 10 millones: nueve clubes quieren a Yuri Alberto - TODOmercadoWEB.es",
+                    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZnE2blNhTVFzY0tHUVRUWmFwQWJ5aHJNMG9hUDhuX2xWaE11N2NDamszYjlZUVl6ck9la3ZRU0pxaENkRE9lUGFTa2ZHTWZjMGZFTFYtbWJpWldicDMwa1lYaTc1RUNjQ0pvYzlsM2d0aDUweHBiVDdxTnlhQnhtUW5wZFJQaHk2Z1RNRl8wX1JPTVlHZktrWVNtV216THVVeDRnS1BXcTdoRUxYc1FLSF9keTRmQjJ4eG4yS1lScFY?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 06:01:38 GMT",
+                    "source": "TODOmercadoWEB.es",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "La Real Sociedad tiene nuevo objetivo para la delantera - Fichajes.net",
                     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPT3VJeEpMTEdISU5xSHRBWFd1V0Ytdkt1N1E5Rl9zRDYxU3hFRUltQTZ3UFR3Wmhyb3U4aDV4M0gtTGhqaVRtNUVUODB3R0hYZWlmNGc4MjEzZEhxMEluZTJxTnRONzlmZzBqaGJHUzE1ajEyYlAxc1ZkcGxFbjdVa1QyeW9GUTdoTERUS25EVQ?oc=5",
                     "published_at": "Thu, 24 Dec 2026 19:00:00 GMT",
@@ -10016,15 +9980,6 @@
                     "evidence_quality": "medium"
                   },
                   {
-                    "title": "Artem Dovbyk negocia su salida del Bolonia ante el interés de la Real Sociedad - MUNDIARIO",
-                    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQcFp6MmRhaDE1bGROaU04S3ZmLUh2WjR6TzRFaUdKNFQ1N2R4TjljTVRpOFl2MVVOOHhSekZ5YzNXcXFKb05kSUJDVTM5dDhrZDV6TkUyZmxBSXNBX3c1MGg1UDJZbkJhazZwMGQzdzRDLXZ2d1lDZkFGakNRVzNySkthdmhHR1Y2MmstTzU2Q2NERWhKTkFWbkNXeURDYjBqdkFkTmctY29lVDBwQ1lHZzlQMDhZNHhKWl9Za2dB0gHDAUFVX3lxTE03YllJRHJZWVUxaXIzVEg0WW9LT3VtZUhUYXZjT2hJaDAxUEFHcHVaM3RCWWJtblhaWEhVUUI4VG9RRDdfbHFqRGhiSUdfQndUc0luMEtycGdsV0JmRW9Ob1NPeHpOeWNIby1CU0l0NVB5aXh4dlFYSk1kR0dWd29keG5pWUdxYm5mdzN0Z1NGenZabXV5SlB0WkFZd0hoRGZaVmlpNmJNeEVqNTYyYkFUMUFKSmJ5ZVNxUlBCQWZkSnJrSQ?oc=5",
-                    "published_at": "Wed, 16 Dec 2026 11:10:18 GMT",
-                    "source": "MUNDIARIO",
-                    "category": "departure",
-                    "fact_status": "rumour",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "Mikel Merino se sincera sobre su salida de la Real Sociedad: «No me quería ir de un lugar que era como mi casa» - El Diario Vasco",
                     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdnhZcUJHTTVJdjJERTJrWTZOMmJPQ0hJUGtiYzZNdFR4QUg3ZkpYby1OcnlPOUxERlMyYTJkV2NXOEV5SmxTTXNUMXJyd3FJWndhYXQ2T3F4VlM5NXFyU1FNWlV1VTdUQi1kSEI1MTJqTl8zOFllLV9lNURoNDFCZnRSWlEwRTBiaDM4dENCSWtfOXNBOWJHd19keDNVckl6MDVhQkQ0UWpieWZIZFFtWEhR0gG3AUFVX3lxTE80VEYyZU5BcnVDdk16X3Z4c0tnSHU0U2gtMHNiYU0zMm9jSHZaRkFmekM0OFV1b0pJLWxCSW14ZGFueVB4NDA3R3prUndIMDlycXA1UUZsYnNBUEQzSmkxRjVVemJVUjhleXpremtRVGZnX1l1YUxsTEswTnU4dUtPN2RaSTljckFZWXNUREhZQ2ZkS05wejRidFNodkRlRHh6Nmw0M0x2akNvTU9JdW5LVnRKV2hfRQ?oc=5",
                     "published_at": "Tue, 08 Dec 2026 08:00:00 GMT",
@@ -10070,8 +10025,8 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "5 posibles altas u operaciones; 3 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 1 noticias de plantilla"
+                "stale_rumours_dropped": 2,
+                "summary": "5 posibles altas u operaciones; 2 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 1 noticias de plantilla"
               },
               "away": {
                 "team": "CA Osasuna",
@@ -10253,9 +10208,9 @@
           },
           "travel_km": 62.1,
           "weather": {
-            "temperature_c": 7.0,
-            "precipitation_probability": 41,
-            "wind_speed_kmh": 18.7
+            "temperature_c": 9.7,
+            "precipitation_probability": 40,
+            "wind_speed_kmh": 14.9
           },
           "referee": {
             "name": "no confirmado",
@@ -10293,7 +10248,7 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 19
+              "source_items_checked": 18
             },
             "away": {
               "team": "CA Osasuna",
@@ -10303,7 +10258,7 @@
               "source_items_checked": 13
             }
           },
-          "context_updated_at": "2026-12-25T19:35:41.538014+00:00",
+          "context_updated_at": "2026-12-26T06:13:55.871696+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -10323,18 +10278,18 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 1,
-              "availability_items": 16,
+              "availability_items": 15,
               "official_items": 4,
-              "match_items": 5,
-              "team_items": 34,
-              "season_transition_items": 20,
+              "match_items": 4,
+              "team_items": 37,
+              "season_transition_items": 22,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (57.6%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue Conference a 2 pts; visitante defiende salvacion con 6 pts de colchon | Local: 5 posibles altas u operaciones; 3 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 1 noticias de plantilla | Visitante: 1 altas/refuerzos confirmados; 2 posibles altas u operaciones; 4 cambios de entrenador; 1 bajas/disponibilidad | local: Real Sociedad tiene Spanish Copa del Rey vs Antequera CF en 3.7 dias (riesgo medium) | Real Sociedad persigue Conference a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de conference. Derrota aleja conference. Calendario futuro con 1 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (57.6%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue Conference a 2 pts; visitante defiende salvacion con 6 pts de colchon | Local: 5 posibles altas u operaciones; 2 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 1 noticias de plantilla | Visitante: 1 altas/refuerzos confirmados; 2 posibles altas u operaciones; 4 cambios de entrenador; 1 bajas/disponibilidad | local: Real Sociedad tiene Spanish Copa del Rey vs Antequera CF en 3.7 dias (riesgo medium) | Real Sociedad persigue Conference a 2 pts en tramo medio (must-win 56/100, no perder 44/100). Victoria supera linea de conference. Derrota aleja conference. Calendario futuro con 1 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -10615,7 +10570,7 @@
                 "previous_season": {},
                 "coverage": "rich",
                 "lookback_days": 120,
-                "evidence_count": 5,
+                "evidence_count": 7,
                 "signings": [
                   {
                     "title": "El Villarreal anuncia un refuerzo - Mundo Deportivo",
@@ -10629,6 +10584,15 @@
                 ],
                 "transfer_reports": [
                   {
+                    "title": "Riquelme aprovechó su vínculo con Villarreal para consultar por un refuerzo: el delantero argentino que brilla en España y busca Boca - El Crack Deportivo",
+                    "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQdjFMdG1jYVhNZDRfb3B3ZUllQkVLX1NzWDA3VFBENXliTmZYLWJHcU1TOGVyXzhPeEZSbGVQS01mc1J0M3JTRVNVdnVhQTFBMTA3YUgxNTM0ZTBwU094WnJ0R2R1ekljTVlyYjVCOWpWdU84LVg4V2hYVFAtd3lCZHNZbWp0SF9jYjUtdDRiLWhRRjRiRmNsUi1sWElLNVM0SlVpcG0wZTJBTm5NMjVBeVlvNDFEX3pFdWdjYzl4TVkyZkYwTGlOZkZyN2YtSWJ1WURHdkowNjJkX0hBanN2SUM0U1BBRjYxdEVFbTFsRERfS1R0MUhtUnJtcDFiWVgyMUs2MDJ0U0I4Z0o5d0w2V3hySzNXRXM?oc=5",
+                    "published_at": "Sat, 26 Dec 2026 00:39:48 GMT",
+                    "source": "El Crack Deportivo",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "Fichajes del Racing de Santander: un canterano del Villarreal CF en la órbita cántabra - dorsal16",
                     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5nNU9FLVFPbEF4SUlfc3V3cUtPLW1EdEN0LUZGRUVCdzNTcFJ3Q3h3VEI5MnJaeEdqTUM1a1ZQY1Atbmwyd0pxcDlKRXFSRVl2WHZvOXlJT29ESzRKcDNQN1FJQTdwYUZLV2VLM1AyS2N5ZTVBX2FjVkFQRQ?oc=5",
                     "published_at": "Fri, 11 Dec 2026 12:59:44 GMT",
@@ -10640,6 +10604,15 @@
                 ],
                 "departures": [],
                 "departure_reports": [
+                  {
+                    "title": "Hamache, el extremo por el que negocia el Villarreal CF antes de dar salida a Ilias Akhomach - Superdeporte",
+                    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdUo4SE01X2x0X2VYNGNvSGJWaE1aMEptWGwyRHdTWlk4azRSQ25JN1VKQ1JITktTV1ozcVlxTjBUWkdaN0tGdTVtWGZpcml1U25DNDdSRUZINk9hQ1NpV2VMVVBINGE5RUZSQU9Iei10NTFCTDZfWXVXdVhsUi1MN0llTjl2OHBsd2F3S1RrMjRPbndRRC1MdjdNVURlY28yTGZwMnFkdlpqYTB1SHZrWlVHNDdLTGRrMWVDQTJ6SUFyZ9IBxwFBVV95cUxPdEVoRGh4TmRiUEpxR0pidFdtZC1sU2Etb2tmbTVqUDR3cm9pcXZvSk5zZ1ZVeWZ5Q1ZKZk9MbXR3YmtIcGpqMXBYWUFCQ3FuTnhUM0E5YjhaN1QtYUl2NElrRVRKMkxGUDJIbDdWVTdZc2FvWnZxNzRWWWoyY0Znc0xiQkJvMC1LRXZpUElZeEswLXNiWEt6b0NnOWVJNVZBUFdNczRDVURMS2Y5RlM2UlJkM281bkh2N0hLR1FOdERjWXZSaDI0?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 19:09:38 GMT",
+                    "source": "Superdeporte",
+                    "category": "departure",
+                    "fact_status": "rumour",
+                    "evidence_quality": "high"
+                  },
                   {
                     "title": "El Villarreal mueve ficha: un extremo izquierdo y la posible salida de Akhomach - Diario AS",
                     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTVUzeVRKRGpZclIwT2lRRFp3NGNjNVBqMnNlY0RYVFdqQmFsX2dNWlNrNUdQbmpLYmNoSWthSU5qdnQ1WXJJOThNTU0wZUlwenBVaEJZVU5nUkVSWGt2Z2xEeGZSQzRVaDloUHBVdG1uM1lSaTl2QlJCa3I4aWlfZUY1ckthNXhJamg3MlZuQjJiaERSdWdlbEtFOHMyTkV5Z1ZIRW14elBuMTBLUHJfdtIBxAFBVV95cUxNSVVUR1ZoQlpNbDI5cGozM2Ryc0xRYWNCVjJKMGdPaVhMNGdQYV9MYWQ1ZXhtZVl5WlJEUnFfSFJlNUIyekxaeGN0Q2l3MklDdmxaWTVjTmVkblAwNHE3dER6aml0d1djU3d3dTV1bXN2em1UeFBWdE9KcFFUOVl2TlBJR2o1NzFZcW5WZmYySjk2dHdVRXBvZ0xCZTJ0Ym02MzZXSE9PYUhKZWxidUw2aHlQbjlBSTkyeE5yV0pSbGotZVE3?oc=5",
@@ -10678,6 +10651,24 @@
                 "morale": [],
                 "all_evidence": [
                   {
+                    "title": "Riquelme aprovechó su vínculo con Villarreal para consultar por un refuerzo: el delantero argentino que brilla en España y busca Boca - El Crack Deportivo",
+                    "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQdjFMdG1jYVhNZDRfb3B3ZUllQkVLX1NzWDA3VFBENXliTmZYLWJHcU1TOGVyXzhPeEZSbGVQS01mc1J0M3JTRVNVdnVhQTFBMTA3YUgxNTM0ZTBwU094WnJ0R2R1ekljTVlyYjVCOWpWdU84LVg4V2hYVFAtd3lCZHNZbWp0SF9jYjUtdDRiLWhRRjRiRmNsUi1sWElLNVM0SlVpcG0wZTJBTm5NMjVBeVlvNDFEX3pFdWdjYzl4TVkyZkYwTGlOZkZyN2YtSWJ1WURHdkowNjJkX0hBanN2SUM0U1BBRjYxdEVFbTFsRERfS1R0MUhtUnJtcDFiWVgyMUs2MDJ0U0I4Z0o5d0w2V3hySzNXRXM?oc=5",
+                    "published_at": "Sat, 26 Dec 2026 00:39:48 GMT",
+                    "source": "El Crack Deportivo",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Hamache, el extremo por el que negocia el Villarreal CF antes de dar salida a Ilias Akhomach - Superdeporte",
+                    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdUo4SE01X2x0X2VYNGNvSGJWaE1aMEptWGwyRHdTWlk4azRSQ25JN1VKQ1JITktTV1ozcVlxTjBUWkdaN0tGdTVtWGZpcml1U25DNDdSRUZINk9hQ1NpV2VMVVBINGE5RUZSQU9Iei10NTFCTDZfWXVXdVhsUi1MN0llTjl2OHBsd2F3S1RrMjRPbndRRC1MdjdNVURlY28yTGZwMnFkdlpqYTB1SHZrWlVHNDdLTGRrMWVDQTJ6SUFyZ9IBxwFBVV95cUxPdEVoRGh4TmRiUEpxR0pidFdtZC1sU2Etb2tmbTVqUDR3cm9pcXZvSk5zZ1ZVeWZ5Q1ZKZk9MbXR3YmtIcGpqMXBYWUFCQ3FuTnhUM0E5YjhaN1QtYUl2NElrRVRKMkxGUDJIbDdWVTdZc2FvWnZxNzRWWWoyY0Znc0xiQkJvMC1LRXZpUElZeEswLXNiWEt6b0NnOWVJNVZBUFdNczRDVURMS2Y5RlM2UlJkM281bkh2N0hLR1FOdERjWXZSaDI0?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 19:09:38 GMT",
+                    "source": "Superdeporte",
+                    "category": "departure",
+                    "fact_status": "rumour",
+                    "evidence_quality": "high"
+                  },
+                  {
                     "title": "El Villarreal mueve ficha: un extremo izquierdo y la posible salida de Akhomach - Diario AS",
                     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTVUzeVRKRGpZclIwT2lRRFp3NGNjNVBqMnNlY0RYVFdqQmFsX2dNWlNrNUdQbmpLYmNoSWthSU5qdnQ1WXJJOThNTU0wZUlwenBVaEJZVU5nUkVSWGt2Z2xEeGZSQzRVaDloUHBVdG1uM1lSaTl2QlJCa3I4aWlfZUY1ckthNXhJamg3MlZuQjJiaERSdWdlbEtFOHMyTkV5Z1ZIRW14elBuMTBLUHJfdtIBxAFBVV95cUxNSVVUR1ZoQlpNbDI5cGozM2Ryc0xRYWNCVjJKMGdPaVhMNGdQYV9MYWQ1ZXhtZVl5WlJEUnFfSFJlNUIyekxaeGN0Q2l3MklDdmxaWTVjTmVkblAwNHE3dER6aml0d1djU3d3dTV1bXN2em1UeFBWdE9KcFFUOVl2TlBJR2o1NzFZcW5WZmYySjk2dHdVRXBvZ0xCZTJ0Ym02MzZXSE9PYUhKZWxidUw2aHlQbjlBSTkyeE5yV0pSbGotZVE3?oc=5",
                     "published_at": "Tue, 22 Dec 2026 12:03:13 GMT",
@@ -10723,8 +10714,8 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "1 altas/refuerzos confirmados; 1 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad; 1 noticias de plantilla"
+                "stale_rumours_dropped": 7,
+                "summary": "1 altas/refuerzos confirmados; 2 posibles altas u operaciones; 2 posibles salidas; 1 bajas/disponibilidad; 1 noticias de plantilla"
               },
               "away": {
                 "team": "Sevilla",
@@ -10895,7 +10886,7 @@
                 "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones; 1 salidas confirmadas; 1 posibles salidas; 1 cambios de entrenador"
               },
-              "evidence_count": 13,
+              "evidence_count": 15,
               "analysis_priorities": [
                 "Usar la temporada anterior como base cuando la tabla actual no tenga muestra.",
                 "Valorar altas, salidas, entrenador, bajas y pretemporada por titular, fuente y fecha.",
@@ -10906,9 +10897,9 @@
           },
           "travel_km": 583.3,
           "weather": {
-            "temperature_c": 6.0,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 3.4
+            "temperature_c": 11.9,
+            "precipitation_probability": 10,
+            "wind_speed_kmh": 17.7
           },
           "referee": {
             "name": "no confirmado",
@@ -10933,20 +10924,10 @@
           "availability": {
             "home": {
               "team": "Villarreal",
-              "items": [
-                {
-                  "player_name": "Buchanan",
-                  "verificado": true,
-                  "status": "out",
-                  "headline": "Buchanan enciende las alarmas en el Villarreal: se retira lesionado y peligra su presencia ante el Rayo - Comuniate",
-                  "source": "Comuniate",
-                  "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNODhhWFd1Wm4yR1hFVFdEal9PUDgxdnB0Tlk2eFJUcmNBNVBNUnMtc2trZkd0SVZjdm41VWFkSVFkYWxNNmVqTXNfV09kSUt2TVZxeVd0YlR6eFlhajJoRVdwMkR0RzFpaDdnNERXaVV1YkUwM0ZUMDRrTVZiYXJveE5MM3BxamEzUnUyVTBpZU85dGh6RklrZld4OUNBa2x4RzdDQmNpbVZUSWs3S1VYQVlBeFlLUUQ3VTVsN1REeTV1N3F0SVdfeUtkQVFVWHFjNlQ3cThWTVNIRWc?oc=5",
-                  "published_at": "Wed, 23 Dec 2026 08:00:00 GMT"
-                }
-              ],
-              "count": 1,
-              "verification_status": "confirmed_absences",
-              "source_items_checked": 9
+              "items": [],
+              "count": 0,
+              "verification_status": "sources_checked_no_confirmed_absence",
+              "source_items_checked": 8
             },
             "away": {
               "team": "Sevilla",
@@ -10979,6 +10960,15 @@
                   "published_at": "Sat, 19 Dec 2026 10:34:46 GMT"
                 },
                 {
+                  "player_name": "Grave",
+                  "verificado": false,
+                  "status": "watch",
+                  "headline": "Grave lesión en el Sevilla FC: Peque se rompe el ligamento cruzado y se pierde lo que resta de temporada - El MIRA",
+                  "source": "El MIRA",
+                  "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVGZ0ZERUaDdaenotdjRFR1JwU01RcmFTZWVKSGYxRGdPa2pFc1hicmJac0NUMWFieFhhZ0R0X3JSaUg4Smc5d0RpVHM3VXRRWXdISTY5N3J0ZDh4VWZMUHBWeEpjNm5sWjNXT2k0YnpxOE1nekNpclBCc1hKVno2MDlhNk9LWFZ2REFKTjlWajhhaUFJSmJZd0UtcldITEd3RG9DV1hDWHZfc1NVTDZhaF9aRzF0ZGhGWHNZNXBQVmQwVUxHaVp5VGhIcDlvVlVmeks4NVVadVhmTUNa?oc=5",
+                  "published_at": "Wed, 16 Dec 2026 15:06:49 GMT"
+                },
+                {
                   "player_name": "García Plaza",
                   "verificado": false,
                   "status": "out",
@@ -10997,12 +10987,12 @@
                   "published_at": "Sat, 19 Dec 2026 14:49:31 GMT"
                 }
               ],
-              "count": 5,
+              "count": 6,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 16
+              "source_items_checked": 15
             }
           },
-          "context_updated_at": "2026-12-25T19:42:26.890152+00:00",
+          "context_updated_at": "2026-12-26T06:22:04.787924+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -11022,18 +11012,18 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 6,
-              "availability_items": 17,
+              "availability_items": 15,
               "official_items": 0,
-              "match_items": 3,
-              "team_items": 30,
-              "season_transition_items": 13,
+              "match_items": 2,
+              "team_items": 39,
+              "season_transition_items": 22,
               "verified_teams": 2,
-              "home_roster_status": "confirmed_absences",
+              "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "confirmed_absences",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (49.7%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue Conference a 0 pts; visitante persigue Champions a 2 pts | Local: 1 altas/refuerzos confirmados; 1 posibles altas u operaciones; 1 posibles salidas; 1 bajas/disponibilidad; 1 noticias de plantilla | Visitante: 5 posibles altas u operaciones; 1 salidas confirmadas; 1 posibles salidas; 1 cambios de entrenador | visitante: Sevilla tiene Spanish Copa del Rey vs Tenerife en 4.0 dias (riesgo medium) | Villarreal persigue Conference a 0 pts en tramo medio (must-win 82/100, no perder 58/100). Victoria supera linea de conference. Derrota aleja conference. Calendario futuro con 1 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (15 vs 15 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (49.7%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue Conference a 0 pts; visitante persigue Champions a 2 pts | Local: 1 altas/refuerzos confirmados; 2 posibles altas u operaciones; 2 posibles salidas; 1 bajas/disponibilidad; 1 noticias de plantilla | Visitante: 5 posibles altas u operaciones; 1 salidas confirmadas; 1 posibles salidas; 1 cambios de entrenador | visitante: Sevilla tiene Spanish Copa del Rey vs Tenerife en 4.0 dias (riesgo medium) | Villarreal persigue Conference a 0 pts en tramo medio (must-win 82/100, no perder 58/100). Victoria supera linea de conference. Derrota aleja conference. Calendario futuro con 1 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (15 vs 15 días).",
           "analysis_ready": true
         },
         {
@@ -11552,7 +11542,7 @@
                   {
                     "title": "El Getafe estudia el fichaje de Sergio Ramos para salir de los puestos de descenso - La Razón",
                     "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxONFd1eFFKU1VFbG5vTGdUN3JwVEtLUWd0aDJabnFIbzZOaFV5S3gzMGMwSS1LbEU2dFhfOWppbzFlTWJQeEJCNzBORmVIY1dSLVJHUkRiZnNyeUdlMVAzanZDMzdTSTRHZnlDclpmUzBjcnFBRWZQdEVQMnBrYmNhR0RIbHh3X05OMDJ6aTZocnpqY29sQnNWb1B1ekVaUmJkQ0ZDZUdHMURlQzFMX0JyY29DOEc5U0dmVURvYzZBdW1Dek5kdVF4ZFZSc0xYWVRxZThjRy04SGQ3bks0WEw3UFN6b0bSAfgBQVVfeXFMUHBDdHpabzZubnBJTzdoeGV5VEFBWkpKcUxTaEFuM3BGMzhWTlYzUkFmdzVGU3Zub0cyT3dHRGVJS0pkYVh1VFZMbjJSUko3OUYwQmRFblIzUkFHYkZRMUlSZ3U2UUJ2YVFOazV5ZXV4T2FReGFMQkRLaU1WX254OVdPNmFnWE5OY0pGREZlbEkwRnNxb3h3SXlJT3VfZllHXzROOTFMMHBNN0RyQzZKZWxtWmZ1eFRWSWdZbjNJRVM1MUhZUG11Y3JQcFpWaVktSnZYWndEei0xT1ZBN2tZeGZNWUVsSGZtRkJrY2FqanJkZXZGMThUQ2w?oc=5",
-                    "published_at": "Thu, 17 Dec 2026 14:01:05 GMT",
+                    "published_at": "Thu, 17 Dec 2026 08:00:00 GMT",
                     "source": "La Razón",
                     "category": "signing",
                     "fact_status": "reported",
@@ -11608,7 +11598,7 @@
                   {
                     "title": "El Getafe estudia el fichaje de Sergio Ramos para salir de los puestos de descenso - La Razón",
                     "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxONFd1eFFKU1VFbG5vTGdUN3JwVEtLUWd0aDJabnFIbzZOaFV5S3gzMGMwSS1LbEU2dFhfOWppbzFlTWJQeEJCNzBORmVIY1dSLVJHUkRiZnNyeUdlMVAzanZDMzdTSTRHZnlDclpmUzBjcnFBRWZQdEVQMnBrYmNhR0RIbHh3X05OMDJ6aTZocnpqY29sQnNWb1B1ekVaUmJkQ0ZDZUdHMURlQzFMX0JyY29DOEc5U0dmVURvYzZBdW1Dek5kdVF4ZFZSc0xYWVRxZThjRy04SGQ3bks0WEw3UFN6b0bSAfgBQVVfeXFMUHBDdHpabzZubnBJTzdoeGV5VEFBWkpKcUxTaEFuM3BGMzhWTlYzUkFmdzVGU3Zub0cyT3dHRGVJS0pkYVh1VFZMbjJSUko3OUYwQmRFblIzUkFHYkZRMUlSZ3U2UUJ2YVFOazV5ZXV4T2FReGFMQkRLaU1WX254OVdPNmFnWE5OY0pGREZlbEkwRnNxb3h3SXlJT3VfZllHXzROOTFMMHBNN0RyQzZKZWxtWmZ1eFRWSWdZbjNJRVM1MUhZUG11Y3JQcFpWaVktSnZYWndEei0xT1ZBN2tZeGZNWUVsSGZtRkJrY2FqanJkZXZGMThUQ2w?oc=5",
-                    "published_at": "Thu, 17 Dec 2026 14:01:05 GMT",
+                    "published_at": "Thu, 17 Dec 2026 08:00:00 GMT",
                     "source": "La Razón",
                     "category": "signing",
                     "fact_status": "reported",
@@ -11633,7 +11623,7 @@
                     "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 0,
+                "stale_rumours_dropped": 9,
                 "summary": "4 posibles altas u operaciones; 1 posibles salidas"
               },
               "evidence_count": 19,
@@ -11647,9 +11637,9 @@
           },
           "travel_km": 12.7,
           "weather": {
-            "temperature_c": 4.1,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 5.2
+            "temperature_c": 7.0,
+            "precipitation_probability": 8,
+            "wind_speed_kmh": 14.4
           },
           "referee": {
             "name": "no confirmado",
@@ -11694,24 +11684,6 @@
                   "published_at": "Mon, 21 Dec 2026 14:16:07 GMT"
                 },
                 {
-                  "player_name": "Mundial",
-                  "verificado": false,
-                  "status": "out",
-                  "headline": "AS Mundial |Endrick se baja del barco del Real Madrid - AS México",
-                  "source": "AS México",
-                  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObnpKSFhwbGxOY2M4RjM2U2VyRHliRkhwWF9PYnJBTEVRRUk2VnpWQWFQU1ZwTHN5WHNPdWd3T0U3WGhxN2oycTU1eGI1MnhuTUg3dUhUVFg1OW9nd0pvbTdLOEZnZjduUUZfUmxIM1lMbmFtUDJQVjVtMG9EUGpkUWFHS1ZnbEoxRU00OGp6Mmc5VHpYZDhj0gGrAUFVX3lxTFA1M0FwaENYNjdveDQwc1FpNTA3N093V0ZhNURCRl80SnJpN1BEQlN5RmVvd29mMnlVV1NUaFVGTUlhdDhiYm50ZW5MeEtLeTNRZEQya1RGSmdCZ1NGX3gxdDVzcXFGMXQwdlNzWXlRN1FXZTExNzhMMnVYTmZjWFd2OGJhckV4MkhmT0pfQjNBYUprYkJqMFFxUkp3VEVUMFYxcjVJaXJKeUJpUQ?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 03:37:16 GMT"
-                },
-                {
-                  "player_name": "Endrick",
-                  "verificado": true,
-                  "status": "out",
-                  "headline": "AS Mundial |Endrick se baja del barco del Real Madrid - AS México",
-                  "source": "AS México",
-                  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObnpKSFhwbGxOY2M4RjM2U2VyRHliRkhwWF9PYnJBTEVRRUk2VnpWQWFQU1ZwTHN5WHNPdWd3T0U3WGhxN2oycTU1eGI1MnhuTUg3dUhUVFg1OW9nd0pvbTdLOEZnZjduUUZfUmxIM1lMbmFtUDJQVjVtMG9EUGpkUWFHS1ZnbEoxRU00OGp6Mmc5VHpYZDhj0gGrAUFVX3lxTFA1M0FwaENYNjdveDQwc1FpNTA3N093V0ZhNURCRl80SnJpN1BEQlN5RmVvd29mMnlVV1NUaFVGTUlhdDhiYm50ZW5MeEtLeTNRZEQya1RGSmdCZ1NGX3gxdDVzcXFGMXQwdlNzWXlRN1FXZTExNzhMMnVYTmZjWFd2OGJhckV4MkhmT0pfQjNBYUprYkJqMFFxUkp3VEVUMFYxcjVJaXJKeUJpUQ?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 03:37:16 GMT"
-                },
-                {
                   "player_name": "Asencio",
                   "verificado": true,
                   "status": "out",
@@ -11721,22 +11693,13 @@
                   "published_at": "Thu, 17 Dec 2026 15:33:23 GMT"
                 },
                 {
-                  "player_name": "Luwawu",
+                  "player_name": "Duro",
                   "verificado": false,
                   "status": "watch",
-                  "headline": "Otra lesión en el Real Madrid: Luwawu-Cabarrot sufre un esguince de tobillo y podría perderse lo que queda ... - OkDiario",
-                  "source": "OkDiario",
-                  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOY0ZzSGhNVk41TkRkamx2Q1hqeE14ZW5NRzM5SGxuVlV5T2JuSXJHYVg2aDBYUnkzS05sdjBROVFCa0JjdHdROHVZU3lYRjBxbDI3ZHB4d0Zrbk4tb2VhckpDTlZtdGRXT1hSbGNUUkJtMGkzenZIU0p4c19LTlBUS1NsYXlKaFAxQkVjMnp2ME9MVG5WZ1l6cGl6YzR6MmlQUlNfM1NTNUxlM192dWVLV3N0dFJlQTdOMDhrOXpEejVZZjFlYkxiY3JxNUNvTzNLNVVFb1ZZUTc5Z9IB3wFBVV95cUxOTk5McG00aFBobVE5TTA0T21sMUROVlhTOHZMb0RlaWpsNTA0SFQzdHFWVG9MNVZmUTJNYXJ0cUxtTzlraEozUTRKdXQ1d3Nka0JacTcxMU5yS05MM1FaZWE3bU5nc2lyc0FnUHZHYUpDb1F4UmR3aTFoRDFDa3ZBVkdManJXOXFyeEg0TGR2VFhDV1ZKSWtEZGsyU2xXaEt2UHY2dUxOMDQtdlE0T2lTb29jTTJkNG95aVNlNWNWSmVZOHNOVXNkQWh0Nm5DdENIcFBJUk13alh4NDdIaUpj?oc=5",
-                  "published_at": "Thu, 17 Dec 2026 12:24:03 GMT"
-                },
-                {
-                  "player_name": "Cabarrot",
-                  "verificado": false,
-                  "status": "watch",
-                  "headline": "Otra lesión en el Real Madrid: Luwawu-Cabarrot sufre un esguince de tobillo y podría perderse lo que queda ... - OkDiario",
-                  "source": "OkDiario",
-                  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOY0ZzSGhNVk41TkRkamx2Q1hqeE14ZW5NRzM5SGxuVlV5T2JuSXJHYVg2aDBYUnkzS05sdjBROVFCa0JjdHdROHVZU3lYRjBxbDI3ZHB4d0Zrbk4tb2VhckpDTlZtdGRXT1hSbGNUUkJtMGkzenZIU0p4c19LTlBUS1NsYXlKaFAxQkVjMnp2ME9MVG5WZ1l6cGl6YzR6MmlQUlNfM1NTNUxlM192dWVLV3N0dFJlQTdOMDhrOXpEejVZZjFlYkxiY3JxNUNvTzNLNVVFb1ZZUTc5Z9IB3wFBVV95cUxOTk5McG00aFBobVE5TTA0T21sMUROVlhTOHZMb0RlaWpsNTA0SFQzdHFWVG9MNVZmUTJNYXJ0cUxtTzlraEozUTRKdXQ1d3Nka0JacTcxMU5yS05MM1FaZWE3bU5nc2lyc0FnUHZHYUpDb1F4UmR3aTFoRDFDa3ZBVkdManJXOXFyeEg0TGR2VFhDV1ZKSWtEZGsyU2xXaEt2UHY2dUxOMDQtdlE0T2lTb29jTTJkNG95aVNlNWNWSmVZOHNOVXNkQWh0Nm5DdENIcFBJUk13alh4NDdIaUpj?oc=5",
-                  "published_at": "Thu, 17 Dec 2026 12:24:03 GMT"
+                  "headline": "Duro golpe en Real Madrid: recae en su lesión y vuelve a pasar por el quirófano - www.laprensa.hn",
+                  "source": "www.laprensa.hn",
+                  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONkNPbjZZWHl4SXYtS2tGeFJIV2hrRUh6OF9WLXhTcVhqa0xaWTA1WEFFUldHdl9KUk9TSzlFSlFtLU1SWFBjSFQ1bi1MWF9NazdPZEtYN05rcEhQemU3cWVfS3BkM2JVU0IwWkt1TDU4QWVyMG5RNUVGTF8tdk5tUlFISjcwUU5vaG4xcUIxWEdPS3JfNU0xaVAtcDZsSDdqdFZoTVFHN1NfWnBjVTdRWW4taE9aLVU?oc=5",
+                  "published_at": "Thu, 17 Dec 2026 14:27:00 GMT"
                 },
                 {
                   "player_name": "Huijsen",
@@ -11748,7 +11711,7 @@
                   "published_at": "Wed, 16 Dec 2026 08:00:00 GMT"
                 }
               ],
-              "count": 8,
+              "count": 5,
               "verification_status": "confirmed_absences",
               "source_items_checked": 25
             },
@@ -11760,7 +11723,7 @@
               "source_items_checked": 27
             }
           },
-          "context_updated_at": "2026-12-25T19:42:27.146569+00:00",
+          "context_updated_at": "2026-12-26T06:22:05.054242+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -11779,12 +11742,12 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 8,
-              "availability_items": 24,
+              "injury_items": 5,
+              "availability_items": 25,
               "official_items": 1,
               "match_items": 8,
-              "team_items": 48,
-              "season_transition_items": 19,
+              "team_items": 56,
+              "season_transition_items": 28,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -12305,7 +12268,7 @@
                   {
                     "title": "Las abonadas más veteranas del Elche CF protagonizan una salida histórica - Elche CF",
                     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZUg3Rno4RWtzX1h6a0h5eEJHRDByYzd2SEJFb1IwNHFvODlFYlB5eGpPQTd2aTk1T0RKeWk1RkhEU21MZjlacWdPT3NVbDF5Wmpwb0c0eWFXOS1YZDNxSlhXY2hSM1FRVnJadm5sU2dlYXJUVlJGVHJ5SWxEdXBHWGIxT1VlUzZzMmdYcWY5TDZJVWVmTWFqbE0xYnp0N3BtS2FKVkFndEs?oc=5",
-                    "published_at": "Sun, 20 Dec 2026 10:17:56 GMT",
+                    "published_at": "Wed, 23 Dec 2026 21:09:57 GMT",
                     "source": "Elche CF",
                     "category": "departure",
                     "fact_status": "reported",
@@ -12368,7 +12331,7 @@
                   {
                     "title": "Las abonadas más veteranas del Elche CF protagonizan una salida histórica - Elche CF",
                     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZUg3Rno4RWtzX1h6a0h5eEJHRDByYzd2SEJFb1IwNHFvODlFYlB5eGpPQTd2aTk1T0RKeWk1RkhEU21MZjlacWdPT3NVbDF5Wmpwb0c0eWFXOS1YZDNxSlhXY2hSM1FRVnJadm5sU2dlYXJUVlJGVHJ5SWxEdXBHWGIxT1VlUzZzMmdYcWY5TDZJVWVmTWFqbE0xYnp0N3BtS2FKVkFndEs?oc=5",
-                    "published_at": "Sun, 20 Dec 2026 10:17:56 GMT",
+                    "published_at": "Wed, 23 Dec 2026 21:09:57 GMT",
                     "source": "Elche CF",
                     "category": "departure",
                     "fact_status": "reported",
@@ -12420,6 +12383,15 @@
                     "evidence_quality": "high"
                   },
                   {
+                    "title": "Coudet, nuevo entrenador del Elche CF hasta 2028 - Elche 7TV",
+                    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPcWN1ckg5anBRLVJFTktMdGEtTnJhOEpWYWNtek9vb3VuWER1MVZKTXF4OXpyTjJPWVJTSW1PTTZuU1Q5Q3pEY2ozUFBDdEhZcXVJUDRoeFBieVhBbHFGdWpnZ3NpejlUbnJrQVduYXVLcDFhQ0x6dEtiazlYeUxJLVh6Xzl2dw?oc=5",
+                    "published_at": "Mon, 21 Dec 2026 07:25:00 GMT",
+                    "source": "Elche 7TV",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "El Elche CF hace oficial el fichaje de Eduardo Coudet como nuevo entrenador - todoalicante.es",
                     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdWo2bm1qUS1hUjFjRzdlQ21Va3kzQmJEWHA1SVl4T3JJOFRkX05rYmQyOVF3OTM0R3pGMzM1dlBmTEY0dFVTbXV3SU1CaDZNMk9TYXZpa2RBZVpHam9qQ1ZoOE5sQXhMSklaTjcyRGR3VjRxb3RnZmlxcEVtQk42NVZZNWhnVjItS0FLMXJCSXU5M2Z2cURYRjNWeUQ0cVdQUlI2ak1KR2UwOGtVc1RjRlFDa9IBuAFBVV95cUxNX3AwaFhSWm5JV0cySDR5T3F6b2t6aVNGSWFGX0VHWTBKRWkybEstMFpvVE8zdk9HSnNSaHN3VHRkcVp1LXE3Q1FxR3d1RzI3YnZsVG43MFlBVjF1WWpXWndsOXpaM2pGbVJrODBkcWhIbWRCZWRMdUFuLTdlNWdET25nMUZxZDBSVDdHNVhXblVmZ2Mzc2xNa0NjQUlXYnByczVjNWVGTnUwbGxsMmZtblpKUkRHcWxs?oc=5",
                     "published_at": "Sun, 20 Dec 2026 18:27:43 GMT",
@@ -12438,15 +12410,6 @@
                     "evidence_quality": "medium"
                   },
                   {
-                    "title": "El Elche cierra a Coudet como nuevo entrenador hasta 2028 - El Periódico Mediterráneo",
-                    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOd1hGRHdnaUdzZk9WalZ6aUxnZ0pCQ0MxNHlWYzNpdDBnanZJQmgxVEtjN19oa1BDdGxWd2xBRkRYX1ZZS294X0FQZkQzMng2Mk1UTXRPNlgxNXFkN0JrY2tiVXoxSEdxWFdaZExsUk9ucTdkRVdtdEIydGw5YVJUR1ZodkNFcHVsV3BsNHNNSWJxbFBXNU9tSUotLXVnNG1xUm0zQW9ac1FiOWRjN2ZnQdIBtgFBVV95cUxQMzdZT3VxaXBEeGVVM3hPSFd6dmlfUEFLOGVBemlaWmo0N2NBRWhGdkhTSGtWaWNOcFlUUlFveHpNam9JVi1fMXRuLUlUR3JMa2xhMXpXc0sxNUVRVG9SZm5YekVteFVXUGZ5VzZMN3NUVW9hVFRIOWlITm5IQ3pWR0xjNlFrcjBYWFAxZTNPMHczejE4VnRmaDJpS1YyU1Qxc00xZEhiWWZkQ0Z5c0RjYUF6YS1aZw?oc=5",
-                    "published_at": "Sun, 20 Dec 2026 10:42:57 GMT",
-                    "source": "El Periódico Mediterráneo",
-                    "category": "coach",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "Eduardo Coudet fue presentado como nuevo entrenador de Elche - Agencia Noticias Argentinas",
                     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQS2pNOFlFS2hHOF9jbGpwQ29jYTI5QWdZZkV0bnBhWUEwelh6cW9KamVUUkYzMFByenRQWElZek1ma0Z3WGxOZDZudUM4czhSRS1MRlZ0N0NkS290dTJIQjN4YV9LSEVkVTd3M3lUUUdHek1yOEFPbExTM0lNOWNKbWtzZmFJX2ZHVTl3d0N3eXVTWXd1LUQ3eUdzRlZLRXdOd3hZS0E2ZUtjT2VsNmNJZXZtWURNS0I3REZibTRhb0pJUTV20gHTAUFVX3lxTFAzQmRiZ0REeDVBeThZMlFHWklPbUNQTzlLa3MwSE83QzlRTEZJLXRsc1dMY08wQUhpRzc4TW1zRUY2WmpKb1lRSXc2RXJtZTBPODlpWUVUazh1Y0t6VzRLbzdGallWX1ZPNkZTc01CTDNsWlJRdEZjYVF6SVpHN0NUT3VVRklpNTh2cWFPc3BsZml5Ty1tQ1psMXZCOWUzZ1kzR2VWU2VMcnV3NC1RSmJaQjRYLXFxbXdRZnh3OTE3TGJsaXJUS3R6NHFteWNmX2lpcFE?oc=5",
                     "published_at": "Sun, 20 Dec 2026 00:31:19 GMT",
@@ -12456,6 +12419,15 @@
                     "evidence_quality": "high"
                   },
                   {
+                    "title": "Eduardo Coudet fue presentado como nuevo entrenador de Elche - Corrientes Hoy",
+                    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNY1NTVUV4eF81RlE5cmZmM3VYS2U3T19UelQyLXQtalQ2Q1V0OHlKaFZhUThNUXE0aWFVdVd6dGR4U1ZDd0J1UzRZMEV1NWVWMDI2RzR3ZkhyeG9OUWxDaFBOcmJPdVA4alhBTU56ek9sZFR4MjFIOW40alZOTVJqNzN3Z01aeU5Sb092ZU1fRjBtZTJ6WmJKZWc4OGpXUW5US3NCbnFn?oc=5",
+                    "published_at": "Sun, 20 Dec 2026 00:21:11 GMT",
+                    "source": "Corrientes Hoy",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "Chacho Coudet es el nuevo entrenador del Elche de Cepeda - La Hora de King Kong",
                     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTjRpYmsxUDN5Z2tjR3M5TlFSd29uM2sxUXFKUlhzME5FeFVncXJpSUMzT2VGME9sRVcxU1NnQUg2SndNczliQzNrbnlreGZVQVZDUUNhWW56OS1VRWRaRXQxcmVOUDRTblloSjJMUy02TGxWbzhpQ0haV1kxbXZrZXMwa1pER0FMdlY3MGVoRmx5SXNWNWMteA?oc=5",
                     "published_at": "Sat, 19 Dec 2026 23:53:00 GMT",
@@ -12463,18 +12435,9 @@
                     "category": "coach",
                     "fact_status": "reported",
                     "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "El Chacho Coudet fue anunciado como nuevo entrenador de Elche - ESPN Guatemala",
-                    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNX2prUEdvNHVQQnZUOWJhbHc5cTVscnZDZXc0enYyUGlqVENjWVZwVDJGRUpFbnAwdnNlMC03VlNUT0prb2JyVjlYT19fNy1VWUZ6Q3NTeWRLTnpLOGdwTmY1dC1vMW1GY2dRbG1Cbk50ekQ1dWhaMFVHckoteGs1LU1RLTAtb3JiMjdFSVdYR0ZkVG5zbXhXeVNUMHNKYUR4TXhhZXozM2NBdUItajdUWEZyekY4aEhTT3c?oc=5",
-                    "published_at": "Sat, 19 Dec 2026 23:31:33 GMT",
-                    "source": "ESPN Guatemala",
-                    "category": "coach",
-                    "fact_status": "confirmed",
-                    "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
+                "stale_rumours_dropped": 2,
                 "summary": "1 posibles salidas; 5 cambios de entrenador"
               },
               "evidence_count": 26,
@@ -12488,9 +12451,9 @@
           },
           "travel_km": 369.7,
           "weather": {
-            "temperature_c": 9.6,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 7.4
+            "temperature_c": 9.8,
+            "precipitation_probability": 3,
+            "wind_speed_kmh": 8.2
           },
           "referee": {
             "name": "no confirmado",
@@ -12525,10 +12488,10 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 22
+              "source_items_checked": 24
             }
           },
-          "context_updated_at": "2026-12-25T19:37:40.410313+00:00",
+          "context_updated_at": "2026-12-26T06:15:02.805060+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 82,
@@ -12551,8 +12514,8 @@
               "availability_items": 3,
               "official_items": 4,
               "match_items": 1,
-              "team_items": 63,
-              "season_transition_items": 26,
+              "team_items": 65,
+              "season_transition_items": 28,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "sources_checked_no_confirmed_absence",
@@ -13023,7 +12986,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 4,
+                "stale_rumours_dropped": 0,
                 "summary": "5 posibles altas u operaciones; 1 bajas/disponibilidad; 2 señales de ascenso/descenso"
               },
               "away": {
@@ -13043,7 +13006,7 @@
                 "squad_news": [],
                 "morale": [],
                 "all_evidence": [],
-                "stale_rumours_dropped": 0,
+                "stale_rumours_dropped": 1,
                 "summary": "sin hechos recientes verificados en las fuentes consultadas; esto no significa que la plantilla no haya cambiado"
               },
               "evidence_count": 10,
@@ -13057,9 +13020,9 @@
           },
           "travel_km": 81.4,
           "weather": {
-            "temperature_c": 7.5,
-            "precipitation_probability": 81,
-            "wind_speed_kmh": 30.3
+            "temperature_c": 6.7,
+            "precipitation_probability": 65,
+            "wind_speed_kmh": 7.1
           },
           "referee": {
             "name": "no confirmado",
@@ -13117,7 +13080,7 @@
               "source_items_checked": 4
             }
           },
-          "context_updated_at": "2026-12-25T19:37:21.801295+00:00",
+          "context_updated_at": "2026-12-26T06:14:47.499212+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -13140,8 +13103,8 @@
               "availability_items": 11,
               "official_items": 5,
               "match_items": 0,
-              "team_items": 23,
-              "season_transition_items": 14,
+              "team_items": 20,
+              "season_transition_items": 11,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
@@ -13584,9 +13547,9 @@
           },
           "travel_km": 129.0,
           "weather": {
-            "temperature_c": 8.7,
-            "precipitation_probability": 9,
-            "wind_speed_kmh": 3.9
+            "temperature_c": 10.0,
+            "precipitation_probability": 48,
+            "wind_speed_kmh": 5.4
           },
           "referee": {
             "name": "no confirmado",
@@ -13642,7 +13605,7 @@
               ],
               "count": 3,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 16
+              "source_items_checked": 17
             },
             "away": {
               "team": "Deportivo La Coruña",
@@ -13652,7 +13615,7 @@
               "source_items_checked": 2
             }
           },
-          "context_updated_at": "2026-12-25T19:42:27.283822+00:00",
+          "context_updated_at": "2026-12-26T06:22:05.200605+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -13922,14 +13885,14 @@
             "away_must_not_lose_index": 37,
             "direct_rivalry_index": 0,
             "home_rotation_context": {
-              "risk": "low",
-              "score": 18,
+              "risk": "medium",
+              "score": 36,
               "reason": "la prensa reciente apunta a rotaciones/descanso",
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
               "risk": "low",
-              "score": 16,
+              "score": 24,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -13954,7 +13917,7 @@
                 "previous_season": {},
                 "coverage": "rich",
                 "lookback_days": 120,
-                "evidence_count": 5,
+                "evidence_count": 7,
                 "signings": [],
                 "transfer_reports": [
                   {
@@ -14004,7 +13967,26 @@
                   }
                 ],
                 "departures": [],
-                "departure_reports": [],
+                "departure_reports": [
+                  {
+                    "title": "Iker Losada encuentra una posible salida del Betis rumbo al Málaga - Muchodeporte",
+                    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdDd4S21DWGhBX1lWby1YNTBEQ0hiTVoteFVLU09QdUxVamw3ZUNmUnE3dk5xT09ocDdJM0M5M0FfYTZhbkIwS0E5VV9HLVhaY3NyczJwN2gyMjFEalpDMUNVLURRZXlfVkRBcEFZeVFKVmM1OUZjdmY4V0E2STZlSUJuUVJ5UFBCQ1h3ZktnSW41M1lvVUxlN1ZPTWFrZU5nemxPajBhTlp0aHM?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 11:44:06 GMT",
+                    "source": "Muchodeporte",
+                    "category": "departure",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Los mercados de enero del Betis: más salidas que fichajes - ABC",
+                    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSmVKLVpIN201cU1jYkkwYTVUVzRzUFBXTXlIZXRuVkZJWW01ME5ld1huUkJQV2k2ZjMzdk03M2hSZzdsZUVldjQ1Q3JlX0JVYVBwNHlrMTVUQ05fMFFtQ0ZGRGE1MjQyX0hDQXpGQlo3Z1I1UU42Y3lxbE1TRHp6aXJEMnEtNUtJM3lNZXl1N0w5c2xlWkNyMXI3YXI1WVRhOXhEMXhrTWRjejJTai1Gem5MYk41eFdvaGtlUEdveWPSAcYBQVVfeXFMUHNvRThRbmhwcXhpcWRUeUhoZm16N2R4cHM3RnVBMzhvNmJBWFg4OXVGX0hNTUVQWVZNTlY4STFmVmNwTzhfZkM5SWx0bnBFSTd3VllvY2FkOElGcmxYWGNGa0RfUTAzcEk4akZ4T0Y4eEVNVGZJQy0zQm5UTXRhbkpqWWZhX2RtNkNjaHNVLVBIUHB3NzJGaUtaQXhUbWduU2tlMnNhWlZtaU9TMlBhMEFPeVJzUWNtNHRzZDFtMTV1M21PSVdB?oc=5",
+                    "published_at": "Thu, 24 Dec 2026 06:54:15 GMT",
+                    "source": "ABC",
+                    "category": "departure",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
+                  }
+                ],
                 "coach_changes": [],
                 "availability": [],
                 "preseason": [],
@@ -14018,6 +14000,24 @@
                     "published_at": "Thu, 17 Dec 2026 13:08:54 GMT",
                     "source": "ABC",
                     "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
+                  },
+                  {
+                    "title": "Iker Losada encuentra una posible salida del Betis rumbo al Málaga - Muchodeporte",
+                    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdDd4S21DWGhBX1lWby1YNTBEQ0hiTVoteFVLU09QdUxVamw3ZUNmUnE3dk5xT09ocDdJM0M5M0FfYTZhbkIwS0E5VV9HLVhaY3NyczJwN2gyMjFEalpDMUNVLURRZXlfVkRBcEFZeVFKVmM1OUZjdmY4V0E2STZlSUJuUVJ5UFBCQ1h3ZktnSW41M1lvVUxlN1ZPTWFrZU5nemxPajBhTlp0aHM?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 11:44:06 GMT",
+                    "source": "Muchodeporte",
+                    "category": "departure",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Los mercados de enero del Betis: más salidas que fichajes - ABC",
+                    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSmVKLVpIN201cU1jYkkwYTVUVzRzUFBXTXlIZXRuVkZJWW01ME5ld1huUkJQV2k2ZjMzdk03M2hSZzdsZUVldjQ1Q3JlX0JVYVBwNHlrMTVUQ05fMFFtQ0ZGRGE1MjQyX0hDQXpGQlo3Z1I1UU42Y3lxbE1TRHp6aXJEMnEtNUtJM3lNZXl1N0w5c2xlWkNyMXI3YXI1WVRhOXhEMXhrTWRjejJTai1Gem5MYk41eFdvaGtlUEdveWPSAcYBQVVfeXFMUHNvRThRbmhwcXhpcWRUeUhoZm16N2R4cHM3RnVBMzhvNmJBWFg4OXVGX0hNTUVQWVZNTlY4STFmVmNwTzhfZkM5SWx0bnBFSTd3VllvY2FkOElGcmxYWGNGa0RfUTAzcEk4akZ4T0Y4eEVNVGZJQy0zQm5UTXRhbkpqWWZhX2RtNkNjaHNVLVBIUHB3NzJGaUtaQXhUbWduU2tlMnNhWlZtaU9TMlBhMEFPeVJzUWNtNHRzZDFtMTV1M21PSVdB?oc=5",
+                    "published_at": "Thu, 24 Dec 2026 06:54:15 GMT",
+                    "source": "ABC",
+                    "category": "departure",
                     "fact_status": "reported",
                     "evidence_quality": "high"
                   },
@@ -14058,15 +14058,15 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "5 posibles altas u operaciones"
+                "stale_rumours_dropped": 7,
+                "summary": "5 posibles altas u operaciones; 2 posibles salidas"
               },
               "away": {
                 "team": "Alavés",
                 "previous_season": {},
                 "coverage": "rich",
                 "lookback_days": 120,
-                "evidence_count": 8,
+                "evidence_count": 7,
                 "signings": [],
                 "transfer_reports": [
                   {
@@ -14134,15 +14134,6 @@
                 "promotion_history": [],
                 "squad_news": [
                   {
-                    "title": "Obed Vargas queda fuera de la convocatoria del Atlético de Madrid para enfrentar al Alavés - Excélsior",
-                    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMkZ3X01RVGJidmxWT2s3MUJtRnlPNzVERjlkenhyVjcxcUs0Qlk3d1RhUFRuQ1NreXdfRGJsSWNaVXpBcWVUS21Wd2RhX0Z1VEVrekE1UEt3MUd1UmE1V1pCTjY5b3dRQ0wzMEo4MHpJSlBfSkctV0JrQ09jMU1mclBOWDF1UHdkT01Uc3F1cmxpV1EtZnM3NnlEbWctNE5YRDhJNzlNNHFfMXJlZlc4bTJn0gG3AUFVX3lxTE1Tb2pmb1RRSXdqZURNMHRKdHV0X094WGhtOTZBNHNMek9GdFNGUHRHY2FWZmRtOG82eDV3MENiQ01aYzlKdFl3Y08wNERLc0J0ZVJnYTFoUUo5LS1kRDlrWk5JV1lJRk9PeHBwY1JwRkF6QlpGenZfRWxkZ1MxRzNkY2RxdlpUVTRCUUlTMWhFUUNqdEhKNEk5cDR2ZmQ1d3lmd2p1aG00NU02WmQzWlNTRTc0VUZrdw?oc=5",
-                    "published_at": "Fri, 09 Oct 2026 07:00:00 GMT",
-                    "source": "Excélsior",
-                    "category": "squad",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "Alineaciones oficiales del Alavés - Valencia - Superdeporte",
                     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdncxWGZnU2FhemhMY3cxVm5HUUdWUWl3QnVUT3lGVUtuM2R4M3RlRktoWGRlQUNQRnl6YjFXRmNTNU9scG1EZlprZmZGT2NlbUpYWWZuY1FUdm9wSDYyYzZ1WUpMeDNMSi04dEQyeHZDLXowZGhJQmVONGRDVEhNQmRlQWpWeFNaUHlxUmpDWUhReFc3ZTBhNWVVX3FnM3dmTThWWdIBqgFBVV95cUxNNWFKVEY2TnRaT21nZ1l4a3ZfTmtDR2Vpc1hITWhxWnJ3aUZaVnBqdHhfa2ZsUWpMdFpLdEZ1WDdYR0F5dElDOEkzcFZWdFVxeE1nQVBRM2d1RFZ5ZzQ1MlVKLUpGUG5OM1NxUjdBX2M0UXZ1MVFFeS1WR0ZUQkNEejg2LXlDMUpvZ3lFbFhGbkJGaXpmR2R4d05GTUpfd1g1N09XZXc3eGQ4Zw?oc=5",
                     "published_at": "Sun, 13 Sep 2026 07:00:00 GMT",
@@ -14200,15 +14191,6 @@
                     "evidence_quality": "medium"
                   },
                   {
-                    "title": "Obed Vargas queda fuera de la convocatoria del Atlético de Madrid para enfrentar al Alavés - Excélsior",
-                    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMkZ3X01RVGJidmxWT2s3MUJtRnlPNzVERjlkenhyVjcxcUs0Qlk3d1RhUFRuQ1NreXdfRGJsSWNaVXpBcWVUS21Wd2RhX0Z1VEVrekE1UEt3MUd1UmE1V1pCTjY5b3dRQ0wzMEo4MHpJSlBfSkctV0JrQ09jMU1mclBOWDF1UHdkT01Uc3F1cmxpV1EtZnM3NnlEbWctNE5YRDhJNzlNNHFfMXJlZlc4bTJn0gG3AUFVX3lxTE1Tb2pmb1RRSXdqZURNMHRKdHV0X094WGhtOTZBNHNMek9GdFNGUHRHY2FWZmRtOG82eDV3MENiQ01aYzlKdFl3Y08wNERLc0J0ZVJnYTFoUUo5LS1kRDlrWk5JV1lJRk9PeHBwY1JwRkF6QlpGenZfRWxkZ1MxRzNkY2RxdlpUVTRCUUlTMWhFUUNqdEhKNEk5cDR2ZmQ1d3lmd2p1aG00NU02WmQzWlNTRTc0VUZrdw?oc=5",
-                    "published_at": "Fri, 09 Oct 2026 07:00:00 GMT",
-                    "source": "Excélsior",
-                    "category": "squad",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "Las 8 alabanzas del nuevo entrenador del Athletic al Alavés - Norte Exprés | Noticias de Vitoria-Gasteiz y Álava.",
                     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRndFbmhqbjVVOHktTnd6cXNjSmlVRlozem9uNW53TzFXVmtRSE1lTlE0Vm5RNEk3X1I2TTEyaEN5d293MmZ3Q3RhN1dUWFV0QkV2RDBnZ0REME1rcENCaHFvSklJS1lsclJ1aGtSMGRKRWlRTS1fTnZUbEM4bDdjU3VUOUlGUDBCTVpR?oc=5",
                     "published_at": "Fri, 18 Sep 2026 07:00:00 GMT",
@@ -14227,10 +14209,10 @@
                     "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "3 posibles altas u operaciones; 2 cambios de entrenador; 1 bajas/disponibilidad; 2 noticias de plantilla"
+                "stale_rumours_dropped": 3,
+                "summary": "3 posibles altas u operaciones; 2 cambios de entrenador; 1 bajas/disponibilidad; 1 noticias de plantilla"
               },
-              "evidence_count": 13,
+              "evidence_count": 14,
               "analysis_priorities": [
                 "Usar la temporada anterior como base cuando la tabla actual no tenga muestra.",
                 "Valorar altas, salidas, entrenador, bajas y pretemporada por titular, fuente y fecha.",
@@ -14241,9 +14223,9 @@
           },
           "travel_km": 672.1,
           "weather": {
-            "temperature_c": 9.5,
-            "precipitation_probability": 1,
-            "wind_speed_kmh": 7.7
+            "temperature_c": 10.3,
+            "precipitation_probability": 5,
+            "wind_speed_kmh": 7.3
           },
           "referee": {
             "name": "no confirmado",
@@ -14309,7 +14291,7 @@
               "source_items_checked": 7
             }
           },
-          "context_updated_at": "2026-12-25T19:42:27.954529+00:00",
+          "context_updated_at": "2026-12-26T06:22:05.702331+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -14329,18 +14311,18 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 3,
-              "availability_items": 14,
+              "availability_items": 13,
               "official_items": 0,
               "match_items": 1,
-              "team_items": 34,
-              "season_transition_items": 13,
+              "team_items": 45,
+              "season_transition_items": 24,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (56.9%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local defiende Champions con 2 pts de colchon; visitante persigue Conference a 3 pts | Local: 5 posibles altas u operaciones | Visitante: 3 posibles altas u operaciones; 2 cambios de entrenador; 1 bajas/disponibilidad; 2 noticias de plantilla | Real Betis defiende Champions con 2 pts de colchon en tramo medio (must-win 38/100, no perder 54/100). Victoria abre colchon en champions. Derrota deja en riesgo champions. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 15 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (56.9%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local defiende Champions con 2 pts de colchon; visitante persigue Conference a 3 pts | Local: 5 posibles altas u operaciones; 2 posibles salidas | Visitante: 3 posibles altas u operaciones; 2 cambios de entrenador; 1 bajas/disponibilidad; 1 noticias de plantilla | local: la prensa reciente apunta a rotaciones/descanso (riesgo medium) | Real Betis defiende Champions con 2 pts de colchon en tramo medio (must-win 38/100, no perder 54/100). Victoria abre colchon en champions. Derrota deja en riesgo champions. Calendario próximo sin rivales especialmente exigentes. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 15 días).",
           "analysis_ready": true
         },
         {
@@ -14713,7 +14695,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
+                "stale_rumours_dropped": 3,
                 "summary": "2 posibles altas u operaciones; 2 bajas/disponibilidad; 1 señales de ascenso/descenso; 1 noticias de plantilla"
               },
               "away": {
@@ -14736,7 +14718,7 @@
                   {
                     "title": "Ryunosuke Sato recibe la oferta de cesión del Sabadell con Burgos y Tenerife en la misma puja - ElGOLdigital",
                     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWG9KMl9lVG4wS1Z2UjJYeko0c2Y0bDBLOWZTc0hfcTN6dXVlU1ExS0xObElZdll6N1FYWVRMeC1SRUdEcU85SkNaOWVHaWlHOW9IVk5MOF9UUWdxTUk5Y2Mtb3N2Sm1jWmxfOFJwUC04T2tURW92eHVhZEpOeFJCMDluWkZZdkFTdlVKWG16ZEMySVZ2Wmw2dV9QZFg3eHlZSlpj?oc=5",
-                    "published_at": "Fri, 11 Dec 2026 18:45:45 GMT",
+                    "published_at": "Fri, 11 Dec 2026 08:00:00 GMT",
                     "source": "ElGOLdigital",
                     "category": "signing",
                     "fact_status": "reported",
@@ -14802,7 +14784,7 @@
                   {
                     "title": "Ryunosuke Sato recibe la oferta de cesión del Sabadell con Burgos y Tenerife en la misma puja - ElGOLdigital",
                     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWG9KMl9lVG4wS1Z2UjJYeko0c2Y0bDBLOWZTc0hfcTN6dXVlU1ExS0xObElZdll6N1FYWVRMeC1SRUdEcU85SkNaOWVHaWlHOW9IVk5MOF9UUWdxTUk5Y2Mtb3N2Sm1jWmxfOFJwUC04T2tURW92eHVhZEpOeFJCMDluWkZZdkFTdlVKWG16ZEMySVZ2Wmw2dV9QZFg3eHlZSlpj?oc=5",
-                    "published_at": "Fri, 11 Dec 2026 18:45:45 GMT",
+                    "published_at": "Fri, 11 Dec 2026 08:00:00 GMT",
                     "source": "ElGOLdigital",
                     "category": "signing",
                     "fact_status": "reported",
@@ -14845,7 +14827,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
+                "stale_rumours_dropped": 2,
                 "summary": "3 posibles altas u operaciones; 1 bajas/disponibilidad; 2 señales de ascenso/descenso"
               },
               "evidence_count": 12,
@@ -14859,9 +14841,9 @@
           },
           "travel_km": 76.9,
           "weather": {
-            "temperature_c": 7.7,
-            "precipitation_probability": 14,
-            "wind_speed_kmh": 3.4
+            "temperature_c": 8.7,
+            "precipitation_probability": 4,
+            "wind_speed_kmh": 4.2
           },
           "referee": {
             "name": "no confirmado",
@@ -14899,7 +14881,7 @@
               "source_items_checked": 2
             }
           },
-          "context_updated_at": "2026-12-25T19:38:11.630871+00:00",
+          "context_updated_at": "2026-12-26T06:15:46.444185+00:00",
           "data_confidence": {
             "nivel": "media",
             "score": 68,
@@ -14924,8 +14906,8 @@
               "availability_items": 4,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 15,
-              "season_transition_items": 12,
+              "team_items": 20,
+              "season_transition_items": 17,
               "verified_teams": 0,
               "home_roster_status": "not_verified",
               "away_roster_status": "not_verified",
@@ -15281,13 +15263,22 @@
                 "previous_season": {},
                 "coverage": "rich",
                 "lookback_days": 120,
-                "evidence_count": 8,
+                "evidence_count": 9,
                 "signings": [],
                 "transfer_reports": [
                   {
+                    "title": "Acuerdo para el traspaso de Ignasi Vilarrasa al Burgos CF - Córdoba CF",
+                    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNREkzNUNINlFFcDJYSFJzZ3owemkyYzJtOW1lalNiMXBDaXhqWWlQMGhLdVlWdlM2MVAtckdNS3BYNXpob1dSdGJhX3R5VnFzYjFLYmRIc2JMWUVuU3RLUHhUZmVtSzFhUUh4NmI1WXprWnBVZ21oZm5kSjBXYkF3OGppak45cTdWOEg4WTJodW5MMFFJQi04?oc=5",
+                    "published_at": "Tue, 22 Dec 2026 20:19:51 GMT",
+                    "source": "Córdoba CF",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "Ryunosuke Sato recibe la oferta de cesión del Sabadell con Burgos y Tenerife en la misma puja - ElGOLdigital",
                     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWG9KMl9lVG4wS1Z2UjJYeko0c2Y0bDBLOWZTc0hfcTN6dXVlU1ExS0xObElZdll6N1FYWVRMeC1SRUdEcU85SkNaOWVHaWlHOW9IVk5MOF9UUWdxTUk5Y2Mtb3N2Sm1jWmxfOFJwUC04T2tURW92eHVhZEpOeFJCMDluWkZZdkFTdlVKWG16ZEMySVZ2Wmw2dV9QZFg3eHlZSlpj?oc=5",
-                    "published_at": "Fri, 11 Dec 2026 18:45:45 GMT",
+                    "published_at": "Fri, 11 Dec 2026 08:00:00 GMT",
                     "source": "ElGOLdigital",
                     "category": "signing",
                     "fact_status": "reported",
@@ -15303,19 +15294,20 @@
                     "category": "departure",
                     "fact_status": "confirmed",
                     "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "El Burgos cierra su plantilla con la confirmación de Unai Vencedor y sin más salidas - Diario AS",
-                    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQTW1VRTNUU0pYLWJqSHMzdFNyeEE3clhsRDBNcEdSNEdSNHRoQkJpcFZOM2FaY0duamxiR0NHVHJzb3ZpRmZ4dUtpYXY3elA4WW14Z040WXVqdldDOTJJa1dqYUtyZ01OZm54RHY3aFA4VC1LTlY0cjM1ZXM3a3h2OGVnZmRPUlV2TklwSkhxcGgxNW00QXVyeUUzTVlPYTgzMmVaMUhCOWV4d0NSS3YwdFJqZE5NQm5TeFh1LTlKVzhzWHPSAdcBQVVfeXFMUEZqa0NRRThpNkNJQ244X2dlUS1xYUY5ZGNISWtEMHhxaWx5RTVTTkZXZDFkRUZjZkdnSDNKLTdOZTVZQ01rRV9UX05ZOWNZbktsemtpOXVEblgyeFVkdm5UTVZidlZXV3JlUUwxQTNLejRULW9Bd1ZOZmRFend5YXU3ZFBuUDhxS2U1Z1FPazBBUDVLdzcxcl8xYTlIUUVkdHR0LUoteks1U1gtVVllLTQzYnhZeHU5cUpHYzQ4aHdvRTN5TEFiWTMxT3lud0c2VmdLMWVZU0k?oc=5",
-                    "published_at": "Wed, 02 Sep 2026 07:00:00 GMT",
-                    "source": "Diario AS",
-                    "category": "departure",
-                    "fact_status": "confirmed",
-                    "evidence_quality": "high"
                   }
                 ],
                 "departure_reports": [],
-                "coach_changes": [],
+                "coach_changes": [
+                  {
+                    "title": "Sergio Francisco, nuevo entrenador del Burgos CF - Burgos CF",
+                    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZGt6OTQtU29keENDTGJzX0tjZFZCeEF0QXZEaGFNYlQtbW1rVmpVcVpXTFdSSW16eVJWOEhDb1lhSnFkN21IVE1LMUhpR3pPRy1ZbEhWTXQ0dFd6d2NraFNWb3dHUHUxVzZyRHAxMFo4eno5QnotdWhpLUdnMlB4Tm1pRFotQjQ?oc=5",
+                    "published_at": "Thu, 24 Dec 2026 04:56:26 GMT",
+                    "source": "Burgos CF",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  }
+                ],
                 "availability": [],
                 "preseason": [],
                 "promotion_history": [
@@ -15369,6 +15361,24 @@
                 "morale": [],
                 "all_evidence": [
                   {
+                    "title": "Sergio Francisco, nuevo entrenador del Burgos CF - Burgos CF",
+                    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZGt6OTQtU29keENDTGJzX0tjZFZCeEF0QXZEaGFNYlQtbW1rVmpVcVpXTFdSSW16eVJWOEhDb1lhSnFkN21IVE1LMUhpR3pPRy1ZbEhWTXQ0dFd6d2NraFNWb3dHUHUxVzZyRHAxMFo4eno5QnotdWhpLUdnMlB4Tm1pRFotQjQ?oc=5",
+                    "published_at": "Thu, 24 Dec 2026 04:56:26 GMT",
+                    "source": "Burgos CF",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Acuerdo para el traspaso de Ignasi Vilarrasa al Burgos CF - Córdoba CF",
+                    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNREkzNUNINlFFcDJYSFJzZ3owemkyYzJtOW1lalNiMXBDaXhqWWlQMGhLdVlWdlM2MVAtckdNS3BYNXpob1dSdGJhX3R5VnFzYjFLYmRIc2JMWUVuU3RLUHhUZmVtSzFhUUh4NmI1WXprWnBVZ21oZm5kSjBXYkF3OGppak45cTdWOEg4WTJodW5MMFFJQi04?oc=5",
+                    "published_at": "Tue, 22 Dec 2026 20:19:51 GMT",
+                    "source": "Córdoba CF",
+                    "category": "signing",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "El Almería tropieza de nuevo y el Burgos se postula al ascenso directo - Diario en Positivo",
                     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNDNjLUhwVGRQMkZhbXZCZDdXcVp3ZFUtUHpic2h3ZVRoWTFRZzV2WVYwNGpvS1pCRmZWREswM1NoNFRpN3p5Q1NZWm5sQWozUG1QSldzYnJHbEVFeVRfRGpBT0hxY1lRMnd5NFhIbHMtc3pIbUd0TWZ2U3JPaU84RjFZQURDaThLWERyNHl3UG9lZV9Gemt6UFNjUVhYNUtCQWNRQlBsQW9CRTI2Tmxqb0pvTmJ6ZjN3T2NzLdIBwgFBVV95cUxNbkZ1NmZINmxWeWs1bFN4dzNpYlRGTlk4VmZna3RhV3dNWTh0ZlIwUGhKSW1sQUlxX1p2aXh2djFMTi1fRE9KQkVHc0lCVW1xRjdlbzNJRzRsNWNqd2hJRXVTbEpSTElXbXhBQURRSmRfNGd1YlhYOU9Qc25PRHRHMFB3eEtXb21uUXYxSEhqWU9iR1d2VFd2emplYkwyWUhURjREWGh1R1RTS1ZoeW9JNWowMWJYVVBjMVNNWENIOHN4UQ?oc=5",
                     "published_at": "Sun, 20 Dec 2026 09:00:13 GMT",
@@ -15389,7 +15399,7 @@
                   {
                     "title": "Ryunosuke Sato recibe la oferta de cesión del Sabadell con Burgos y Tenerife en la misma puja - ElGOLdigital",
                     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWG9KMl9lVG4wS1Z2UjJYeko0c2Y0bDBLOWZTc0hfcTN6dXVlU1ExS0xObElZdll6N1FYWVRMeC1SRUdEcU85SkNaOWVHaWlHOW9IVk5MOF9UUWdxTUk5Y2Mtb3N2Sm1jWmxfOFJwUC04T2tURW92eHVhZEpOeFJCMDluWkZZdkFTdlVKWG16ZEMySVZ2Wmw2dV9QZFg3eHlZSlpj?oc=5",
-                    "published_at": "Fri, 11 Dec 2026 18:45:45 GMT",
+                    "published_at": "Fri, 11 Dec 2026 08:00:00 GMT",
                     "source": "ElGOLdigital",
                     "category": "signing",
                     "fact_status": "reported",
@@ -15430,21 +15440,12 @@
                     "category": "promotion_history",
                     "fact_status": "reported",
                     "evidence_quality": "high"
-                  },
-                  {
-                    "title": "El Burgos cierra su plantilla con la confirmación de Unai Vencedor y sin más salidas - Diario AS",
-                    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQTW1VRTNUU0pYLWJqSHMzdFNyeEE3clhsRDBNcEdSNEdSNHRoQkJpcFZOM2FaY0duamxiR0NHVHJzb3ZpRmZ4dUtpYXY3elA4WW14Z040WXVqdldDOTJJa1dqYUtyZ01OZm54RHY3aFA4VC1LTlY0cjM1ZXM3a3h2OGVnZmRPUlV2TklwSkhxcGgxNW00QXVyeUUzTVlPYTgzMmVaMUhCOWV4d0NSS3YwdFJqZE5NQm5TeFh1LTlKVzhzWHPSAdcBQVVfeXFMUEZqa0NRRThpNkNJQ244X2dlUS1xYUY5ZGNISWtEMHhxaWx5RTVTTkZXZDFkRUZjZkdnSDNKLTdOZTVZQ01rRV9UX05ZOWNZbktsemtpOXVEblgyeFVkdm5UTVZidlZXV3JlUUwxQTNLejRULW9Bd1ZOZmRFend5YXU3ZFBuUDhxS2U1Z1FPazBBUDVLdzcxcl8xYTlIUUVkdHR0LUoteks1U1gtVVllLTQzYnhZeHU5cUpHYzQ4aHdvRTN5TEFiWTMxT3lud0c2VmdLMWVZU0k?oc=5",
-                    "published_at": "Wed, 02 Sep 2026 07:00:00 GMT",
-                    "source": "Diario AS",
-                    "category": "departure",
-                    "fact_status": "confirmed",
-                    "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "1 posibles altas u operaciones; 2 salidas confirmadas; 5 señales de ascenso/descenso"
+                "stale_rumours_dropped": 5,
+                "summary": "2 posibles altas u operaciones; 1 salidas confirmadas; 1 cambios de entrenador; 5 señales de ascenso/descenso"
               },
-              "evidence_count": 12,
+              "evidence_count": 13,
               "analysis_priorities": [
                 "Usar la temporada anterior como base cuando la tabla actual no tenga muestra.",
                 "Valorar altas, salidas, entrenador, bajas y pretemporada por titular, fuente y fecha.",
@@ -15455,9 +15456,9 @@
           },
           "travel_km": 119.2,
           "weather": {
-            "temperature_c": 3.8,
-            "precipitation_probability": 0,
-            "wind_speed_kmh": 6.4
+            "temperature_c": 3.3,
+            "precipitation_probability": 10,
+            "wind_speed_kmh": 17.9
           },
           "referee": {
             "name": "no confirmado",
@@ -15495,7 +15496,7 @@
               "source_items_checked": 5
             }
           },
-          "context_updated_at": "2026-12-25T19:38:22.070202+00:00",
+          "context_updated_at": "2026-12-26T06:16:44.777604+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 72,
@@ -15519,15 +15520,15 @@
               "availability_items": 3,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 21,
-              "season_transition_items": 12,
+              "team_items": 27,
+              "season_transition_items": 18,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (49.4%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue play-off a 4 pts; visitante defiende play-off con 2 pts de colchon | Local: 1 altas/refuerzos confirmados; 1 posibles altas u operaciones; 2 cambios de entrenador | Visitante: 1 posibles altas u operaciones; 2 salidas confirmadas; 5 señales de ascenso/descenso | Real Valladolid CF persigue play-off a 4 pts en tramo medio (must-win 30/100, no perder 30/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (49.4%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue play-off a 4 pts; visitante defiende play-off con 2 pts de colchon | Local: 1 altas/refuerzos confirmados; 1 posibles altas u operaciones; 2 cambios de entrenador | Visitante: 2 posibles altas u operaciones; 1 salidas confirmadas; 1 cambios de entrenador; 5 señales de ascenso/descenso | Real Valladolid CF persigue play-off a 4 pts en tramo medio (must-win 30/100, no perder 30/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -15743,13 +15744,13 @@
             "direct_rivalry_index": 0,
             "home_rotation_context": {
               "risk": "low",
-              "score": 8,
+              "score": 16,
               "reason": "",
               "next_high_importance_fixture": {}
             },
             "away_rotation_context": {
               "risk": "high",
-              "score": 100,
+              "score": 96,
               "reason": "",
               "next_high_importance_fixture": {}
             },
@@ -15774,7 +15775,7 @@
                 "previous_season": {},
                 "coverage": "rich",
                 "lookback_days": 120,
-                "evidence_count": 7,
+                "evidence_count": 6,
                 "signings": [],
                 "transfer_reports": [
                   {
@@ -15827,17 +15828,7 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "availability": [
-                  {
-                    "title": "El Granada se aleja del ascenso directo tras fallar un penalti ante el Girona: así queda la clasificación - Demócrata",
-                    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5RVkpJSE9QTy1wZFBQWVB3NWliSHB5YmdUN3A0Wm1MM2dCNGFDNFBLU2F4d2U0Q2JqUE9wN3hDMmZEazNhUlNSVUUtUEpscDJlSU94OFA1QzJNU1JHT2VTazk4UElhTm85NzI3M0sydXRoYnlWZ0k2NDRfVdIBgAFBVV95cUxNRUhmNDFiZG9CandqdGpiRklwUng1dURpTE04V0VHSGpkTTNJOWRla0VDU1dhYjFScGVmZ0JwZmZsSFRiMUxEWVNSNWV6QW10eXZPRXphYnpUS1NFbUN2dTNELVNlUmlhQ1Y4cWllTG94V0oxNnNjY2dlQlhtaEY2SQ?oc=5",
-                    "published_at": "Sun, 13 Dec 2026 08:00:00 GMT",
-                    "source": "Demócrata",
-                    "category": "availability",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  }
-                ],
+                "availability": [],
                 "preseason": [],
                 "promotion_history": [
                   {
@@ -15890,15 +15881,6 @@
                     "evidence_quality": "medium"
                   },
                   {
-                    "title": "El Granada se aleja del ascenso directo tras fallar un penalti ante el Girona: así queda la clasificación - Demócrata",
-                    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5RVkpJSE9QTy1wZFBQWVB3NWliSHB5YmdUN3A0Wm1MM2dCNGFDNFBLU2F4d2U0Q2JqUE9wN3hDMmZEazNhUlNSVUUtUEpscDJlSU94OFA1QzJNU1JHT2VTazk4UElhTm85NzI3M0sydXRoYnlWZ0k2NDRfVdIBgAFBVV95cUxNRUhmNDFiZG9CandqdGpiRklwUng1dURpTE04V0VHSGpkTTNJOWRla0VDU1dhYjFScGVmZ0JwZmZsSFRiMUxEWVNSNWV6QW10eXZPRXphYnpUS1NFbUN2dTNELVNlUmlhQ1Y4cWllTG94V0oxNnNjY2dlQlhtaEY2SQ?oc=5",
-                    "published_at": "Sun, 13 Dec 2026 08:00:00 GMT",
-                    "source": "Demócrata",
-                    "category": "availability",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "El Granada se mantiene en zona de promoción de ascenso pese a no jugar - Granada Hoy",
                     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPU2JueU5ndVlHNFQxYkYtSzZDNDBSOXFSMVcyNWw2blh2dGRkMFhDOWxFYXZ0NmFGV3k2UFI2VDJudTFGbzFnUTlsMVpBekVjVDZEWUk4dzRyT3NncThHdUcxNjVaUG00RUlGSnJLUkkxb2pyRDJGcnBJRDU4T0ZfSk9kQnVKd0d0blRuYjVKUkZaQWZsbmx1OTNB?oc=5",
                     "published_at": "Mon, 09 Nov 2026 08:00:00 GMT",
@@ -15917,8 +15899,8 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "2 posibles altas u operaciones; 3 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de ascenso/descenso"
+                "stale_rumours_dropped": 8,
+                "summary": "2 posibles altas u operaciones; 3 cambios de entrenador; 1 señales de ascenso/descenso"
               },
               "away": {
                 "team": "Almería",
@@ -16114,7 +16096,7 @@
                 "stale_rumours_dropped": 0,
                 "summary": "3 posibles altas u operaciones; 5 señales de ascenso/descenso"
               },
-              "evidence_count": 18,
+              "evidence_count": 17,
               "analysis_priorities": [
                 "Usar la temporada anterior como base cuando la tabla actual no tenga muestra.",
                 "Valorar altas, salidas, entrenador, bajas y pretemporada por titular, fuente y fecha.",
@@ -16126,8 +16108,8 @@
           "travel_km": 107.9,
           "weather": {
             "temperature_c": 2.7,
-            "precipitation_probability": 1,
-            "wind_speed_kmh": 4.1
+            "precipitation_probability": 12,
+            "wind_speed_kmh": 6.2
           },
           "referee": {
             "name": "no confirmado",
@@ -16155,17 +16137,17 @@
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 6
+              "source_items_checked": 9
             },
             "away": {
               "team": "Almería",
               "items": [],
               "count": 0,
               "verification_status": "sources_checked_no_confirmed_absence",
-              "source_items_checked": 23
+              "source_items_checked": 25
             }
           },
-          "context_updated_at": "2026-12-25T19:38:33.042044+00:00",
+          "context_updated_at": "2026-12-26T06:16:58.413261+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 72,
@@ -16186,18 +16168,18 @@
             "cobertura_cualitativa": {
               "roster_status": "sources_checked_no_confirmed_absence",
               "injury_items": 0,
-              "availability_items": 4,
+              "availability_items": 5,
               "official_items": 0,
-              "match_items": 1,
-              "team_items": 37,
-              "season_transition_items": 18,
+              "match_items": 2,
+              "team_items": 46,
+              "season_transition_items": 25,
               "verified_teams": 2,
               "home_roster_status": "sources_checked_no_confirmed_absence",
               "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (36.6%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local defiende play-off con 1 pts de colchon; visitante defiende ascenso directo con 6 pts de colchon | Local: 2 posibles altas u operaciones; 3 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de ascenso/descenso | Visitante: 3 posibles altas u operaciones; 5 señales de ascenso/descenso | Granada CF defiende play-off con 1 pts de colchon en tramo medio (must-win 43/100, no perder 66/100). Victoria abre colchon en play-off. Derrota deja en riesgo play-off. Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (36.6%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local defiende play-off con 1 pts de colchon; visitante defiende ascenso directo con 6 pts de colchon | Local: 2 posibles altas u operaciones; 3 cambios de entrenador; 1 señales de ascenso/descenso | Visitante: 3 posibles altas u operaciones; 5 señales de ascenso/descenso | Granada CF defiende play-off con 1 pts de colchon en tramo medio (must-win 43/100, no perder 66/100). Victoria abre colchon en play-off. Derrota deja en riesgo play-off. Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (13 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -16624,13 +16606,13 @@
                     "evidence_quality": "high"
                   },
                   {
-                    "title": "La llegada de Albert Sánchez como nuevo entrenador de la UD Las Palmas es inminente - Canarias7",
-                    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcXJaTUxkektkLU9FVTRfMUFNNERuV2x2SG9QSVpHZnhsNl9nN0VuSU9UelhIUnJVeGxrM2VwX0dvU0NsLTZWRkgzb1FfN19JNldleXowMTBkZ19YeHR4amUtVFJBSmpnM2lhMGZ3R2JCS1MzNjdsYlc3dklwOFNKc19PajE2Mm04bENzTkhWdW1kakh4c0xGanEwREx0XzdxeXhOLVNmc05pQzduWEdlV2Ntd3FNN1I3VU5xT3ptYW92UWR5dmfSAcsBQVVfeXFMTlRDNUtRQ1R3aGpOcjFiWHVaRi1STHJFdUVsWC1EWEhIT3JKZEhSQVFHZlRvZmh3X0E2MmFJc0N0Uk81bEdMVEZ6WEg0RFVZUFI0b045RGRhZzRDTE1ERjhmcFRVcVo4WDdGazU5OWpkcUIzZkhrTVROdXpGTGZwUzdDbjFfV1A3b1VVbVI4bm02UmJqWmR3NHJCQ2lfeTl1UHpJc0hxLWpXQmp0LXZxNXY2NGRjLTA4ZXJsZmdvckh2a1hkb2F4NTgtaGM?oc=5",
+                    "title": "El catalán Albert Sánchez, nuevo entrenador de la UD Las Palmas - elDiario.es",
+                    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTFNSTnd1NmlpNUg5TFROdGZQS081OVh1RjJNdkQ2MUZITHp3SnJzRDBfbkllV09RS1E3VG1NOUpNS2gtdi12SmdkVEx2R0ozdGJsV0s0V1l4S1hFVjBqbXZNN1dXVHFDVzBpZGtsOGVNR0JlcVlnd3JFQWdnNjdTZjN2Q1F3RE9Ob1JJTXdYSGhwRTRWZlJCck9TeVVBQmduWVJHQnUtSTVhYTNSMjRfVVRra1pUb3FTM1BN0gHAAUFVX3lxTE9vVEE1QlF5N1FXSHJ0QzJST3pkcDUwUWxpejdnZHVzODVyRTI0a1hBMk9hbzFiTmRjWVFLQXI5Yjh4ZExBWGZMWndtajE1SFZrZ3did2lwQXp6UHhiVlJrVC1nMWFac01ETmdLQ2JLQUxVT01zektlYmY2WU1HYWduN1BiQWFIeXBzREJpNFVNcU5fazZMREc1X3d0dnhvQXJ2ZDFXTkZKSGFDVXdkV1pDTnhjMFN3eV8wc0lYcFVnZA?oc=5",
                     "published_at": "Thu, 29 Oct 2026 07:00:00 GMT",
-                    "source": "Canarias7",
+                    "source": "elDiario.es",
                     "category": "coach",
                     "fact_status": "reported",
-                    "evidence_quality": "high"
+                    "evidence_quality": "medium"
                   },
                   {
                     "title": "OFICIAL | Albert Sánchez Saura nuevo entrenador de la UD Las Palmas - udlaspalmas.NET",
@@ -16642,7 +16624,7 @@
                     "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 0,
+                "stale_rumours_dropped": 3,
                 "summary": "1 posibles altas u operaciones; 5 cambios de entrenador; 1 señales de ascenso/descenso; 1 noticias de plantilla; 1 señales de vestuario"
               },
               "away": {
@@ -16671,7 +16653,7 @@
                   {
                     "title": "Penúltimo partido de pretemporada para el CD Tenerife - CD Tenerife",
                     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOUZBaTg2STRGNDFzOVoxQ2dmQThpU2pNdHdwV0hDT1VCUlVDSnNwbVE1TUIxdEEtWjQ3RENRUjhjSzBEY2Uwd2U3djR0UW1zbDlwQUtJM2QxbzRlMEdVSllBOGpPM3JYVjNxcDROVVlTck92c3VNTmFvN25xTzZDOFRiNTA1XzBTWExKSHBwNS1kbmI3NnFLelB0ZGdIUXVu?oc=5",
-                    "published_at": "Sat, 19 Dec 2026 11:12:51 GMT",
+                    "published_at": "Wed, 23 Dec 2026 17:31:26 GMT",
                     "source": "CD Tenerife",
                     "category": "preseason",
                     "fact_status": "reported",
@@ -16679,15 +16661,6 @@
                   }
                 ],
                 "promotion_history": [
-                  {
-                    "title": "Fallece Santi González, jugador del CD Tenerife en el primer ascenso a la élite - CD Tenerife",
-                    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdGRpOWdTVjFwa3JHT1ppaG1mU2hKMFItUnB1Y0hBREJFaklOVGNoczNTbkptWTA4Z2NsWC1NdTBTcS1feHBuQW83NWdkN3NsRDFfR2lHbFFxUmdhRUdKQlY5alpKZzZvdDBOSlkyeGdvNFNmWHRRcG56cHE2OEFuWmR4MGgwQUR6ckNmMWIwbzFUQ3RlcGtkV1VFdTZJMGhxbHgwTENXbGJoNXhDOThOR2xRRHY1a3UxX3UzM05BZ3VtUQ?oc=5",
-                    "published_at": "Sun, 20 Dec 2026 10:19:54 GMT",
-                    "source": "CD Tenerife",
-                    "category": "promotion_history",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
                   {
                     "title": "Jesús de Miguel, un currante del fútbol madrileño que se convirtió en un héroe del ascenso del Tenerife - MARCA",
                     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNblN0LXFxUEcxdmpsc29pekx5Y0d4azJvQzJ2OTRPeXh2aHRzMjZlOWZ0ZW1iSDNRSDJPaVR1WFMtZ19sUktGQXFoMUVBd1lRSnp1SUViWjhwVDdNNmktS1lOU3lpTUFHbmt2a2NpLUJSSkxDbzRDM1dMNGV6XzdzWFRxNFEzdFhmRkxvMzU2ZUNXNl9P0gGUAUFVX3lxTE9SSDVyNG1xU2NNRUVYUlBDZUlpQ2FEM3ZUWE5LVnFfcEREWHJCbFRFWE12LWdFb1NkUm5Rcm16ZDNjNXVQRjFYUFZqNUh0MGl1YW1UZXV5VEtPVXNLZDY4OWtrb1pvYXNKSUs0S1hHMFlzVU1sUHIzcFVuckE1Mzc1ay1TU1MyQmFlMTNaT25YQUdSd20?oc=5",
@@ -16707,23 +16680,23 @@
                     "category": "squad",
                     "fact_status": "reported",
                     "evidence_quality": "high"
+                  },
+                  {
+                    "title": "Muere Jesús de Miguel, futbolista del Tenerife, tras sufrir un paro cardíaco durante un partido - Enfoque Noticias",
+                    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQmVOMFlpQ2R6NEVVRUFPMlF4M243eTBZN1FZeXZhTUtGd1ZCUVYzT2dvRHVoVlFCdGtmQXVuN2NmYnBvVm9HV1lQWTFYNTJaNDlvMWxFZG1NOER1bnotc2tlTUlpTUdJNUx4dG8xUkZITDczTnY0UUx6V2FPWUotd0plZGNfbDRRSWlnWko5UXBiWEpUWWhsblphNHZQS2V1ZXhnX3lPNDBnZlRvY0kwdG44cF94Z2o4OURZYWxPT0E5MUVCXzlhT2MyV3IzZw?oc=5",
+                    "published_at": "Tue, 03 Nov 2026 08:00:00 GMT",
+                    "source": "Enfoque Noticias",
+                    "category": "squad",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
                   }
                 ],
                 "morale": [],
                 "all_evidence": [
                   {
-                    "title": "Fallece Santi González, jugador del CD Tenerife en el primer ascenso a la élite - CD Tenerife",
-                    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdGRpOWdTVjFwa3JHT1ppaG1mU2hKMFItUnB1Y0hBREJFaklOVGNoczNTbkptWTA4Z2NsWC1NdTBTcS1feHBuQW83NWdkN3NsRDFfR2lHbFFxUmdhRUdKQlY5alpKZzZvdDBOSlkyeGdvNFNmWHRRcG56cHE2OEFuWmR4MGgwQUR6ckNmMWIwbzFUQ3RlcGtkV1VFdTZJMGhxbHgwTENXbGJoNXhDOThOR2xRRHY1a3UxX3UzM05BZ3VtUQ?oc=5",
-                    "published_at": "Sun, 20 Dec 2026 10:19:54 GMT",
-                    "source": "CD Tenerife",
-                    "category": "promotion_history",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "Penúltimo partido de pretemporada para el CD Tenerife - CD Tenerife",
                     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOUZBaTg2STRGNDFzOVoxQ2dmQThpU2pNdHdwV0hDT1VCUlVDSnNwbVE1TUIxdEEtWjQ3RENRUjhjSzBEY2Uwd2U3djR0UW1zbDlwQUtJM2QxbzRlMEdVSllBOGpPM3JYVjNxcDROVVlTck92c3VNTmFvN25xTzZDOFRiNTA1XzBTWExKSHBwNS1kbmI3NnFLelB0ZGdIUXVu?oc=5",
-                    "published_at": "Sat, 19 Dec 2026 11:12:51 GMT",
+                    "published_at": "Wed, 23 Dec 2026 17:31:26 GMT",
                     "source": "CD Tenerife",
                     "category": "preseason",
                     "fact_status": "reported",
@@ -16755,10 +16728,19 @@
                     "category": "squad",
                     "fact_status": "reported",
                     "evidence_quality": "high"
+                  },
+                  {
+                    "title": "Muere Jesús de Miguel, futbolista del Tenerife, tras sufrir un paro cardíaco durante un partido - Enfoque Noticias",
+                    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQmVOMFlpQ2R6NEVVRUFPMlF4M243eTBZN1FZeXZhTUtGd1ZCUVYzT2dvRHVoVlFCdGtmQXVuN2NmYnBvVm9HV1lQWTFYNTJaNDlvMWxFZG1NOER1bnotc2tlTUlpTUdJNUx4dG8xUkZITDczTnY0UUx6V2FPWUotd0plZGNfbDRRSWlnWko5UXBiWEpUWWhsblphNHZQS2V1ZXhnX3lPNDBnZlRvY0kwdG44cF94Z2o4OURZYWxPT0E5MUVCXzlhT2MyV3IzZw?oc=5",
+                    "published_at": "Tue, 03 Nov 2026 08:00:00 GMT",
+                    "source": "Enfoque Noticias",
+                    "category": "squad",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "1 posibles altas u operaciones; 1 señales de pretemporada; 2 señales de ascenso/descenso; 1 noticias de plantilla"
+                "stale_rumours_dropped": 9,
+                "summary": "1 posibles altas u operaciones; 1 señales de pretemporada; 1 señales de ascenso/descenso; 2 noticias de plantilla"
               },
               "evidence_count": 16,
               "analysis_priorities": [
@@ -16771,9 +16753,9 @@
           },
           "travel_km": 115.8,
           "weather": {
-            "temperature_c": 17.5,
-            "precipitation_probability": 15,
-            "wind_speed_kmh": 14.1
+            "temperature_c": 17.6,
+            "precipitation_probability": 1,
+            "wind_speed_kmh": 18.2
           },
           "referee": {
             "name": "no confirmado",
@@ -16839,7 +16821,7 @@
               "source_items_checked": 12
             }
           },
-          "context_updated_at": "2026-12-25T19:38:53.965685+00:00",
+          "context_updated_at": "2026-12-26T06:18:15.202815+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 75,
@@ -16860,18 +16842,18 @@
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
               "injury_items": 3,
-              "availability_items": 7,
+              "availability_items": 9,
               "official_items": 0,
               "match_items": 1,
-              "team_items": 27,
-              "season_transition_items": 16,
+              "team_items": 38,
+              "season_transition_items": 28,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "sources_checked_no_confirmed_absence",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (44.9%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue play-off a 5 pts | Local: 1 posibles altas u operaciones; 5 cambios de entrenador; 1 señales de ascenso/descenso; 1 noticias de plantilla; 1 señales de vestuario | Visitante: 1 posibles altas u operaciones; 1 señales de pretemporada; 2 señales de ascenso/descenso; 1 noticias de plantilla | Las Palmas persigue play-off a 5 pts en tramo medio (must-win 17/100, no perder 23/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (15 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El local es favorito para las casas de apuestas (44.9%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue play-off a 5 pts | Local: 1 posibles altas u operaciones; 5 cambios de entrenador; 1 señales de ascenso/descenso; 1 noticias de plantilla; 1 señales de vestuario | Visitante: 1 posibles altas u operaciones; 1 señales de pretemporada; 1 señales de ascenso/descenso; 2 noticias de plantilla | Las Palmas persigue play-off a 5 pts en tramo medio (must-win 17/100, no perder 23/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (15 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -17155,6 +17137,15 @@
                 ],
                 "coach_changes": [
                   {
+                    "title": "Raúl González Blanco, nuevo entrenador del Real Oviedo - VAVEL.com",
+                    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOHhIUWRfVXhQQmJVV080QTJXY3Jua2hZb1ZOSk9sTFB5bWVjRDZQX3pTQmJaMWctVTlSbTk1Zm0xaTZOMkRDdzdZX25hM3ZMZGhnR1I1N2ktVXpzcnV1NmZiRkxfWjdDSWgwc3ZEZWJuaXVnMmJoY1dDVWVPcjVHM3lGS1RSZ05Wa1J0cEdSYWwwX3hfdkRIZVRvbzNoWDdGMUFYREpHV0d4Sk92N08yRkRJOEttU2JtS2tIdF9B?oc=5",
+                    "published_at": "Tue, 10 Nov 2026 08:00:00 GMT",
+                    "source": "VAVEL.com",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "Raúl González Blanco es el nuevo entrenador del Real Oviedo - Tribuna de Palencia.",
                     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOa2J6VWdNV3VoQUZaWFNPTko0MzB6RmE4R0lZdnprWkdvcFFUdGVBTXJWZFRZTklWeDNWN3lVWHA5WmE4YjJlVmJndzJUbWxTdG4tQmlpSzdSV3RlZUVVUjltdlp0RnFSOFJhTVEycXdPMDV4Q1NhQ0tQQnMtTHJPVWVXR3RPZlB5MW9QTEtqbHhHZkpFVWVZMnpkSkRIX2dkZE45TUhNV0lIbkk?oc=5",
                     "published_at": "Tue, 10 Nov 2026 08:00:00 GMT",
@@ -17166,15 +17157,6 @@
                   {
                     "title": "Raúl, presentado como nuevo técnico del Real Oviedo: \"Pelearemos por el objetivo, que tiene que ser estar en Primera\" - La Nueva España",
                     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOU215UGl2akZYUkp2UzF4bi1NV1dwS2d5eW1YOGlWcmJra1dMemlVSkxybmhiZV83NFBXT3BsQ05adER3Z1poeXhZM3ZGQ1ZzWGMxT1pPYmwxQlBLNVlWNk5fYldFOE1KcUppTWtrb0VJTEN5Rl9xUUdXNDVIcmpWTzZ5d1VJckQzUWV0cU13Y29pUWk2a3fSAZsBQVVfeXFMTThfcjhaNnExSF9BMFhGeUh2aDZJV01qY05xQ1NwWGlFOHlGNzN2RUxuSFR3c1p4ZHkxWjNIRjN4cnlyTWZoNjNnTXlIaGtYdGxKcHotakRjTnVFNjZRNDJ2empqVi1rNHk0TTNzdUQ3dWNIRGJaSm1rMFktWG9yVC1sYjRQNWxNR0FPWVkyNDFqWnF5ZFlTeGtLdDg?oc=5",
-                    "published_at": "Tue, 10 Nov 2026 08:00:00 GMT",
-                    "source": "La Nueva España",
-                    "category": "coach",
-                    "fact_status": "reported",
-                    "evidence_quality": "high"
-                  },
-                  {
-                    "title": "Así es Raúl González, nuevo entrenador del Real Oviedo: muy práctico y pendiente de los detalles - La Nueva España",
-                    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcDcwTGZFdE1uVldaVF9zLVNINzNxZWZvOFRfWXZ5SFhTS1ZWQ0NWaFZ3RUJQSkpUYzNzTzNzX0xXN2JQR2ItanlqSHFUN0pFLUp4UU9pRzhsbmZLWl9iVFpsTUFpaGIySFF3aVRWbFdESmpxSGpNc2hIV3pLMGYyallYeDVUVEhBUDVDUTVpVUdHeWPSAZgBQVVfeXFMT1l5LXl3YWRIMXV2aUVZdjcwUENtdGxJT01jZnMxVDZfR2V0QV9sbHJkLXJPYlBqM1ZmNDB3akpfWWczOXNocHl6dkNNQ2htVzYzYlFIVkdmS1YxZ0d1eUFyY25jRHdBTlpyX3FPTkZaUG1qQ2NSNUNWdDh0a1JqbGNUS0ttQ1JxNnlzNGlhMWQ0WnFGN2hwTHg?oc=5",
                     "published_at": "Tue, 10 Nov 2026 08:00:00 GMT",
                     "source": "La Nueva España",
                     "category": "coach",
@@ -17216,6 +17198,15 @@
                     "evidence_quality": "medium"
                   },
                   {
+                    "title": "Raúl González Blanco, nuevo entrenador del Real Oviedo - VAVEL.com",
+                    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOHhIUWRfVXhQQmJVV080QTJXY3Jua2hZb1ZOSk9sTFB5bWVjRDZQX3pTQmJaMWctVTlSbTk1Zm0xaTZOMkRDdzdZX25hM3ZMZGhnR1I1N2ktVXpzcnV1NmZiRkxfWjdDSWgwc3ZEZWJuaXVnMmJoY1dDVWVPcjVHM3lGS1RSZ05Wa1J0cEdSYWwwX3hfdkRIZVRvbzNoWDdGMUFYREpHV0d4Sk92N08yRkRJOEttU2JtS2tIdF9B?oc=5",
+                    "published_at": "Tue, 10 Nov 2026 08:00:00 GMT",
+                    "source": "VAVEL.com",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "Raúl González Blanco es el nuevo entrenador del Real Oviedo - Tribuna de Palencia.",
                     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOa2J6VWdNV3VoQUZaWFNPTko0MzB6RmE4R0lZdnprWkdvcFFUdGVBTXJWZFRZTklWeDNWN3lVWHA5WmE4YjJlVmJndzJUbWxTdG4tQmlpSzdSV3RlZUVVUjltdlp0RnFSOFJhTVEycXdPMDV4Q1NhQ0tQQnMtTHJPVWVXR3RPZlB5MW9QTEtqbHhHZkpFVWVZMnpkSkRIX2dkZE45TUhNV0lIbkk?oc=5",
                     "published_at": "Tue, 10 Nov 2026 08:00:00 GMT",
@@ -17232,18 +17223,9 @@
                     "category": "coach",
                     "fact_status": "reported",
                     "evidence_quality": "high"
-                  },
-                  {
-                    "title": "Así es Raúl González, nuevo entrenador del Real Oviedo: muy práctico y pendiente de los detalles - La Nueva España",
-                    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPcDcwTGZFdE1uVldaVF9zLVNINzNxZWZvOFRfWXZ5SFhTS1ZWQ0NWaFZ3RUJQSkpUYzNzTzNzX0xXN2JQR2ItanlqSHFUN0pFLUp4UU9pRzhsbmZLWl9iVFpsTUFpaGIySFF3aVRWbFdESmpxSGpNc2hIV3pLMGYyallYeDVUVEhBUDVDUTVpVUdHeWPSAZgBQVVfeXFMT1l5LXl3YWRIMXV2aUVZdjcwUENtdGxJT01jZnMxVDZfR2V0QV9sbHJkLXJPYlBqM1ZmNDB3akpfWWczOXNocHl6dkNNQ2htVzYzYlFIVkdmS1YxZ0d1eUFyY25jRHdBTlpyX3FPTkZaUG1qQ2NSNUNWdDh0a1JqbGNUS0ttQ1JxNnlzNGlhMWQ0WnFGN2hwTHg?oc=5",
-                    "published_at": "Tue, 10 Nov 2026 08:00:00 GMT",
-                    "source": "La Nueva España",
-                    "category": "coach",
-                    "fact_status": "reported",
-                    "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 0,
+                "stale_rumours_dropped": 8,
                 "summary": "2 salidas confirmadas; 1 posibles salidas; 3 cambios de entrenador"
               },
               "away": {
@@ -17273,15 +17255,6 @@
                     "category": "departure",
                     "fact_status": "confirmed",
                     "evidence_quality": "high"
-                  },
-                  {
-                    "title": "José Albert ya tiene nuevo destino: el CD Castellón confirma su salida - Castellón Diario",
-                    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNanZFUUpZSWdRMXVISjh2Yk9XTmFDcWlaSWc1UllsQURwYkYwWWpiLTFEUk5OeW9wRld2N0d2YmU4N3lLdDlPeUc1ajM2c0Nlb0E0WDVrUHlwTURFM3pmMjlIeU14Ml9CdkJJZzRxeGEwaTZ0ZEdZQUItRC1xdDhhaEZnVUhIZHUxUlBYNWwtcEtPU3REV0lPdkxYbUFJSFk?oc=5",
-                    "published_at": "Sun, 30 Aug 2026 07:00:00 GMT",
-                    "source": "Castellón Diario",
-                    "category": "departure",
-                    "fact_status": "confirmed",
-                    "evidence_quality": "high"
                   }
                 ],
                 "departure_reports": [
@@ -17306,7 +17279,17 @@
                     "evidence_quality": "medium"
                   }
                 ],
-                "availability": [],
+                "availability": [
+                  {
+                    "title": "UD Las Palmas: estreno de Juan Manuel Rodríguez ante el Castellón con ocho bajas - Canarias en Pleno",
+                    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBhajM3c2t2NTBOdTRwajJwODZPSG80MWlIem5xZWl6dlMyWi02OWwzdGdaRkVHblZoVllfNE5vTzZUSmV6U0tPWmtibWV2WThUdHFUY1hQWXN4Q0NtZWVmZWl3UDVVNmZOVXFydFAxQlY?oc=5",
+                    "published_at": "Fri, 16 Oct 2026 07:00:00 GMT",
+                    "source": "Canarias en Pleno",
+                    "category": "availability",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
+                  }
+                ],
                 "preseason": [],
                 "promotion_history": [
                   {
@@ -17386,6 +17369,15 @@
                     "evidence_quality": "medium"
                   },
                   {
+                    "title": "UD Las Palmas: estreno de Juan Manuel Rodríguez ante el Castellón con ocho bajas - Canarias en Pleno",
+                    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBhajM3c2t2NTBOdTRwajJwODZPSG80MWlIem5xZWl6dlMyWi02OWwzdGdaRkVHblZoVllfNE5vTzZUSmV6U0tPWmtibWV2WThUdHFUY1hQWXN4Q0NtZWVmZWl3UDVVNmZOVXFydFAxQlY?oc=5",
+                    "published_at": "Fri, 16 Oct 2026 07:00:00 GMT",
+                    "source": "Canarias en Pleno",
+                    "category": "availability",
+                    "fact_status": "reported",
+                    "evidence_quality": "high"
+                  },
+                  {
                     "title": "Oficial: el CD Castellón consigue la cesión de un joven talento del Brighton - Superdeporte",
                     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSWhNNHNmYnFfLUZ1eENFNm1uOFU5a2kwaE1fVV9nWjFSMHNUUkJqY2JwY0ZlbDQ4ekRyanZOa2E2cWNnaW95bk84QTQ0VzBzQXV3UlRrdkdVc1cyV2ZpZE5MTExuZ0xfbmMyRnhWbzk5aTBDVVR2NHVhel90eU9xY1B2QWIwMWVyZDNFUXl4dElMR2JIa2xXUUFtbWZuN0ZPRUNxYi1RWTZGODR0NWQ3eXNXRVY5V2x0ck1Vbi1rZEg3UEXSAcgBQVVfeXFMTVVwT3QzVWpOYjc4R2JVZnhOYXpYTy1wNlYwczdCUER1MmdXcmJyUTM3SkJ5ODZWV0hyajdhLUlpMEhQMG9YQUt3aGw4QTZvUTF0SmJXTjlrM2EtWjRoWHJWNEZwcjhJNklob3hjdDZsT1AwcTRlTXBzZnJfZldiekZ4SUVoOTJySlZxWkRZU2hHb1RlVUFrc1lfQmx3dU5aeTVheUlCblE5bXc2R0Q3TTRtcG1FRjNYalRxRzNfME5sQTlDVVEyT2E?oc=5",
                     "published_at": "Tue, 01 Sep 2026 07:00:00 GMT",
@@ -17402,19 +17394,10 @@
                     "category": "departure",
                     "fact_status": "confirmed",
                     "evidence_quality": "high"
-                  },
-                  {
-                    "title": "José Albert ya tiene nuevo destino: el CD Castellón confirma su salida - Castellón Diario",
-                    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNanZFUUpZSWdRMXVISjh2Yk9XTmFDcWlaSWc1UllsQURwYkYwWWpiLTFEUk5OeW9wRld2N0d2YmU4N3lLdDlPeUc1ajM2c0Nlb0E0WDVrUHlwTURFM3pmMjlIeU14Ml9CdkJJZzRxeGEwaTZ0ZEdZQUItRC1xdDhhaEZnVUhIZHUxUlBYNWwtcEtPU3REV0lPdkxYbUFJSFk?oc=5",
-                    "published_at": "Sun, 30 Aug 2026 07:00:00 GMT",
-                    "source": "Castellón Diario",
-                    "category": "departure",
-                    "fact_status": "confirmed",
-                    "evidence_quality": "high"
                   }
                 ],
-                "stale_rumours_dropped": 0,
-                "summary": "1 altas/refuerzos confirmados; 2 salidas confirmadas; 1 posibles salidas; 1 cambios de entrenador; 3 señales de ascenso/descenso"
+                "stale_rumours_dropped": 4,
+                "summary": "1 altas/refuerzos confirmados; 1 salidas confirmadas; 1 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 3 señales de ascenso/descenso"
               },
               "evidence_count": 14,
               "analysis_priorities": [
@@ -17427,9 +17410,9 @@
           },
           "travel_km": 399.9,
           "weather": {
-            "temperature_c": 6.1,
-            "precipitation_probability": 44,
-            "wind_speed_kmh": 14.8
+            "temperature_c": 6.5,
+            "precipitation_probability": 35,
+            "wind_speed_kmh": 5.8
           },
           "referee": {
             "name": "no confirmado",
@@ -17467,7 +17450,7 @@
               ],
               "count": 1,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 17
+              "source_items_checked": 18
             },
             "away": {
               "team": "CD Castellón",
@@ -17500,13 +17483,13 @@
                   "published_at": "Tue, 22 Dec 2026 17:32:48 GMT"
                 },
                 {
-                  "player_name": "Amir Saipi",
+                  "player_name": "Saipi",
                   "verificado": true,
                   "status": "out",
-                  "headline": "Amir Saipi, baja de última hora para el Castellón-Granada: Consulta la lesión del meta albinegro - El Periódico Mediterráneo",
-                  "source": "El Periódico Mediterráneo",
-                  "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX3BTdGpWTTFSRjF4MWlmemw3bW5UYWdrdGVmeXVYaTVMc1BYWjRxdjlsb2x3WWJRWG94M1Jtc2dfb0NnckFsaFR0MjBFZF9yajNVVENxTEZmUlRKbk1YRGFwMWxZaWhJUnpVYk5TMEhNWGs3Z2NLaTNheEZfNWt4eUdLWFNaUW1OTzlvckhua2tTdE5lQ3dHNXY4LVlXWWRjOFRsdXBrRXBJQdIBrwFBVV95cUxNbDVxcFByUGpwWHA0cDBhNHdUbnBBVFNBQ0Q3Q3VfQ2xFSVM5a2R4MWFZajBmbEZzZGRpWFJmTXpYdW00NEsyTmk3c3VxcTRSblRDUHNkdmRMVzNHQV9IZnNtS1FocDN4Y2plTkxwaUNPMVkwNlg1ZVd4Y1hIQnM0LXYzNVA4NW00dzZiTHNSZUkwZm9JXzZiNmhGSU5vQkNid1Z1enI4MkxEVnc5UTJz?oc=5",
-                  "published_at": "Sun, 20 Dec 2026 19:11:44 GMT"
+                  "headline": "Saipi, baja en el Castellón por una lesión de rodilla - Cadena SER",
+                  "source": "Cadena SER",
+                  "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQb19ZN1JpLUVxSXpMRVNlRHRfUFhYcjdiOTJZX2JVRkIwZDVLLVRVZG5RNHJVQkFyRE53TmF2V1BxeWFRX1ZBcVY0bmpobUFJa2xhVWdrTFhEZFZpTWpaOWZCdlNxOUQxUVdQSVQ4MDhJR0tQSXU5UnNOc19velpyT0E3dkhFa3gwbl81cS1RQ1dzNURoSHFESlEzc29mOWx2aGJxNFRqaGlKckdhaTQwUFVPSFIxUDk4UzlrQ1hpemHSAdQBQVVfeXFMTVI4clpQend6bXNTbVlJSW0yUklNeG9wT3RmQmUxakRka0FUWE13TnVyR2FmZ1hvekozMGVkV2pzX3dWMXFOemxhdHo3dVBETHRDd1ZicG9kZmxLVC02Z0ZtS05hclBSWXlrYWF6TzBNRUtJc1VCWUl3aVBZLVdYcURJeU1DbmlObi1YV3hvRXllbU90Mm85NTNhMmhFTTVGdmc3aWNTVUgzVlp3NUxuMVhZQVZUNkEyN1dQY3BkOEs4aFlxanloWmpUbEhaSlNIUE9FVjk?oc=5",
+                  "published_at": "Sun, 20 Dec 2026 19:54:14 GMT"
                 },
                 {
                   "player_name": "Consulta",
@@ -17520,10 +17503,10 @@
               ],
               "count": 5,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 14
+              "source_items_checked": 13
             }
           },
-          "context_updated_at": "2026-12-25T19:38:43.130643+00:00",
+          "context_updated_at": "2026-12-26T06:17:59.261038+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 75,
@@ -17547,15 +17530,15 @@
               "availability_items": 16,
               "official_items": 0,
               "match_items": 0,
-              "team_items": 41,
-              "season_transition_items": 14,
+              "team_items": 53,
+              "season_transition_items": 26,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (49.4%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue play-off a 6 pts | Local: 2 salidas confirmadas; 1 posibles salidas; 3 cambios de entrenador | Visitante: 1 altas/refuerzos confirmados; 2 salidas confirmadas; 1 posibles salidas; 1 cambios de entrenador; 3 señales de ascenso/descenso | Oviedo persigue play-off a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (49.4%), pero el publico de Loterias lo infravalora (0.0%). El favorito podría estar infravalorado en la quiniela. | local persigue play-off a 6 pts | Local: 2 salidas confirmadas; 1 posibles salidas; 3 cambios de entrenador | Visitante: 1 altas/refuerzos confirmados; 1 salidas confirmadas; 1 posibles salidas; 1 cambios de entrenador; 1 bajas/disponibilidad; 3 señales de ascenso/descenso | Oviedo persigue play-off a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario próximo equilibrado, sin presión de conservar fuerzas. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         },
         {
@@ -18032,32 +18015,14 @@
                 "previous_season": {},
                 "coverage": "rich",
                 "lookback_days": 120,
-                "evidence_count": 11,
+                "evidence_count": 14,
                 "signings": [],
                 "transfer_reports": [
-                  {
-                    "title": "¿Quién es Kerolin Nicoli? La jugadora por la que el FC Barcelona pagó el millón e hizo historia con su fichaje - DAZN",
-                    "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQllqTDhZaS15QkN5dGc5Z3RGVlNscDNOOVNiZ2gyVUZfVTBMdmVsZkFOblF1UnEwaWlWS2JfbmxZUjNxcFVHYldiRk52YmVLamF5d19qNURTNmdSY3BtLUYySFdjdTc1QVRueDVxSDRCQnVuVFM3QW5pTlRrb2JRXzVYWFRmTlA2TGRhcEVhMjIzWEZuQWk2djNlNXVSVWJzUFY0dGRDV3V5aHBaLUtMc3Q2bXpPVGs3NnE5V0g1ZVBEaldndGdJUFczeUhjVGFwbE0xdU1oN2M?oc=5",
-                    "published_at": "Wed, 23 Dec 2026 16:37:13 GMT",
-                    "source": "DAZN",
-                    "category": "signing",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
                   {
                     "title": "Italia apuesta fuerte por Balde: nueva oferta por su fichaje y decisión firme del Barcelona - El Desmarque",
                     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTV9DM3FYWWg0RXctYVE0VWcweExPdkpQWW5YSmh0dlZtWGVOQUlNb3hzX0dMQnhjSTFWOEE2WkNuM2ZUcGhVdnotSHJTX2QyX295Y3k1ZWppNTFvMFdhUzNzcVF0N3R4cUg3OVRwM1JMbFEyT0RZZmFnejdVNThqVmhScFBlaWZOYjVweGpKYUlSTlBFX1RpdHFsQURRMFdNTkFrOHgtb25MQUxkNlhsdXBZSmlXNlBoQ0dmUFZMbw?oc=5",
                     "published_at": "Mon, 21 Dec 2026 11:48:01 GMT",
                     "source": "El Desmarque",
-                    "category": "signing",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "Los dos obstáculos del Barcelona para fichar a Haaland en un futuro - ESPN Deportes",
-                    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUE9Pc3lhVEV1ZFd4U3czb2tqVDZnR2VncHdXTzg2ZmpuSG5FR3NBNHdITTdfaWVMMXdjeGxrOVY0ajM3UHF1d1AzVExEeTF1emR0VGY4U1UwQ3U2Z3ZrYXFmWW1XQzc5RGtNYnp0aXlrZllKSzRzRTZzOUpOdWpDT0ZHUWpWN1hGT2RoSktkUUNCcGJFWG14cTV1b3hITkljUlV1RjR0T1Z5WTQ?oc=5",
-                    "published_at": "Fri, 18 Dec 2026 15:44:00 GMT",
-                    "source": "ESPN Deportes",
                     "category": "signing",
                     "fact_status": "reported",
                     "evidence_quality": "medium"
@@ -18095,30 +18060,67 @@
                 "departure_reports": [],
                 "coach_changes": [
                   {
-                    "title": "Francis Bravo, el nuevo entrenador interino del Málaga que ya ganó al Barcelona como jugador - OkDiario",
-                    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQOFIxZ1RKaVJHNl9PMUNrbUY3M3ZfaTBPV04xNFVIeDF6ZlU2eDFzbXRJalFDVU1jYlZsZlp0VEMyNkV5S1FlOVItOTl2Z3RLN3BKU3BuUEROSE83ZUtaeXZGZjFWTS1rNEJvcDR4dTFTc1F0MS1PVVlmTEEydlQxTmFNczRSR2tyYmwzWFRxblJaY3RqUUJJMjFkSzhpOF8yVU9Sd0hUMTV6TndJX0FiNTRzZDJrQXVwZDAybXloOEx0Z9IBxwFBVV95cUxOMkM1YTRzZ2FzVkZuU3dSc0FVcFB3NERfTzYxaWZhNXlabTBqbHJuQzR2RElvRHU3Nzh2b2hTeUJwY0F6X055M2ZJN3UxUmJCODBpOEpGYmNLOVJXNU1xTEtQQ1I0dnliQ1BuMndkQ2RzZnppMGFDczVNVmU2MEZ1RHNDSzVNbUZ3dFpLQkV6WDdYWllrcmJYOVIwQUNpVEd2Y2lqQTE5WjVmaWFILTNQX0RlbDg3Vy1aTU5pTk1XWjN3alhCNjQw?oc=5",
-                    "published_at": "Fri, 11 Dec 2026 08:00:00 GMT",
-                    "source": "OkDiario",
+                    "title": "Barcelona anuncia al uruguayo Mauricio Larriera como su nuevo entrenador - Afición Central",
+                    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbFJHUExWam42Tkk2Y3FNVjJINENLc29wYVgwV0RtTDFsS3ZVeklINHY5UkVHZTdiRm1ocGJ5ZUdIQlYxOWx5clpwdjJqVERFWFlyTXV0MlREM2Vyc2VzZHVWWUpCeXJWNV9OX200ajJvaWxSX2l5dDdKTmtXMGZrZ0RiOFZncGIwdjlEMWpIV0E3UnlGRUE?oc=5",
+                    "published_at": "Sat, 26 Dec 2026 01:48:45 GMT",
+                    "source": "Afición Central",
                     "category": "coach",
-                    "fact_status": "reported",
-                    "evidence_quality": "high"
+                    "fact_status": "confirmed",
+                    "evidence_quality": "medium"
                   },
                   {
-                    "title": "Hansi Flick, entrenador del Barcelona: «No conocemos la filosofía del nuevo entrenador del Málaga CF» - La Opinión de Málaga",
-                    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQei1qdnNXWGpzY0RhTUswTXFISF95X0ltSWh1UHhUYWhlYU5nc3VPWGc5ZHBCNGFnOGloZEtSOXViQVZJd3VicW9XU0hPd3Y3aXVnUFR0TTRTcHZLWk85WWtlNllvNHBEcmk2Nl9sTDVRMEhyemdzOS1hS25GeW92SXpVUzZ6cWlVN0FkV1NhQ3NWNjc3bFBMNDkyd0FJNnlnY3RwOW4zaG1wb1FDcnVZ0gG0AUFVX3lxTE5UWVJmWGZ4R2FzR2dpU3N0SFVOdHNFUk90YXVlS3pXYmU0Q3BvQ251UGNNYlpsZUVlMmdUSEdOcUgzN0Y4bDlMeTBGbGcwQThJWlczcUx3UjNMQ2N1OWNsbldPQmdvQm1aMGJXU3AwcjJnWXNpenJnWGtEcm1vbloxN3FJYmJTLUZ6VE9xQlJFbndJZ0NCaVVXRFdHQmJSRmpuQmtGdjBBUEFEX2xfNWNZYUtoWg?oc=5",
-                    "published_at": "Fri, 11 Dec 2026 08:00:00 GMT",
-                    "source": "La Opinión de Málaga",
+                    "title": "Así es el estilo de Mauricio Larriera, el nuevo entrenador de Barcelona para 2027 - ESPN Deportes",
+                    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPR1R2aXlHZlh3YnRrTFFPQUZrQ0xSUzdvQ1dZcFhOdVFBOVNndHRxemFEVU1yeHJtMjZVakNJTlkxdGhoTU50Qkl0Y0tFcVpfYjNPVkw0dUg3dm9UNTFtWnQ5SHZJWUVzOGZLOFRhRTN5dnhqdFRxWEhMMEVpSi0wUG1QZFppeVMyUWM2bXJjNWpLX3RaSWNsa0prcnZvX3EyZVRJNURQa2VGT1lLYV80RHRTemZ3TWhyWUtEcG13?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 23:30:00 GMT",
+                    "source": "ESPN Deportes",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "(VIDEO) Mauricio Larriera fue oficializado como nuevo entrenador de Barcelona SC - ovacion.pe",
+                    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNajhqQzl2Qm8tTmZZel9LcWdycFdGQWhxTEVoVWJ5QU1IZ3UwbVF6aW9TTktvLWtQY05sU2Rjd3pWRGt3T3IzNTRuWnc0N2hOTTIzay15TzY5QzBIUk90MWYzN2J4cUZlR1RwUzR4MUFYYTNjRGN4UzljRGtmaFk2VGtYSDB1OE1RaThneTZrbDRKeTJORXhuckVtVC1tVWY1YXZ5SkhrYl9ZUEVRMlR0MlduNGhQSk0?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 22:56:47 GMT",
+                    "source": "ovacion.pe",
+                    "category": "coach",
+                    "fact_status": "confirmed",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Mauricio Larriera, nuevo entrenador de Barcelona SC: el primer fichaje de Rafael Verduga - Diario Extra",
+                    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWUFnNXFpMnV2bHlTckJxMm1CWkFMNmZ6UHlfWHRMWVB0djNiTzZkeFlqV1hvY3gtQ0hiLUIwNzNPY3paRklJMGRFdjhialg2cFcwd1NnZi03MWxJOWl0cTF5TVl0ZnE0N1VyelM4aUtIaWttcmtraHRFTFRScldQdXlTQlg2SnRWYlZERkJtVUJjTW1FOUFYQzNYSlJFZGNjWlZMN3J5Zk9YRlZiR2RJSTZ0SHdmVzZPTTM0WmhrQ2JWWHFzcFHSAcsBQVVfeXFMTXVFc2hQLXFUand2ZUlXX3k2N3haYXVtNEhPNFlDOFhSa3k5Tm1qeUVvWW5OLVpXNmhudU45WWtsbkRrTnJYQUFfS1N1VXJwWk9OcjhOWVk5cUhTRVlIbjRkUlJMTDdoc2pWQ3E5OWhrdzI5TW81UTNidWFENVRaT3NCRzRySVlTYmRTTVBVSWZrUVp6cUtTLXpNOW95OVBYMW4tZU1haURwOXRqc0tBa0t6WWxmU3dqNlRVVzZoTnVCSHBSdHNwZ1dpaFU?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 21:26:08 GMT",
+                    "source": "Diario Extra",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Mauricio Larriera es el nuevo entrenador de Barcelona - Vistazo",
+                    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTVAxN1YyYU50YW5wbkxNMlg1aEN3c3Vyd3puMHlkTmZhRG9YRk15RjBrcWFBNmZobkh2RTZ5NzlzdGp3V0Vfck5nNG1rR2p3cktUQi0zeTR4NDRUZ09tZUI1cDd3OGlPMEZQVjdPbTNhZzNSRnNXeno4aTN3ZWJrb053SnJVRmNtaUxHRVZVb25Cbl84d1NreWJHcm9wbWxH0gGmAUFVX3lxTE1FTngzUV82dWFoeDQzdXFHcXNobUpiRWtrcEdab20zODFzSkZmcFJfUUJya2JnV056emxrdEJRY1FXN0NfMmhBTlk3VTBtX1pLNmZmQ2NBU0tETWliRTNHY0JnZ0Ezamt2RnQ5N3FWczAzWGp1VXRoalBkdWR5ZmFtZXZMSDNWTHJVSFhCY09OM0ZLY0lLUzdCQ1NKZGpzd3lpR1h5Wmc?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 16:02:45 GMT",
+                    "source": "Vistazo",
                     "category": "coach",
                     "fact_status": "reported",
                     "evidence_quality": "medium"
                   }
                 ],
-                "availability": [],
+                "availability": [
+                  {
+                    "title": "FC Barcelona lesiones: jugadores lesionados y sancionados hoy - DAZN",
+                    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZTViRE5QeUQwOWVzZ3kwMzJMbnEyTE1ieTRGX1o1TUItbDF3emVUQTJfeUl6cHd3WG1NcmVWVUFOQ2dMOGpQendOcE0xZUdYcmUxcFh6LXBTREsyTTNIZGdZR2Z2SDl1TmpYaGVqUGZnX2RhNl9Xa0N3eXE1ZlNxR2RTT1pmQi0zVFR4ZXRDQ252Y0poem41WktmQ3ZqRGViUGUtM3NQUQ?oc=5",
+                    "published_at": "Sat, 19 Dec 2026 22:05:50 GMT",
+                    "source": "DAZN",
+                    "category": "availability",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  }
+                ],
                 "preseason": [
                   {
                     "title": "El Salvador podría recibir al Barcelona para un amistoso - La Prensa Gráfica",
                     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcy1lbE5vcW55Y3ZWYU9lb3FBUE1ZU3gycHRxcWpCWXQ2RDM1clpnaDhnMFhDUmNJOGpMXzJHa1pxVTlTSHBJbHRMdkN2bEVXTGw3RTFJZDdySjFfV1NIVDNWUkwtb1h5dXJ3SU5vbkhCSVVTMDQ2RjJoX3pRTl9ycGxTYlRESndWOG9kQ21WMUg0emNmQnpMd2VXUk5fVFViWE9YSnV0UU56UUIyT0thcmRlRWlkZDQ?oc=5",
-                    "published_at": "Thu, 17 Dec 2026 17:44:00 GMT",
+                    "published_at": "Thu, 17 Dec 2026 08:00:00 GMT",
                     "source": "La Prensa Gráfica",
                     "category": "preseason",
                     "fact_status": "reported",
@@ -18140,21 +18142,66 @@
                 "morale": [],
                 "all_evidence": [
                   {
+                    "title": "Barcelona anuncia al uruguayo Mauricio Larriera como su nuevo entrenador - Afición Central",
+                    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbFJHUExWam42Tkk2Y3FNVjJINENLc29wYVgwV0RtTDFsS3ZVeklINHY5UkVHZTdiRm1ocGJ5ZUdIQlYxOWx5clpwdjJqVERFWFlyTXV0MlREM2Vyc2VzZHVWWUpCeXJWNV9OX200ajJvaWxSX2l5dDdKTmtXMGZrZ0RiOFZncGIwdjlEMWpIV0E3UnlGRUE?oc=5",
+                    "published_at": "Sat, 26 Dec 2026 01:48:45 GMT",
+                    "source": "Afición Central",
+                    "category": "coach",
+                    "fact_status": "confirmed",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Así es el estilo de Mauricio Larriera, el nuevo entrenador de Barcelona para 2027 - ESPN Deportes",
+                    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPR1R2aXlHZlh3YnRrTFFPQUZrQ0xSUzdvQ1dZcFhOdVFBOVNndHRxemFEVU1yeHJtMjZVakNJTlkxdGhoTU50Qkl0Y0tFcVpfYjNPVkw0dUg3dm9UNTFtWnQ5SHZJWUVzOGZLOFRhRTN5dnhqdFRxWEhMMEVpSi0wUG1QZFppeVMyUWM2bXJjNWpLX3RaSWNsa0prcnZvX3EyZVRJNURQa2VGT1lLYV80RHRTemZ3TWhyWUtEcG13?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 23:30:00 GMT",
+                    "source": "ESPN Deportes",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "(VIDEO) Mauricio Larriera fue oficializado como nuevo entrenador de Barcelona SC - ovacion.pe",
+                    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNajhqQzl2Qm8tTmZZel9LcWdycFdGQWhxTEVoVWJ5QU1IZ3UwbVF6aW9TTktvLWtQY05sU2Rjd3pWRGt3T3IzNTRuWnc0N2hOTTIzay15TzY5QzBIUk90MWYzN2J4cUZlR1RwUzR4MUFYYTNjRGN4UzljRGtmaFk2VGtYSDB1OE1RaThneTZrbDRKeTJORXhuckVtVC1tVWY1YXZ5SkhrYl9ZUEVRMlR0MlduNGhQSk0?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 22:56:47 GMT",
+                    "source": "ovacion.pe",
+                    "category": "coach",
+                    "fact_status": "confirmed",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Mauricio Larriera, nuevo entrenador de Barcelona SC: el primer fichaje de Rafael Verduga - Diario Extra",
+                    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWUFnNXFpMnV2bHlTckJxMm1CWkFMNmZ6UHlfWHRMWVB0djNiTzZkeFlqV1hvY3gtQ0hiLUIwNzNPY3paRklJMGRFdjhialg2cFcwd1NnZi03MWxJOWl0cTF5TVl0ZnE0N1VyelM4aUtIaWttcmtraHRFTFRScldQdXlTQlg2SnRWYlZERkJtVUJjTW1FOUFYQzNYSlJFZGNjWlZMN3J5Zk9YRlZiR2RJSTZ0SHdmVzZPTTM0WmhrQ2JWWHFzcFHSAcsBQVVfeXFMTXVFc2hQLXFUand2ZUlXX3k2N3haYXVtNEhPNFlDOFhSa3k5Tm1qeUVvWW5OLVpXNmhudU45WWtsbkRrTnJYQUFfS1N1VXJwWk9OcjhOWVk5cUhTRVlIbjRkUlJMTDdoc2pWQ3E5OWhrdzI5TW81UTNidWFENVRaT3NCRzRySVlTYmRTTVBVSWZrUVp6cUtTLXpNOW95OVBYMW4tZU1haURwOXRqc0tBa0t6WWxmU3dqNlRVVzZoTnVCSHBSdHNwZ1dpaFU?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 21:26:08 GMT",
+                    "source": "Diario Extra",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Mauricio Larriera es el nuevo entrenador de Barcelona - Vistazo",
+                    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTVAxN1YyYU50YW5wbkxNMlg1aEN3c3Vyd3puMHlkTmZhRG9YRk15RjBrcWFBNmZobkh2RTZ5NzlzdGp3V0Vfck5nNG1rR2p3cktUQi0zeTR4NDRUZ09tZUI1cDd3OGlPMEZQVjdPbTNhZzNSRnNXeno4aTN3ZWJrb053SnJVRmNtaUxHRVZVb25Cbl84d1NreWJHcm9wbWxH0gGmAUFVX3lxTE1FTngzUV82dWFoeDQzdXFHcXNobUpiRWtrcEdab20zODFzSkZmcFJfUUJya2JnV056emxrdEJRY1FXN0NfMmhBTlk3VTBtX1pLNmZmQ2NBU0tETWliRTNHY0JnZ0Ezamt2RnQ5N3FWczAzWGp1VXRoalBkdWR5ZmFtZXZMSDNWTHJVSFhCY09OM0ZLY0lLUzdCQ1NKZGpzd3lpR1h5Wmc?oc=5",
+                    "published_at": "Fri, 25 Dec 2026 16:02:45 GMT",
+                    "source": "Vistazo",
+                    "category": "coach",
+                    "fact_status": "reported",
+                    "evidence_quality": "medium"
+                  },
+                  {
+                    "title": "Noticias de Barcelona SC hoy: el nuevo entrenador, la pretemporada en Perú y los rumores de mercado - Bolavip",
+                    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdnI1ZEh4dmNTMzQyNTE2N3BlU1otUUZBenhrbkoxY0xqMkJGNzVfZWxIR0FBbl9BUFpNMllnS0p6NjU5ZGtoUEVTSmdoR3JrZk55ZkpmRXMxY2laM2l1aERnMlNfdEZveHRBQVBqWFU5RVRKRkpwT25ISHRXeTU2X0haXzJiQmdfbEZYUlJDQWstQVlORkNKbmxsUWVGM3IzcFpnSXdpa3VsTG10UHZHeGdVR01uWGZf0gG-AUFVX3lxTE9DcXJlcFZpX203UlBYRGdXbWlDSl9aNFRwbnRYSHYwVnJtai1tMWloNTRKMnFhTTJYeDd3dVB1TmlXazYtanpVcmI0QnlOcFJVSHRjTWpOU2pGWXpwdDFXbmdFNXZZY3h5SXRNX09aWDExUmNWYVlJUDdGelJEdUl6azhGM29vel9KdER0NlBIUFN3aElGemVTTW9VTUN3a2dyUkZDbER2NmpFNGg4ejJPZUIzUGVTTHo4YlBvb3c?oc=5",
+                    "published_at": "Thu, 24 Dec 2026 22:31:26 GMT",
+                    "source": "Bolavip",
+                    "category": "coach",
+                    "fact_status": "rumour",
+                    "evidence_quality": "medium"
+                  },
+                  {
                     "title": "Fichajes: Salida confirmada en el Barcelona y otras dos operaciones en marcha para enero - El Desmarque",
                     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPckEtYUtrb1hfaVNzb2dVZHhkMHdiZjJkLXk0d1ZEbjNlS1FOLVhXQWZGUGZWNkZYLXpYeWRWSDNTR1hjT2kzZS1uNHl5dGQ1b0E4Wng1X3FOMFkwcDg2MXBBUEJxSS1VZWNmdFJkMWFvcnRka19XTXNtcmZkNXpxbEVzLThkNjFGVUpmc1FUMFZ3RmRvSjVoSVRWbFJGcHc4Z2RMb3BqNjk2Mko3TUhWMTBrZWpRczJCZU5vS3plcGtHanFWNjhfckEyZDRkQUt2OXUzUU1XM1VXeFhaSkVVZTNHMnFkRFlBZEtJ?oc=5",
                     "published_at": "Wed, 23 Dec 2026 17:34:11 GMT",
                     "source": "El Desmarque",
                     "category": "departure",
                     "fact_status": "confirmed",
-                    "evidence_quality": "medium"
-                  },
-                  {
-                    "title": "¿Quién es Kerolin Nicoli? La jugadora por la que el FC Barcelona pagó el millón e hizo historia con su fichaje - DAZN",
-                    "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQllqTDhZaS15QkN5dGc5Z3RGVlNscDNOOVNiZ2gyVUZfVTBMdmVsZkFOblF1UnEwaWlWS2JfbmxZUjNxcFVHYldiRk52YmVLamF5d19qNURTNmdSY3BtLUYySFdjdTc1QVRueDVxSDRCQnVuVFM3QW5pTlRrb2JRXzVYWFRmTlA2TGRhcEVhMjIzWEZuQWk2djNlNXVSVWJzUFY0dGRDV3V5aHBaLUtMc3Q2bXpPVGs3NnE5V0g1ZVBEaldndGdJUFczeUhjVGFwbE0xdU1oN2M?oc=5",
-                    "published_at": "Wed, 23 Dec 2026 16:37:13 GMT",
-                    "source": "DAZN",
-                    "category": "signing",
-                    "fact_status": "reported",
                     "evidence_quality": "medium"
                   },
                   {
@@ -18167,18 +18214,18 @@
                     "evidence_quality": "medium"
                   },
                   {
-                    "title": "Los dos obstáculos del Barcelona para fichar a Haaland en un futuro - ESPN Deportes",
-                    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUE9Pc3lhVEV1ZFd4U3czb2tqVDZnR2VncHdXTzg2ZmpuSG5FR3NBNHdITTdfaWVMMXdjeGxrOVY0ajM3UHF1d1AzVExEeTF1emR0VGY4U1UwQ3U2Z3ZrYXFmWW1XQzc5RGtNYnp0aXlrZllKSzRzRTZzOUpOdWpDT0ZHUWpWN1hGT2RoSktkUUNCcGJFWG14cTV1b3hITkljUlV1RjR0T1Z5WTQ?oc=5",
-                    "published_at": "Fri, 18 Dec 2026 15:44:00 GMT",
-                    "source": "ESPN Deportes",
-                    "category": "signing",
+                    "title": "FC Barcelona lesiones: jugadores lesionados y sancionados hoy - DAZN",
+                    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZTViRE5QeUQwOWVzZ3kwMzJMbnEyTE1ieTRGX1o1TUItbDF3emVUQTJfeUl6cHd3WG1NcmVWVUFOQ2dMOGpQendOcE0xZUdYcmUxcFh6LXBTREsyTTNIZGdZR2Z2SDl1TmpYaGVqUGZnX2RhNl9Xa0N3eXE1ZlNxR2RTT1pmQi0zVFR4ZXRDQ252Y0poem41WktmQ3ZqRGViUGUtM3NQUQ?oc=5",
+                    "published_at": "Sat, 19 Dec 2026 22:05:50 GMT",
+                    "source": "DAZN",
+                    "category": "availability",
                     "fact_status": "reported",
                     "evidence_quality": "medium"
                   },
                   {
                     "title": "El Salvador podría recibir al Barcelona para un amistoso - La Prensa Gráfica",
                     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcy1lbE5vcW55Y3ZWYU9lb3FBUE1ZU3gycHRxcWpCWXQ2RDM1clpnaDhnMFhDUmNJOGpMXzJHa1pxVTlTSHBJbHRMdkN2bEVXTGw3RTFJZDdySjFfV1NIVDNWUkwtb1h5dXJ3SU5vbkhCSVVTMDQ2RjJoX3pRTl9ycGxTYlRESndWOG9kQ21WMUg0emNmQnpMd2VXUk5fVFViWE9YSnV0UU56UUIyT0thcmRlRWlkZDQ?oc=5",
-                    "published_at": "Thu, 17 Dec 2026 17:44:00 GMT",
+                    "published_at": "Thu, 17 Dec 2026 08:00:00 GMT",
                     "source": "La Prensa Gráfica",
                     "category": "preseason",
                     "fact_status": "reported",
@@ -18212,15 +18259,6 @@
                     "evidence_quality": "high"
                   },
                   {
-                    "title": "Hansi Flick, entrenador del Barcelona: «No conocemos la filosofía del nuevo entrenador del Málaga CF» - La Opinión de Málaga",
-                    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQei1qdnNXWGpzY0RhTUswTXFISF95X0ltSWh1UHhUYWhlYU5nc3VPWGc5ZHBCNGFnOGloZEtSOXViQVZJd3VicW9XU0hPd3Y3aXVnUFR0TTRTcHZLWk85WWtlNllvNHBEcmk2Nl9sTDVRMEhyemdzOS1hS25GeW92SXpVUzZ6cWlVN0FkV1NhQ3NWNjc3bFBMNDkyd0FJNnlnY3RwOW4zaG1wb1FDcnVZ0gG0AUFVX3lxTE5UWVJmWGZ4R2FzR2dpU3N0SFVOdHNFUk90YXVlS3pXYmU0Q3BvQ251UGNNYlpsZUVlMmdUSEdOcUgzN0Y4bDlMeTBGbGcwQThJWlczcUx3UjNMQ2N1OWNsbldPQmdvQm1aMGJXU3AwcjJnWXNpenJnWGtEcm1vbloxN3FJYmJTLUZ6VE9xQlJFbndJZ0NCaVVXRFdHQmJSRmpuQmtGdjBBUEFEX2xfNWNZYUtoWg?oc=5",
-                    "published_at": "Fri, 11 Dec 2026 08:00:00 GMT",
-                    "source": "La Opinión de Málaga",
-                    "category": "coach",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
-                  },
-                  {
                     "title": "El Barcelona descarta fichar en el mercado de invierno - Diario AS",
                     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObGFlM0Z5cG5FQmVNMUVzUzBGdmowWWNyX3hYa2NRQjY0dkJLZkNFM0ZYcU9iUmNfSmVqV0dycl9oc2Uyblp4eXNaSkdFMXVET201SGszSl8xbl9ENlRINy1FUWRCMjFDUzlzUzJkTXFrR0ZNVDRaaGJoQ1FSYzJsNXE4cTI1VDdZdlNhQjkyeUZEVlBBdExfOXNRSdIBrwFBVV95cUxOam1rWTBjT1ZBLUVvWTJicER3eUl1WlNBX1RjQ3pQZHVWa0dSN1Y4S3h0WmxNRTN0Y1dLVmllbm9rbkFRcEstTUJwNmNDWUw0ODhnMUZ1WHFYYVJxSnU5di16WW9BRlhpV0VIMjhTaTh3TlJXMVlWQS1aR28yZ2UyVWNaazVOa1NqMjlqOEFmRVhtLWVpTXJqbmM4OEdXZEJkUFlhM29waHJ4dGhSbkRn?oc=5",
                     "published_at": "Thu, 10 Dec 2026 08:00:00 GMT",
@@ -18228,21 +18266,12 @@
                     "category": "signing",
                     "fact_status": "reported",
                     "evidence_quality": "high"
-                  },
-                  {
-                    "title": "Haaland, el fichaje soñado de Barcelona, visita el Camp Nou - ESPN Deportes",
-                    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeV9oaHlaWkR5bVlGZHZuRW10WHRydXE2SUF4NC0tT1AxLXdpbG1rS1VBODR2cXM3NWFfdEhNaGVFNlNibjhzcnlySlU2WnAxMmtZbF9FYlRydHpVWlB5TFV4QkJWd2h5d3I4dGhqaEViVUhRRzhfRnFFRGhOUXFUZlBKbXRNbHNLcFJlb2xDVWpFUjQ1RFZFSTNvcHFDbXNERkZ2YklFaUwyMGpxRWRCWE1vOHpoMzJ6SzE5eTJDX0hQdEdHSjBkZzZB?oc=5",
-                    "published_at": "Tue, 08 Dec 2026 08:00:00 GMT",
-                    "source": "ESPN Deportes",
-                    "category": "signing",
-                    "fact_status": "reported",
-                    "evidence_quality": "medium"
                   }
                 ],
                 "stale_rumours_dropped": 0,
-                "summary": "5 posibles altas u operaciones; 1 salidas confirmadas; 2 cambios de entrenador; 1 señales de pretemporada; 1 noticias de plantilla"
+                "summary": "3 posibles altas u operaciones; 1 salidas confirmadas; 5 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de pretemporada; 1 noticias de plantilla"
               },
-              "evidence_count": 22,
+              "evidence_count": 25,
               "analysis_priorities": [
                 "Usar la temporada anterior como base cuando la tabla actual no tenga muestra.",
                 "Valorar altas, salidas, entrenador, bajas y pretemporada por titular, fuente y fecha.",
@@ -18253,9 +18282,9 @@
           },
           "travel_km": 5.5,
           "weather": {
-            "temperature_c": 7.1,
-            "precipitation_probability": 10,
-            "wind_speed_kmh": 5.2
+            "temperature_c": 10.0,
+            "precipitation_probability": 0,
+            "wind_speed_kmh": 8.3
           },
           "referee": {
             "name": "no confirmado",
@@ -18320,7 +18349,7 @@
               ],
               "count": 4,
               "verification_status": "confirmed_absences",
-              "source_items_checked": 18
+              "source_items_checked": 19
             },
             "away": {
               "team": "Barcelona",
@@ -18405,32 +18434,14 @@
                   "source": "Demócrata",
                   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVDNWemw4MzUtbm1IRlNNcmVQMXhNeER4dU1qR0VUY3J2Y08xOTV3eGxSX3F2cHItY3NoMDF1MVpmWG9RZVg4X29xaE55bGN4Q214V0xoZXpqb1dXdGNnR2F3NmF0eEV4ZzJrdHQ1YzdZcF9qNkFGR0hHN0RETER3VnNaMlBzVTlkV3dGNGFuTFF5SWJIbmlWZNIBngFBVV95cUxOZ2YwZFRyUXpUd2hrYmVybGJ1VklsV3V4eldkQThwQ21YRm12T0dXUUI2VC1SZmw4TDhMZ1p1NWdWLVpwc1RnYTB5UzZsb2FzRzgyZ3JNakhfSWpLbnR5N0VSU2FjVzl1eXZsN1dzZkVzTlBNZk5fMEdwblc2MGRacTVyb2lwd2MwbWZDUmRvQmlVRGpJOVFDWUNnYWc4dw?oc=5",
                   "published_at": "Sat, 19 Dec 2026 13:08:34 GMT"
-                },
-                {
-                  "player_name": "Xavi Espart",
-                  "verificado": true,
-                  "status": "out",
-                  "headline": "Parte médico lesión Xavi Espart: qué le pasa, cómo se ha lesionado, cuánto tiempo estará de baja y qué partidos se perderá con el FC Barcelona - DAZN",
-                  "source": "DAZN",
-                  "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQzdWLWNuUVdIYXlDUEFyTXRjSVdXTGY3RmtDb3otTDZIVUM1bjJDZkNiSW80aXprY0tMQzdBZThEYmRKbzlhUDlDcVB2X05NcFFHTTZqeG5oV1V3czdjM2NoWWlOUXdKUGsxc3BBUkJ2MWhmWU1qTEFVQ2ctaDV2cy01QTZ4WDlyZDZDQWJxOUJwUzdQUUR6LWk3X19nM19aaEJhMFJIX3lZWElORExDU3pNZllnclZ3Z0tWaFRBYzNVVGoxQWo2dW03ZGdhNGRKWUEwWmR5dG5CTVpXVDAtbG9reXc?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 14:15:40 GMT"
-                },
-                {
-                  "player_name": "Pedri",
-                  "verificado": true,
-                  "status": "out",
-                  "headline": "Parte médico lesión Pedri: qué le pasa, qué lesión tiene, cuánto tiempo estará de baja y qué partidos se perderá con el FC Barcelona - DAZN",
-                  "source": "DAZN",
-                  "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOcjdpUVJIOEhHTkdJeWhVbXppNVRTS3hyZEhmcE9MTzJWdHZWRjZCaHhvRk8xUGdvNExtVXVvVk1zbWVaX0NFcURLMnBKbnNIYlQ0b3ZldHZQc0tHUkN5RGU3LUtRWWxuWlRWeUVKbVhpQnRKQ2JpZ0huQUl3WldGLU1HaXp6TUwwc3NkeUZtYkMxdnJ3M1p2dUJfb1VUVGhUNHYtUF9TM0VwOHBjX2xCN2lYMTd6OURseDMxTHZJcmVZWUZzU3QxSjFoSUNscEpOcjlEMkEtMjI4WW9udWJfU0tlTFFPUHAzUHIwQ2hyVUhXc3plUF9SYmV5cVpGZw?oc=5",
-                  "published_at": "Fri, 18 Dec 2026 14:10:34 GMT"
                 }
               ],
-              "count": 11,
+              "count": 9,
               "verification_status": "confirmed_absences",
               "source_items_checked": 22
             }
           },
-          "context_updated_at": "2026-12-25T19:42:28.393196+00:00",
+          "context_updated_at": "2026-12-26T06:22:06.154873+00:00",
           "data_confidence": {
             "nivel": "alta",
             "score": 85,
@@ -18449,19 +18460,19 @@
             ],
             "cobertura_cualitativa": {
               "roster_status": "confirmed_absences",
-              "injury_items": 15,
-              "availability_items": 24,
+              "injury_items": 13,
+              "availability_items": 22,
               "official_items": 0,
               "match_items": 3,
-              "team_items": 50,
-              "season_transition_items": 22,
+              "team_items": 53,
+              "season_transition_items": 25,
               "verified_teams": 2,
               "home_roster_status": "confirmed_absences",
               "away_roster_status": "confirmed_absences",
               "referee_confirmed": false
             }
           },
-          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (78.9%). | local persigue Conference a 6 pts | Local: 5 posibles altas u operaciones; 1 posibles salidas; 1 cambios de entrenador; 1 señales de pretemporada; 1 noticias de plantilla | Visitante: 5 posibles altas u operaciones; 1 salidas confirmadas; 2 cambios de entrenador; 1 señales de pretemporada; 1 noticias de plantilla | Espanyol persigue Conference a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario futuro con 2 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
+          "briefing_excerpt": "Confianza alta: análisis apoyado en datos fuertes. | El visitante es favorito para las casas de apuestas (78.9%). | local persigue Conference a 6 pts | Local: 5 posibles altas u operaciones; 1 posibles salidas; 1 cambios de entrenador; 1 señales de pretemporada; 1 noticias de plantilla | Visitante: 3 posibles altas u operaciones; 1 salidas confirmadas; 5 cambios de entrenador; 1 bajas/disponibilidad; 1 señales de pretemporada; 1 noticias de plantilla | Espanyol persigue Conference a 6 pts en tramo medio (must-win 4/100, no perder 16/100). Calendario futuro con 2 rivales del top-6. | Ambos equipos llegan con una carga física similar (Low). Tiempo de descanso similar (14 vs 14 días).",
           "analysis_ready": true
         }
       ]
@@ -22084,7 +22095,7 @@
     "degraded_reason": "",
     "provider_failures": 0,
     "focus_matches": 15,
-    "checked_evidence": 133,
+    "checked_evidence": 131,
     "invalid_evidence_count": 0,
     "empty_side_count": 8,
     "invalid_evidence": [],
